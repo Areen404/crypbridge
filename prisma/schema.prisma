@@ -1,0 +1,73 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Wallet {
+ id String @id @default(uuid())
+ name String
+ address String
+ network String @default("eip155:84532")
+ mode String @default("mock")
+ enabled Boolean @default(true)
+ createdAt DateTime @default(now())
+ agents Agent[]
+}
+model Agent {
+ id String @id @default(uuid())
+ name String
+ walletId String
+ wallet Wallet @relation(fields:[walletId],references:[id])
+ status String @default("active")
+ payments Payment[]
+}
+model Policy {
+ id String @id @default(uuid())
+ version Int @unique
+ config Json
+ createdAt DateTime @default(now())
+}
+model Payment {
+ id String @id @default(uuid())
+ agentId String
+ agent Agent @relation(fields:[agentId],references:[id])
+ amount String
+ decision String
+ risk Int
+ rules Json
+ envelope Json
+ mode String @default("mock")
+ createdAt DateTime @default(now())
+ @@index([createdAt])
+}
+model Nonce {
+ key String @id
+ createdAt DateTime @default(now())
+}
+model Spend {
+ key String @id
+ amount Decimal @db.Decimal(78,0)
+}
+model Guard {
+ id String @id @default(uuid())
+ name String
+ endpoint String
+ adapterVersion String @default("x402-guard/1")
+ reports Report[]
+}
+model Report {
+ id String @id @default(uuid())
+ guardId String
+ guard Guard @relation(fields:[guardId],references:[id])
+ score Int
+ results Json
+ createdAt DateTime @default(now())
+}
+model Audit {
+ id String @id @default(uuid())
+ action String
+ data Json
+ createdAt DateTime @default(now())
+}
