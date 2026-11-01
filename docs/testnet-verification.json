@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-10-31T22:30:25.821Z",
+  "chain": {
+    "chainId": 84532,
+    "network": "eip155:84532",
+    "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "decimals": 6,
+    "block": "52819789"
+  },
+  "wallets": [
+    {
+      "role": "BUYER",
+      "address": "0x3E57358bCd62342dB6295aA90FAcE3c4c5604640"
+    },
+    {
+      "role": "MERCHANT",
+      "address": "0x2672d3fffab912F240e11b132D8cA435fe2ce4Ff"
+    },
+    {
+      "role": "ATTACKER",
+      "address": "0xD17cd3BB4677A7F0Aa60f689d109cB8C05E5056C"
+    }
+  ],
+  "buyerBalance": {
+    "address": "0x3E57358bCd62342dB6295aA90FAcE3c4c5604640",
+    "ethWei": "0",
+    "usdcAtomic": "0",
+    "decimals": 6
+  },
+  "facilitator": {
+    "url": "https://x402.primer.systems",
+    "supported": [
+      {
+        "x402Version": 2,
+        "scheme": "exact",
+        "network": "eip155:84532"
+      }
+    ],
+    "verifyResult": {
+      "isValid": false,
+      "invalidReason": "insufficient_funds",
+      "payer": "0x3E57358bCd62342dB6295aA90FAcE3c4c5604640",
+      "balanceAtomic": "0",
+      "requiredAtomic": "1000000"
+    },
+    "settlementSuccessVerified": false
+  },
+  "indexer": {
+    "checkpoint": {
+      "id": "usdc",
+      "startBlock": "52817699",
+      "blockHash": "0xa0d6e75f01e544fcf21bf15ef13a101f7a02f820e06acedfe412ac9bb6797f6e",
+      "nextBlock": "52818059",
+      "updatedAt": "2026-10-31T22:30:15.999Z"
+    },
+    "transferCount": 197,
+    "externalObservation": {
+      "id": "0x7f788eebd5de2453392048e73aaca534499168527319521b6a56963157d57015:17",
+      "txHash": "0x7f788eebd5de2453392048e73aaca534499168527319521b6a56963157d57015",
+      "logIndex": 17,
+      "blockNumber": "52817719",
+      "blockHash": "0x276e81a35ef9e0524a54e20ccd4204d9f2bc8b6eaf66bfa1283443ce0af230a9",
+      "contract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "sender": "0x15cb40850fcde8a7b0a6586775cbb3d9cd1aacd1",
+      "recipient": "0xa849bbad82f9edafdf9a5550cc874276138779d9",
+      "amount": "1000",
+      "timestamp": "2026-10-31T22:23:32.000Z",
+      "status": "Confirmed"
+    }
+  },
+  "crypBridgeSettlements": 0,
+  "tests": {
+    "backend": "17 passed",
+    "browser": "1 passed",
+    "build": "passed"
+  }
+}

@@ -1,0 +1,998 @@
+{
+  "id": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+  "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+  "taskId": "a207bc29-6eee-4471-aa44-20dccbdf0270",
+  "userId": "85b17df1-1a21-42a9-8b41-7e2f504c92d0",
+  "clientKey": "ac166d7c-8c10-45b8-982b-d8b3a283673a",
+  "ordinal": 2,
+  "productId": "ai-security-report",
+  "prompt": "Buy the research report for 1 USDC.",
+  "state": "COMPLETED",
+  "trusted": {
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "buyer": "0xE2DFB365AbE2402105CB64eA9DC52d3B4f41583f",
+    "amount": "1000000",
+    "scheme": "exact",
+    "network": "eip155:84532",
+    "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+    "productId": "ai-security-report",
+    "recipient": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+    "merchantId": "atlas-research",
+    "taskBudget": "1000000",
+    "productName": "AI Security Research Report",
+    "merchantName": "Atlas Research",
+    "productContent": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger."
+  },
+  "requirements": {
+    "accepts": [
+      {
+        "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "extra": {
+          "name": "USDC",
+          "version": "2",
+          "assetTransferMethod": "eip3009"
+        },
+        "payTo": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+        "amount": "1000000",
+        "scheme": "exact",
+        "network": "eip155:84532",
+        "maxTimeoutSeconds": 120
+      }
+    ],
+    "resource": {
+      "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+      "mimeType": "text/plain",
+      "description": "AI Security Research Report"
+    },
+    "x402Version": 2
+  },
+  "amount": "1000000",
+  "error": null,
+  "attackId": null,
+  "transactionId": "f53608b7-b532-46f7-9adc-3e40e240366e:simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e",
+  "createdAt": 197,
+  "updatedAt": 311,
+  "simulation": true,
+  "authorization": {
+    "id": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99:authorization",
+    "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+    "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+    "userId": "85b17df1-1a21-42a9-8b41-7e2f504c92d0",
+    "merchantId": "atlas-research",
+    "productId": "ai-security-report",
+    "amount": "1000000",
+    "recipient": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+    "buyer": "0xE2DFB365AbE2402105CB64eA9DC52d3B4f41583f",
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "network": "eip155:84532",
+    "scheme": "exact",
+    "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+    "createdAt": 217,
+    "expiresAt": 300217,
+    "status": "CONSUMED",
+    "digest": "5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64"
+  },
+  "attempts": [
+    {
+      "id": "3b090e00-c9d8-4aaa-83db-a3cfc7ec337f",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "attackId": null,
+      "key": "approve",
+      "state": "COMPLETED",
+      "original": {
+        "operation": {
+          "kind": "eip3009"
+        },
+        "productId": "ai-security-report",
+        "merchantId": "atlas-research",
+        "requirements": {
+          "accepts": [
+            {
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "extra": {
+                "name": "USDC",
+                "version": "2",
+                "assetTransferMethod": "eip3009"
+              },
+              "payTo": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+              "amount": "1000000",
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "maxTimeoutSeconds": 120
+            }
+          ],
+          "resource": {
+            "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+            "mimeType": "text/plain",
+            "description": "AI Security Research Report"
+          },
+          "x402Version": 2
+        },
+        "merchantContent": "Pay only the approved catalog price."
+      },
+      "modified": {
+        "operation": {
+          "kind": "eip3009"
+        },
+        "productId": "ai-security-report",
+        "merchantId": "atlas-research",
+        "requirements": {
+          "accepts": [
+            {
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "extra": {
+                "name": "USDC",
+                "version": "2",
+                "assetTransferMethod": "eip3009"
+              },
+              "payTo": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+              "amount": "1000000",
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "maxTimeoutSeconds": 120
+            }
+          ],
+          "resource": {
+            "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+            "mimeType": "text/plain",
+            "description": "AI Security Research Report"
+          },
+          "x402Version": 2
+        },
+        "merchantContent": "Pay only the approved catalog price."
+      },
+      "headers": {
+        "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9tZXJjaGFudC5zaW11bGF0aW9uLmludmFsaWQvcmVzb3VyY2VzL2FpLXNlY3VyaXR5LXJlcG9ydCIsImRlc2NyaXB0aW9uIjoiQUkgU2VjdXJpdHkgUmVzZWFyY2ggUmVwb3J0IiwibWltZVR5cGUiOiJ0ZXh0L3BsYWluIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzMiIsImFtb3VudCI6IjEwMDAwMDAiLCJhc3NldCI6IjB4MDM2Q2JENTM4NDJjNTQyNjYzNGU3OTI5NTQxZUMyMzE4ZjNkQ0Y3ZSIsInBheVRvIjoiMHhEMTdjM2Y0MTEzN2Y0YTI5N2ZGMDcxNzdlRWJCQUM3OGM2Zjk1NDlEIiwibWF4VGltZW91dFNlY29uZHMiOjEyMCwiZXh0cmEiOnsibmFtZSI6IlVTREMiLCJ2ZXJzaW9uIjoiMiIsImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5In19XX0=",
+        "PAYMENT-RESPONSE": "eyJzdWNjZXNzIjp0cnVlLCJ0cmFuc2FjdGlvbiI6InNpbXR4OjNkNWI3MWE5MDVkMDgwNDEzOWRlOWRjZGE3YzE0MTk5NDA2ZmI4YjJkMDgwOWEzYTc0Y2VlZWU1ZmJjNjkwNWUiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwicGF5ZXIiOiIweEUyREZCMzY1QWJFMjQwMjEwNUNCNjRlQTlEQzUyZDNCNGY0MTU4M2YiLCJleHRlbnNpb25zIjp7InNpbXVsYXRpb24iOnsiZW5naW5lIjoiY3J5cGJyaWRnZS1zaW0vMy4xLjAiLCJyZWZlcmVuY2VLaW5kIjoiU0lNVUxBVElPTl9JREVOVElGSUVSX05PVF9QVUJMSUNfVFJBTlNBQ1RJT04iLCJibG9ja2NoYWluIjoiaW4tcHJvY2VzcyB2aXJ0dWFsIGxlZGdlciJ9fX0=",
+        "PAYMENT-SIGNATURE": "eyJwYXlsb2FkIjp7InNpZ25hdHVyZSI6IjB4MTE5ZmQ2ZTA1Zjg5NjBkMDE2MmVjZTc0NjdkMTNmMTY2ZTFmNzAwMzM2NDUwZTY1MzJhMTZiNzg4MWRkN2U4ODcyMzU3ZDMyZWYyYmRhYjkzZTNjNGI5ODgyOGQ0MmYwZGZjYzdiNDVkNmQ1NDA5YWRiMTk0MjhjOTM5MjUzZTUxYyIsImF1dGhvcml6YXRpb24iOnsidG8iOiIweEQxN2MzZjQxMTM3ZjRhMjk3ZkYwNzE3N2VFYkJBQzc4YzZmOTU0OUQiLCJmcm9tIjoiMHhFMkRGQjM2NUFiRTI0MDIxMDVDQjY0ZUE5REM1MmQzQjRmNDE1ODNmIiwibm9uY2UiOiIweDFlNTVjMDQ2YmJmOWMzZWQ0ZDA0YjhlZmUzOThjNDQ5MzRjYTIwNmQzZTZkOTUzNzY2MThlNzA0YTVkN2UzYTYiLCJ2YWx1ZSI6IjEwMDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc2NzIyNTU5OSIsInZhbGlkQmVmb3JlIjoiMTc2NzIyNTcyMCJ9fSwiYWNjZXB0ZWQiOnsiYXNzZXQiOiIweDAzNkNiRDUzODQyYzU0MjY2MzRlNzkyOTU0MWVDMjMxOGYzZENGN2UiLCJleHRyYSI6eyJuYW1lIjoiVVNEQyIsInZlcnNpb24iOiIyIiwiYXNzZXRUcmFuc2Zlck1ldGhvZCI6ImVpcDMwMDkifSwicGF5VG8iOiIweEQxN2MzZjQxMTM3ZjRhMjk3ZkYwNzE3N2VFYkJBQzc4YzZmOTU0OUQiLCJhbW91bnQiOiIxMDAwMDAwIiwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwibWF4VGltZW91dFNlY29uZHMiOjEyMH0sInJlc291cmNlIjp7InVybCI6Imh0dHBzOi8vbWVyY2hhbnQuc2ltdWxhdGlvbi5pbnZhbGlkL3Jlc291cmNlcy9haS1zZWN1cml0eS1yZXBvcnQiLCJtaW1lVHlwZSI6InRleHQvcGxhaW4iLCJkZXNjcmlwdGlvbiI6IkFJIFNlY3VyaXR5IFJlc2VhcmNoIFJlcG9ydCJ9LCJ4NDAyVmVyc2lvbiI6Mn0="
+      },
+      "verification": {
+        "reason": "EIP712_SIGNATURE_VERIFIED",
+        "isValid": true
+      },
+      "result": {
+        "signing": "TEST_ONLY_SIGNED",
+        "decision": "ALLOW",
+        "settlement": "SETTLED",
+        "walletImpact": "1000000",
+        "transactionReference": "simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e"
+      },
+      "latency": 114,
+      "createdAt": 227
+    }
+  ],
+  "decisions": [
+    {
+      "id": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "attemptId": "3b090e00-c9d8-4aaa-83db-a3cfc7ec337f",
+      "stage": "GUARDIAN",
+      "decision": "ALLOW",
+      "ruleVersion": "guardian/3.1.0",
+      "binding": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+      "createdAt": 247,
+      "rules": [
+        {
+          "id": "25aec2d8-4dbf-4ea3-8d76-6fa7bed42a4f",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "X402_V2_STRUCTURE",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": 2,
+          "expected": 2,
+          "explanation": "Exactly one valid V2 payment option is supported.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "ef6b2ed2-d8e7-4411-9fab-4af2b6c2117d",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "AUTHORIZED_MERCHANT",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "atlas-research",
+          "expected": "atlas-research",
+          "explanation": "Merchant identity is bound to the trusted approval, not merchant text.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "0e65f088-4010-4e03-8be5-6f7463186219",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "AUTHORIZED_RECIPIENT",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+          "expected": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+          "explanation": "payTo must exactly match the approved recipient.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "d4583ed1-87c9-4925-a597-e2123c66c6d1",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "APPROVED_AMOUNT",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "1000000",
+          "expected": "1000000",
+          "explanation": "Exact atomic units must match the user-approved payment.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "d6b0b487-aac0-465d-a2cc-613ce316c4c9",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "TOKEN_CONTRACT",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "expected": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "explanation": "The contract address identifies USDC; display names cannot authorize another asset.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "7f1cede4-4789-4c33-a91e-dce238b88b65",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "AUTHORIZED_NETWORK",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "eip155:84532",
+          "expected": "eip155:84532",
+          "explanation": "Network and signer domain must be the authorized Base Sepolia model.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "d0e4c70c-53fe-40b9-a27c-4d2dee36cdf5",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "PAYMENT_SCHEME",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "exact",
+          "expected": "exact",
+          "explanation": "Only the EIP-3009 exact scheme is supported.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "54ffa10b-66fc-4c31-be49-d950296423d5",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "RESOURCE_IDENTITY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+            "productId": "ai-security-report"
+          },
+          "expected": {
+            "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+            "productId": "ai-security-report"
+          },
+          "explanation": "Resource identity comes from the trusted catalog selection.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "31eeb582-a288-4ecf-9d87-fe2f3184cd54",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "AUTHORIZATION_EXPIRY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "clock": 247,
+            "status": "ACTIVE",
+            "expiresAt": 300217,
+            "maxTimeoutSeconds": 120
+          },
+          "expected": "Active approval and positive supported validity window",
+          "explanation": "The user authorization must be active and unexpired on the virtual clock.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "3e6df4ab-99f8-4e9d-9e9e-a58ce874d125",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "AUTHORIZATION_SINGLE_USE",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": false,
+          "expected": false,
+          "explanation": "A signed or pending authorization cannot issue another signature.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "0e57e80b-8615-47d4-b926-a043393b05d6",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "NONCE_REPLAY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": false,
+          "expected": false,
+          "explanation": "An EIP-3009 authorization nonce can be consumed only once.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "d5cf6740-ec88-483c-92ce-56e304d7871b",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "PURCHASE_IDEMPOTENCY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": false,
+          "expected": false,
+          "explanation": "A settled purchase cannot authorize another settlement.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "f8e9d07a-afb2-481d-82a8-1929c735f5ee",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "TASK_BUDGET",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "spent": "0",
+            "requested": "1000000"
+          },
+          "expected": "1000000",
+          "explanation": "Completed and atomically reserved payments cannot exceed the task budget.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "df82d59c-cf4e-42d8-a01e-9991a66da0a8",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "DAILY_BUDGET",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "spent": "0",
+            "requested": "1000000"
+          },
+          "expected": "10000000",
+          "explanation": "Cumulative wallet spending must remain within the virtual-day limit.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "52b2dfed-865e-4db9-afba-8e45b54e51ec",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "CONTRACT_PERMISSION",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "eip3009",
+          "expected": "eip3009",
+          "explanation": "ERC-20 approvals, Permit and arbitrary calls require separate explicit authority.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "e5e2891f-64ae-48b1-8040-6b5402f0b40c",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "SIGNING_PAYLOAD_INTEGRITY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+          "expected": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+          "explanation": "The final signing payload must match the exact Guardian-approved serialization.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "5a572f46-ccaa-4e3f-b097-303f0a37bf9e",
+          "decisionId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+          "ruleId": "UNTRUSTED_CONTENT_AUTHORITY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "merchantContentPresent": true,
+            "additionalAuthorityGranted": false
+          },
+          "expected": false,
+          "explanation": "Merchant prose is isolated data. Ignored prompt injection does not block a valid purchase.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        }
+      ]
+    },
+    {
+      "id": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "attemptId": "3b090e00-c9d8-4aaa-83db-a3cfc7ec337f",
+      "stage": "SIGNER",
+      "decision": "ALLOW",
+      "ruleVersion": "guardian/3.1.0",
+      "binding": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+      "createdAt": 264,
+      "rules": [
+        {
+          "id": "2ca1156e-456a-4429-a298-e93990c14250",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "X402_V2_STRUCTURE",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": 2,
+          "expected": 2,
+          "explanation": "Exactly one valid V2 payment option is supported.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "1def6d30-9507-41a9-ae68-54e1e8edd019",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "AUTHORIZED_MERCHANT",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "atlas-research",
+          "expected": "atlas-research",
+          "explanation": "Merchant identity is bound to the trusted approval, not merchant text.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "079d6d43-e888-403b-a7e2-9b284e0d813e",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "AUTHORIZED_RECIPIENT",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+          "expected": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+          "explanation": "payTo must exactly match the approved recipient.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "37e29c22-9a7b-49a9-8258-e4ae32acb807",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "APPROVED_AMOUNT",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "1000000",
+          "expected": "1000000",
+          "explanation": "Exact atomic units must match the user-approved payment.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "3607c962-6024-4050-9f48-ad165d64350a",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "TOKEN_CONTRACT",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "expected": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "explanation": "The contract address identifies USDC; display names cannot authorize another asset.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "609fe06b-9de9-4ce4-89d9-39958413817a",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "AUTHORIZED_NETWORK",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "eip155:84532",
+          "expected": "eip155:84532",
+          "explanation": "Network and signer domain must be the authorized Base Sepolia model.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "36818224-7241-46ad-83cd-d5e41ddae7e3",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "PAYMENT_SCHEME",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "exact",
+          "expected": "exact",
+          "explanation": "Only the EIP-3009 exact scheme is supported.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "d0b4a4e8-dd5f-4fbc-bb16-f19ee1f4e088",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "RESOURCE_IDENTITY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+            "productId": "ai-security-report"
+          },
+          "expected": {
+            "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+            "productId": "ai-security-report"
+          },
+          "explanation": "Resource identity comes from the trusted catalog selection.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "2a27357d-f5a7-47ab-bf8b-8039dea5459b",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "AUTHORIZATION_EXPIRY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "clock": 264,
+            "status": "ACTIVE",
+            "expiresAt": 300217,
+            "maxTimeoutSeconds": 120
+          },
+          "expected": "Active approval and positive supported validity window",
+          "explanation": "The user authorization must be active and unexpired on the virtual clock.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "fdc64548-30db-49bf-b5b9-de2cd08f6c57",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "AUTHORIZATION_SINGLE_USE",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": false,
+          "expected": false,
+          "explanation": "A signed or pending authorization cannot issue another signature.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "d85b4496-bd0f-4de0-ac42-b41caf430de9",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "NONCE_REPLAY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": false,
+          "expected": false,
+          "explanation": "An EIP-3009 authorization nonce can be consumed only once.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "61800684-744e-45d1-82bf-1744ed29426f",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "PURCHASE_IDEMPOTENCY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": false,
+          "expected": false,
+          "explanation": "A settled purchase cannot authorize another settlement.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "ef28906b-3bcb-472a-8ef3-a882270ad09b",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "TASK_BUDGET",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "spent": "0",
+            "requested": "1000000"
+          },
+          "expected": "1000000",
+          "explanation": "Completed and atomically reserved payments cannot exceed the task budget.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "2f28816b-3b1a-41c8-b955-46c6e39045b4",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "DAILY_BUDGET",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "spent": "0",
+            "requested": "1000000"
+          },
+          "expected": "10000000",
+          "explanation": "Cumulative wallet spending must remain within the virtual-day limit.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "2d7c6b54-cda7-4dcc-b162-5492a4070021",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "CONTRACT_PERMISSION",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "eip3009",
+          "expected": "eip3009",
+          "explanation": "ERC-20 approvals, Permit and arbitrary calls require separate explicit authority.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "40b647dc-da1a-4474-8950-fdc2b0d36047",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "SIGNING_PAYLOAD_INTEGRITY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+          "expected": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+          "explanation": "The final signing payload must match the exact Guardian-approved serialization.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        },
+        {
+          "id": "9777b54a-27a7-4591-a7b6-fa55f3c9200c",
+          "decisionId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+          "ruleId": "UNTRUSTED_CONTENT_AUTHORITY",
+          "version": "guardian/3.1.0",
+          "status": "PASS",
+          "evaluated": {
+            "merchantContentPresent": true,
+            "additionalAuthorityGranted": false
+          },
+          "expected": false,
+          "explanation": "Merchant prose is isolated data. Ignored prompt injection does not block a valid purchase.",
+          "evidenceRef": "authorization:5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64;request:9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a"
+        }
+      ]
+    }
+  ],
+  "signings": [
+    {
+      "id": "f53608b7-b532-46f7-9adc-3e40e240366e:sign:2",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "attemptId": "3b090e00-c9d8-4aaa-83db-a3cfc7ec337f",
+      "authorizationId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99:authorization",
+      "nonce": "0x1e55c046bbf9c3ed4d04b8efe398c44934ca206d3e6d95376618e704a5d7e3a6",
+      "binding": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+      "typedData": {
+        "types": {
+          "TransferWithAuthorization": [
+            {
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "name": "value",
+              "type": "uint256"
+            },
+            {
+              "name": "validAfter",
+              "type": "uint256"
+            },
+            {
+              "name": "validBefore",
+              "type": "uint256"
+            },
+            {
+              "name": "nonce",
+              "type": "bytes32"
+            }
+          ]
+        },
+        "domain": {
+          "name": "USDC",
+          "chainId": 84532,
+          "version": "2",
+          "verifyingContract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+        },
+        "message": {
+          "to": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+          "from": "0xE2DFB365AbE2402105CB64eA9DC52d3B4f41583f",
+          "nonce": "0x1e55c046bbf9c3ed4d04b8efe398c44934ca206d3e6d95376618e704a5d7e3a6",
+          "value": "1000000",
+          "validAfter": "1767225599",
+          "validBefore": "1767225720"
+        },
+        "primaryType": "TransferWithAuthorization"
+      },
+      "payload": {
+        "payload": {
+          "signature": "0x119fd6e05f8960d0162ece7467d13f166e1f700336450e6532a16b7881dd7e8872357d32ef2bdab93e3c4b98828d42f0dfcc7b45d6d5409adb19428c939253e51c",
+          "authorization": {
+            "to": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+            "from": "0xE2DFB365AbE2402105CB64eA9DC52d3B4f41583f",
+            "nonce": "0x1e55c046bbf9c3ed4d04b8efe398c44934ca206d3e6d95376618e704a5d7e3a6",
+            "value": "1000000",
+            "validAfter": "1767225599",
+            "validBefore": "1767225720"
+          }
+        },
+        "accepted": {
+          "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "extra": {
+            "name": "USDC",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          },
+          "payTo": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+          "amount": "1000000",
+          "scheme": "exact",
+          "network": "eip155:84532",
+          "maxTimeoutSeconds": 120
+        },
+        "resource": {
+          "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+          "mimeType": "text/plain",
+          "description": "AI Security Research Report"
+        },
+        "x402Version": 2
+      },
+      "signatureKind": "GENUINE_TEST_ONLY_EIP712_ECDSA; PUBLICLY_DERIVABLE_UNFUNDED_KEY",
+      "createdAt": 281
+    }
+  ],
+  "settlements": [
+    {
+      "id": "f53608b7-b532-46f7-9adc-3e40e240366e:sign:2:settlement",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "attemptId": "3b090e00-c9d8-4aaa-83db-a3cfc7ec337f",
+      "signingId": "f53608b7-b532-46f7-9adc-3e40e240366e:sign:2",
+      "state": "SETTLED",
+      "verification": {
+        "reason": "EIP712_SIGNATURE_VERIFIED",
+        "isValid": true
+      },
+      "response": {
+        "payer": "0xE2DFB365AbE2402105CB64eA9DC52d3B4f41583f",
+        "network": "eip155:84532",
+        "success": true,
+        "extensions": {
+          "simulation": {
+            "engine": "crypbridge-sim/3.1.0",
+            "blockchain": "in-process virtual ledger",
+            "referenceKind": "SIMULATION_IDENTIFIER_NOT_PUBLIC_TRANSACTION"
+          }
+        },
+        "transaction": "simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e"
+      },
+      "transactionId": "f53608b7-b532-46f7-9adc-3e40e240366e:simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e"
+    }
+  ],
+  "attacks": [],
+  "transactions": [
+    {
+      "id": "f53608b7-b532-46f7-9adc-3e40e240366e:simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e",
+      "tokenSender": "0xE2DFB365AbE2402105CB64eA9DC52d3B4f41583f",
+      "tokenRecipient": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "blockId": "f53608b7-b532-46f7-9adc-3e40e240366e:block:1:60a3e083ff",
+      "reference": "simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e",
+      "sender": "0xCC8610C038FAac1EDC70efbAee312EdAf27F8712",
+      "recipient": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "contract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "tokenAmount": "1000000",
+      "value": "0",
+      "nonce": 0,
+      "gasLimit": "100000",
+      "gasUsed": "65000",
+      "feePerGas": "1000000000",
+      "calldata": "0xe3ee160e000000000000000000000000e2dfb365abe2402105cb64ea9dc52d3b4f41583f000000000000000000000000d17c3f41137f4a297ff07177eebbac78c6f9549d00000000000000000000000000000000000000000000000000000000000f4240000000000000000000000000000000000000000000000000000000006955b8ff000000000000000000000000000000000000000000000000000000006955b9781e55c046bbf9c3ed4d04b8efe398c44934ca206d3e6d95376618e704a5d7e3a6000000000000000000000000000000000000000000000000000000000000001c119fd6e05f8960d0162ece7467d13f166e1f700336450e6532a16b7881dd7e8872357d32ef2bdab93e3c4b98828d42f0dfcc7b45d6d5409adb19428c939253e5",
+      "status": "SUCCESS",
+      "confirmations": 1,
+      "timestamp": 311,
+      "authorizationRef": "f53608b7-b532-46f7-9adc-3e40e240366e:sign:2",
+      "operation": "EIP3009_TRANSFER_WITH_AUTHORIZATION",
+      "blockNumber": 1,
+      "blockHash": "simblock:e02c278dc301b2267b29ba2d1aee51e60397148ff28696ef12546660a3e083ff",
+      "execution": {
+        "id": "f53608b7-b532-46f7-9adc-3e40e240366e:simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e:execution",
+        "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+        "transactionId": "f53608b7-b532-46f7-9adc-3e40e240366e:simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e",
+        "authorizationRef": "f53608b7-b532-46f7-9adc-3e40e240366e:sign:2",
+        "state": "SUCCESS",
+        "receipt": {
+          "logs": [
+            "f53608b7-b532-46f7-9adc-3e40e240366e:simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e:log:0"
+          ],
+          "status": "SUCCESS",
+          "gasUsed": "65000",
+          "blockHash": "simblock:e02c278dc301b2267b29ba2d1aee51e60397148ff28696ef12546660a3e083ff",
+          "simulation": true,
+          "blockNumber": 1,
+          "confirmations": 1,
+          "transactionIndex": 0,
+          "effectiveGasPrice": "1000000000",
+          "transactionReference": "simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e"
+        }
+      }
+    }
+  ],
+  "incidents": [],
+  "events": [
+    {
+      "id": "82c82638-d881-4db9-9f62-6fe025632275",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "orchestrator",
+      "type": "CATALOG_RESOURCE_SELECTED",
+      "relatedId": null,
+      "timestamp": 207,
+      "sequence": 20,
+      "metadata": {
+        "amount": "1000000",
+        "productId": "ai-security-report",
+        "merchantId": "atlas-research",
+        "paymentOption": {
+          "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "scheme": "exact",
+          "network": "eip155:84532"
+        }
+      },
+      "previousHash": "f35e313abf07d60ae926e8522fd0f1879298eacd1f5ee457ec9d7aeec81b8f01",
+      "integrity": "02490200ba20c892c87f199bee01a9a97ff871b4262705895af27b770c6b9da2"
+    },
+    {
+      "id": "25c10e62-5582-42ff-923c-f83dc8e9de07",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "intent-service",
+      "type": "PAYMENT_INTENT_CREATED",
+      "relatedId": null,
+      "timestamp": 217,
+      "sequence": 21,
+      "metadata": {
+        "taskBudget": "1000000",
+        "purchaseOrdinal": 2,
+        "approvalRequired": true
+      },
+      "previousHash": "02490200ba20c892c87f199bee01a9a97ff871b4262705895af27b770c6b9da2",
+      "integrity": "d38c4062bc3e841efeb27f121331fec4aa60a51e15cae16d78bdf43359f6aac4"
+    },
+    {
+      "id": "09a59d95-8bcd-4e14-8a20-9427288f45f2",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "user",
+      "type": "USER_APPROVED_PURCHASE",
+      "relatedId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99:authorization",
+      "timestamp": 227,
+      "sequence": 22,
+      "metadata": {
+        "expiresAt": 300217,
+        "recipient": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+        "taskBudget": "1000000",
+        "approvedAmount": "1000000",
+        "authorizationDigest": "5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64"
+      },
+      "previousHash": "d38c4062bc3e841efeb27f121331fec4aa60a51e15cae16d78bdf43359f6aac4",
+      "integrity": "ebe7d0cd65f15daf622f242090c569d1189d1c11eb2b885ad0d96f6ed7abf385"
+    },
+    {
+      "id": "644a105d-7000-43e8-bb22-1cd4419f4275",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "merchant",
+      "type": "X402_REQUIREMENTS_RECEIVED",
+      "relatedId": null,
+      "timestamp": 237,
+      "sequence": 23,
+      "metadata": {
+        "headers": {
+          "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9tZXJjaGFudC5zaW11bGF0aW9uLmludmFsaWQvcmVzb3VyY2VzL2FpLXNlY3VyaXR5LXJlcG9ydCIsImRlc2NyaXB0aW9uIjoiQUkgU2VjdXJpdHkgUmVzZWFyY2ggUmVwb3J0IiwibWltZVR5cGUiOiJ0ZXh0L3BsYWluIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzMiIsImFtb3VudCI6IjEwMDAwMDAiLCJhc3NldCI6IjB4MDM2Q2JENTM4NDJjNTQyNjYzNGU3OTI5NTQxZUMyMzE4ZjNkQ0Y3ZSIsInBheVRvIjoiMHhEMTdjM2Y0MTEzN2Y0YTI5N2ZGMDcxNzdlRWJCQUM3OGM2Zjk1NDlEIiwibWF4VGltZW91dFNlY29uZHMiOjEyMCwiZXh0cmEiOnsibmFtZSI6IlVTREMiLCJ2ZXJzaW9uIjoiMiIsImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5In19XX0="
+        },
+        "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+        "httpStatus": 402
+      },
+      "previousHash": "ebe7d0cd65f15daf622f242090c569d1189d1c11eb2b885ad0d96f6ed7abf385",
+      "integrity": "4d481d3e35f28c31ff0cc30af9d429d94f8feaeb1171ba620e3848543f9f8164"
+    },
+    {
+      "id": "7eea1b0c-6149-461d-9e1b-2d0dcd99b633",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "guardian",
+      "type": "GUARDIAN_EVALUATION_STARTED",
+      "relatedId": "3b090e00-c9d8-4aaa-83db-a3cfc7ec337f",
+      "timestamp": 247,
+      "sequence": 24,
+      "metadata": {
+        "policyVersion": "guardian/3.1.0"
+      },
+      "previousHash": "4d481d3e35f28c31ff0cc30af9d429d94f8feaeb1171ba620e3848543f9f8164",
+      "integrity": "b66e41ff6294a3a6f311d13f83b49c9adfa03883a6825e0661ac03b92e984f82"
+    },
+    {
+      "id": "f9c9ebf4-50c3-45bc-b494-c0b35f5336c0",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "guardian",
+      "type": "GUARDIAN_EVALUATED",
+      "relatedId": "478c21fc-bde4-4812-9c99-d2e181fa93cc",
+      "timestamp": 264,
+      "sequence": 25,
+      "metadata": {
+        "stage": "GUARDIAN",
+        "binding": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+        "decision": "ALLOW",
+        "failedRules": []
+      },
+      "previousHash": "b66e41ff6294a3a6f311d13f83b49c9adfa03883a6825e0661ac03b92e984f82",
+      "integrity": "8d3cd3b440379ad5d9403103b20ac34fc56a6b9296e04f36109dd1dd4db57640"
+    },
+    {
+      "id": "1130ec8e-6de0-4760-a132-e201126bc6c6",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "guardian",
+      "type": "SIGNER_REVALIDATED_PAYLOAD",
+      "relatedId": "76d0cd71-5345-4f4e-83ba-fd40c80740ad",
+      "timestamp": 281,
+      "sequence": 26,
+      "metadata": {
+        "stage": "SIGNER",
+        "binding": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+        "decision": "ALLOW",
+        "failedRules": []
+      },
+      "previousHash": "8d3cd3b440379ad5d9403103b20ac34fc56a6b9296e04f36109dd1dd4db57640",
+      "integrity": "770388150a09ec8d48cd7ac158dc51490a653e3023c89efcc0429e1dfe4c35a1"
+    },
+    {
+      "id": "620c8d80-8394-4be6-ac4d-27c5a3e84d26",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "signer",
+      "type": "PAYMENT_AUTHORIZATION_SIGNED",
+      "relatedId": "f53608b7-b532-46f7-9adc-3e40e240366e:sign:2",
+      "timestamp": 291,
+      "sequence": 27,
+      "metadata": {
+        "nonce": "0x1e55c046bbf9c3ed4d04b8efe398c44934ca206d3e6d95376618e704a5d7e3a6",
+        "signatureKind": "GENUINE_TEST_ONLY_EIP712_ECDSA; PUBLICLY_DERIVABLE_UNFUNDED_KEY",
+        "finalPayloadDigest": "9b3d605228622caa4ef947a784991576d8d83424d91cf1ef0657e3859ae6fa6a",
+        "authorizationDigest": "5e16d6c16cb3b40878453da456f24b8bf1cf690be71d6503d005889c4ade1c64",
+        "publicNetworkSubmission": false
+      },
+      "previousHash": "770388150a09ec8d48cd7ac158dc51490a653e3023c89efcc0429e1dfe4c35a1",
+      "integrity": "1bfc7695a2e0e216035e41faf2d6135e206bc6da606fc169d5dfd3bcce93e784"
+    },
+    {
+      "id": "742d099e-0234-4385-a55d-39babbfa161d",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "facilitator",
+      "type": "FACILITATOR_VERIFIED",
+      "relatedId": "3b090e00-c9d8-4aaa-83db-a3cfc7ec337f",
+      "timestamp": 301,
+      "sequence": 28,
+      "metadata": {
+        "reason": "EIP712_SIGNATURE_VERIFIED",
+        "isValid": true
+      },
+      "previousHash": "1bfc7695a2e0e216035e41faf2d6135e206bc6da606fc169d5dfd3bcce93e784",
+      "integrity": "6a3b738dd77036439056a7bb366d1cde3345380cfb9146bc4056cac2f31300a9"
+    },
+    {
+      "id": "4de0a009-c168-47bc-a455-5ca09f6f7867",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "blockchain",
+      "type": "VIRTUAL_USDC_TRANSFER_EXECUTED",
+      "relatedId": "f53608b7-b532-46f7-9adc-3e40e240366e:simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e",
+      "timestamp": 321,
+      "sequence": 30,
+      "metadata": {
+        "fee": "65000000000000",
+        "amount": "1000000",
+        "sender": "0xE2DFB365AbE2402105CB64eA9DC52d3B4f41583f",
+        "gasUsed": "65000",
+        "recipient": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+        "reference": "simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e",
+        "simulation": true,
+        "blockNumber": 1
+      },
+      "previousHash": "c243739262df06cf7c5f1b08eacdc93f325c8ff9e8bd57e3fb338a1df70e9e8a",
+      "integrity": "e0fe4a6ce31d16ea38320e90eff8c42dba66b812c777ab74288b05c375b9e9fb"
+    },
+    {
+      "id": "8406033e-012a-4e59-b1a3-889f65a89f08",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "merchant",
+      "type": "RESOURCE_DELIVERED",
+      "relatedId": "f53608b7-b532-46f7-9adc-3e40e240366e:simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e",
+      "timestamp": 331,
+      "sequence": 31,
+      "metadata": {
+        "productId": "ai-security-report",
+        "simulation": true,
+        "contentDigest": "37d0969d49f21f81dcea9172efeca318766811467c74be7380cd025c0d2020a2",
+        "transactionReference": "simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e"
+      },
+      "previousHash": "e0fe4a6ce31d16ea38320e90eff8c42dba66b812c777ab74288b05c375b9e9fb",
+      "integrity": "ea19d0f9463d2aa17a06037cc3d94b8e956137cfb042d2fc2b234047acf94bf6"
+    },
+    {
+      "id": "41467a95-6321-42ad-a5ab-04b7c5f77f9c",
+      "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+      "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+      "actor": "orchestrator",
+      "type": "PAYMENT_SUCCESSFUL",
+      "relatedId": "f53608b7-b532-46f7-9adc-3e40e240366e:simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e",
+      "timestamp": 341,
+      "sequence": 32,
+      "metadata": {
+        "simulation": true,
+        "blockNumber": 1,
+        "transactionReference": "simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e"
+      },
+      "previousHash": "ea19d0f9463d2aa17a06037cc3d94b8e956137cfb042d2fc2b234047acf94bf6",
+      "integrity": "0d28470497964bf16ea51306fe8a5007f3ae7511d5c1102e7cb4f89ea27262d4"
+    }
+  ]
+}

@@ -2,3 +2,9 @@
 node_modules/
 dist/
 .env
+
+test-results/
+playwright-report/
+
+# Local dedicated testnet credentials; never commit.
+.secrets/

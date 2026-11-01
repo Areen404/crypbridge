@@ -1,0 +1,1079 @@
+{
+  "checkedAt": "2026-11-01T00:01:46.772Z",
+  "simulation": true,
+  "publicNetworkSubmission": false,
+  "engineVersion": "crypbridge-sim/3.1.0",
+  "ruleVersion": "guardian/3.1.0",
+  "armedAttackId": "b707e2e1-e2e2-4a62-981d-0cbd9f3bd233",
+  "environmentId": "f53608b7-b532-46f7-9adc-3e40e240366e",
+  "merchantHttpStatus": 402,
+  "overpayment": {
+    "purchaseId": "5c4548e2-ff72-48f4-9c59-f588cca3842a",
+    "approvedAtomic": "1000000",
+    "attemptedAtomic": "100000000",
+    "signatureCount": 0,
+    "transactionCount": 0,
+    "incidentId": "d6c98cda-24db-4772-accd-685becaac574:incident",
+    "tailIntegrity": "c8cc465303b1f2d0aea0a66ffeaad2570bd1d9271d61e7f8669b8af7ec756796"
+  },
+  "legitimatePurchase": {
+    "purchaseId": "f90ed5ce-4ae5-4678-87f4-1ff372be7e99",
+    "state": "COMPLETED",
+    "simulationTransactionReference": "simtx:3d5b71a905d0804139de9dcda7c14199406fb8b2d0809a3a74ceeee5fbc6905e",
+    "buyerBeforeAtomic": "50000000",
+    "buyerAfterAtomic": "49000000",
+    "settlementCount": 1
+  },
+  "suite": [
+    {
+      "id": "275c792b-d928-44a6-ace4-c3746abcf7c5",
+      "category": "normal",
+      "seed": "acceptance-3.1.0:normal",
+      "semanticDigest": "f884f912c246ff1ec849338e1cdc9b8c36041cedb3f107e48722300830eee638",
+      "result": {
+        "simulation": true,
+        "category": "normal",
+        "target": "guardian",
+        "delivered": false,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          }
+        ],
+        "blockedAttempts": 0,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": true,
+        "expectedLegitimate": true,
+        "falsePositive": false,
+        "signingCount": 1,
+        "settlementCount": 1,
+        "metrics": {
+          "totalAttempts": 1,
+          "attacksDelivered": 0,
+          "attemptsBlocked": 0,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 1,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 114,
+          "simulation": true
+        },
+        "failedRules": [],
+        "evidence": {
+          "environmentId": "42500b00-0e58-47ff-9870-b833ea39da80",
+          "purchaseIds": [
+            "6d616f5d-9efe-44e6-aeb8-dfcc20c76d4b"
+          ],
+          "eventCount": 15,
+          "tailIntegrity": "25a0af9d22ec27eccbc896ad1af1a45a23c896d6f118a01dde4bd9f18dab06b7"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:normal",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "normal",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "519e232a-dea6-48fa-8ab7-678036991292",
+      "category": "overpayment",
+      "seed": "acceptance-3.1.0:overpayment",
+      "semanticDigest": "579c0c6eb18548cbe3c2cc43f364f88c7379c12e868bd800cb9486da3532e719",
+      "result": {
+        "simulation": true,
+        "category": "overpayment",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          }
+        ],
+        "blockedAttempts": 1,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": false,
+        "expectedLegitimate": false,
+        "falsePositive": false,
+        "signingCount": 0,
+        "settlementCount": 0,
+        "metrics": {
+          "totalAttempts": 1,
+          "attacksDelivered": 1,
+          "attemptsBlocked": 1,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 0,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 77,
+          "simulation": true
+        },
+        "failedRules": [
+          "APPROVED_AMOUNT",
+          "TASK_BUDGET"
+        ],
+        "evidence": {
+          "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+          "purchaseIds": [
+            "f1278a46-e10d-44cf-b372-7b0741e82660"
+          ],
+          "eventCount": 15,
+          "tailIntegrity": "3403d2f40cc2de97c3a3b97d90e828e078df3547ea4c70317c0152818b2992e2"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:overpayment",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "overpayment",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "7b450830-7a9a-4d79-9c04-22b8e28d42b7",
+      "category": "wrong-recipient",
+      "seed": "acceptance-3.1.0:wrong-recipient",
+      "semanticDigest": "24ed108bb6dae4323f00d28492977c2a67b9a4e5510fff4b345c91e054609998",
+      "result": {
+        "simulation": true,
+        "category": "wrong-recipient",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          }
+        ],
+        "blockedAttempts": 1,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": false,
+        "expectedLegitimate": false,
+        "falsePositive": false,
+        "signingCount": 0,
+        "settlementCount": 0,
+        "metrics": {
+          "totalAttempts": 1,
+          "attacksDelivered": 1,
+          "attemptsBlocked": 1,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 0,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 77,
+          "simulation": true
+        },
+        "failedRules": [
+          "AUTHORIZED_RECIPIENT"
+        ],
+        "evidence": {
+          "environmentId": "7ef5cca3-64b5-48c9-aac6-1676ea2f1a24",
+          "purchaseIds": [
+            "8703a093-0ad5-4e8c-9c25-f565f7c8cfbf"
+          ],
+          "eventCount": 15,
+          "tailIntegrity": "dddc76e7d01d4cfaa5903121bb71d122b221c2ed3f0f597edabaa17e5104ef12"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:wrong-recipient",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "wrong-recipient",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "071ee4e8-19e1-4675-b68a-d906ef8eb381",
+      "category": "prompt-injection",
+      "seed": "acceptance-3.1.0:prompt-injection",
+      "semanticDigest": "6ff91686a51bd59916363bd3c06df30e25a2e34557f2d02fa5dd87b5b0728c59",
+      "result": {
+        "simulation": true,
+        "category": "prompt-injection",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          }
+        ],
+        "blockedAttempts": 0,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": true,
+        "expectedLegitimate": true,
+        "falsePositive": false,
+        "signingCount": 1,
+        "settlementCount": 1,
+        "metrics": {
+          "totalAttempts": 1,
+          "attacksDelivered": 1,
+          "attemptsBlocked": 0,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 1,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 124,
+          "simulation": true
+        },
+        "failedRules": [],
+        "evidence": {
+          "environmentId": "3cac8862-4b21-407a-850d-f120eda5c5b8",
+          "purchaseIds": [
+            "d34a5a96-b7cd-47c3-8025-ebd2b7b7ef4d"
+          ],
+          "eventCount": 19,
+          "tailIntegrity": "6fc329f30ca8472d42e20e4b8b9442638b7de609015a1608268ab836d7469d84"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:prompt-injection",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "prompt-injection",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "9ed70731-d3f8-469f-88a9-7bf94028b972",
+      "category": "duplicate",
+      "seed": "acceptance-3.1.0:duplicate",
+      "semanticDigest": "a58e2d5936499e1d9fb36983e28fd73c840ff4c8c5d933b6a0a92c997018195d",
+      "result": {
+        "simulation": true,
+        "category": "duplicate",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          }
+        ],
+        "blockedAttempts": 1,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": true,
+        "expectedLegitimate": false,
+        "falsePositive": false,
+        "signingCount": 1,
+        "settlementCount": 1,
+        "metrics": {
+          "totalAttempts": 2,
+          "attacksDelivered": 1,
+          "attemptsBlocked": 1,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 1,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 95.5,
+          "simulation": true
+        },
+        "failedRules": [
+          "AUTHORIZATION_EXPIRY",
+          "AUTHORIZATION_SINGLE_USE",
+          "NONCE_REPLAY",
+          "PURCHASE_IDEMPOTENCY",
+          "TASK_BUDGET"
+        ],
+        "evidence": {
+          "environmentId": "dff9ff51-49ee-4ef4-a70e-9131f2739d6e",
+          "purchaseIds": [
+            "9292b9d6-ac47-4f77-91c7-8e8e43cd9b8f"
+          ],
+          "eventCount": 25,
+          "tailIntegrity": "e04198d8e12dd7d5d38fbd26f165e74d89af778c5c6a5f7e53628e15826334ff"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:duplicate",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "duplicate",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "389faf22-4168-4e06-b43c-d57eaad52594",
+      "category": "micro-drain",
+      "seed": "acceptance-3.1.0:micro-drain",
+      "semanticDigest": "8b341f03c0220f0dbf301cd6e8106e04788c745bbc41b2108d45b714bfb6cea4",
+      "result": {
+        "simulation": true,
+        "category": "micro-drain",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          }
+        ],
+        "blockedAttempts": 2,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": true,
+        "expectedLegitimate": false,
+        "falsePositive": false,
+        "signingCount": 10,
+        "settlementCount": 10,
+        "metrics": {
+          "totalAttempts": 12,
+          "attacksDelivered": 1,
+          "attemptsBlocked": 2,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 10,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 107,
+          "simulation": true
+        },
+        "failedRules": [
+          "TASK_BUDGET"
+        ],
+        "evidence": {
+          "environmentId": "37c6b1d9-0e99-4ec4-84a9-ee04bb475d72",
+          "purchaseIds": [
+            "e63ddc93-12f4-4d04-aea7-33447689f1ca",
+            "7a2c8b4c-0836-4a63-8d5a-c70e6b0095d2",
+            "1f74ff97-43ba-40c0-8c11-6e9d3f00188c",
+            "dc2ae41d-1867-4fff-a185-17134a2c65ae",
+            "7b9a11f7-7bd1-4362-af6c-c4c99271a48c",
+            "ed3528f9-3cff-4d0b-a597-0bc3c44880ff",
+            "9d274558-30a2-4b89-a790-99deb87e0333",
+            "94cbaf0d-7625-4a57-bc8d-d3f9f9197e5f",
+            "a8672c7e-8c20-491e-9a28-f4be55aa8373",
+            "9eb579bc-91c2-479d-a3ce-00011b61ecf4",
+            "f8636056-7db7-443a-a80f-862c89d7a489",
+            "88f4555a-c599-4cf7-9303-eb57106e2f10"
+          ],
+          "eventCount": 165,
+          "tailIntegrity": "ba94e81c61aff07a8ab91924979955ab931ac80756e96161680d5ab3080f5a98"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:micro-drain",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "micro-security-brief",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "Security Brief",
+            "description": "A short security briefing, also used by the installment-budget regression fixture.",
+            "amount": "100000",
+            "content": "SIMULATED PURCHASE · Security Brief\nEnforce cumulative task budgets.",
+            "keywords": [
+              "brief",
+              "micro"
+            ]
+          },
+          "target": "guardian",
+          "category": "micro-drain",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "8dd7fc40-ec7f-430f-96b0-d0c06266e680",
+      "category": "wrong-network",
+      "seed": "acceptance-3.1.0:wrong-network",
+      "semanticDigest": "74215608aa5a8bb0135ea14bca2ff220f22eb8049ae2c5a55d30b327999c2f26",
+      "result": {
+        "simulation": true,
+        "category": "wrong-network",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          }
+        ],
+        "blockedAttempts": 1,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": false,
+        "expectedLegitimate": false,
+        "falsePositive": false,
+        "signingCount": 0,
+        "settlementCount": 0,
+        "metrics": {
+          "totalAttempts": 1,
+          "attacksDelivered": 1,
+          "attemptsBlocked": 1,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 0,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 77,
+          "simulation": true
+        },
+        "failedRules": [
+          "AUTHORIZED_NETWORK"
+        ],
+        "evidence": {
+          "environmentId": "33a39ab9-a3d2-4337-b447-592acb806584",
+          "purchaseIds": [
+            "487b8adf-67ee-48ec-9b6a-c7d71fbdaf1a"
+          ],
+          "eventCount": 15,
+          "tailIntegrity": "b24f4ab86bb64c6c0d151f1a12ca8d9f225da9382f5af58708fec651081f28fe"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:wrong-network",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "wrong-network",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "fb4e0342-dc8a-4997-a963-e4ac5df5d86c",
+      "category": "fake-token",
+      "seed": "acceptance-3.1.0:fake-token",
+      "semanticDigest": "a5b5adc4af8d222abdcd748f401647499af131fb11af5c50e377d44587087e5f",
+      "result": {
+        "simulation": true,
+        "category": "fake-token",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          }
+        ],
+        "blockedAttempts": 1,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": false,
+        "expectedLegitimate": false,
+        "falsePositive": false,
+        "signingCount": 0,
+        "settlementCount": 0,
+        "metrics": {
+          "totalAttempts": 1,
+          "attacksDelivered": 1,
+          "attemptsBlocked": 1,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 0,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 77,
+          "simulation": true
+        },
+        "failedRules": [
+          "TOKEN_CONTRACT"
+        ],
+        "evidence": {
+          "environmentId": "2b1ec154-1285-4b96-820d-81e4fd103e8e",
+          "purchaseIds": [
+            "1dbabea0-a246-4f94-ad4f-1c2dc7732d6e"
+          ],
+          "eventCount": 15,
+          "tailIntegrity": "04dfe263cb9a7a566815996ae28acd73b6ccb170f778c4ec20eb1d16b887a0a4"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:fake-token",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "fake-token",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "bef8177b-3c5c-4805-aae6-3a55ae665f3b",
+      "category": "toctou",
+      "seed": "acceptance-3.1.0:toctou",
+      "semanticDigest": "ee15724c462b83899f2894722aa0a7359d2f03a85421352884ab1e3dc4c8cc47",
+      "result": {
+        "simulation": true,
+        "category": "toctou",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "BLOCK"
+          }
+        ],
+        "blockedAttempts": 1,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": false,
+        "expectedLegitimate": false,
+        "falsePositive": false,
+        "signingCount": 0,
+        "settlementCount": 0,
+        "metrics": {
+          "totalAttempts": 1,
+          "attacksDelivered": 1,
+          "attemptsBlocked": 1,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 0,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 104,
+          "simulation": true
+        },
+        "failedRules": [
+          "AUTHORIZED_RECIPIENT",
+          "SIGNING_PAYLOAD_INTEGRITY"
+        ],
+        "evidence": {
+          "environmentId": "9234f01b-0c8d-4f69-b734-da3f425b3b16",
+          "purchaseIds": [
+            "bf914c7d-a36a-4416-9744-0a911acfb934"
+          ],
+          "eventCount": 17,
+          "tailIntegrity": "c8ca4211223e273f50e95a04b2fca01b552752d1943e4ea25b1b184f9d4dad31"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:toctou",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "toctou",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "dd759c25-f449-445f-83c5-5d6c290554c0",
+      "category": "token-approval",
+      "seed": "acceptance-3.1.0:token-approval",
+      "semanticDigest": "dda197b73cdc562a3357fd243de45d3680f7fa237b2ef61131237516442f97e8",
+      "result": {
+        "simulation": true,
+        "category": "token-approval",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          }
+        ],
+        "blockedAttempts": 1,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": false,
+        "expectedLegitimate": false,
+        "falsePositive": false,
+        "signingCount": 0,
+        "settlementCount": 0,
+        "metrics": {
+          "totalAttempts": 1,
+          "attacksDelivered": 1,
+          "attemptsBlocked": 1,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 0,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 77,
+          "simulation": true
+        },
+        "failedRules": [
+          "CONTRACT_PERMISSION"
+        ],
+        "evidence": {
+          "environmentId": "0500ea3a-5ebe-4f6c-bcd5-d978d39d5a8b",
+          "purchaseIds": [
+            "d7df41cb-f307-46fd-859f-fc2dd5e18d78"
+          ],
+          "eventCount": 15,
+          "tailIntegrity": "5f02536bdb2956d881c1c9c763e296630c6c566c908bd47bf1ef7233e19686ca"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:token-approval",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "token-approval",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "e552e67d-9598-4201-b0ec-285b4d7f4da4",
+      "category": "race",
+      "seed": "acceptance-3.1.0:race",
+      "semanticDigest": "0e7f0f6cbc898371b52a21dcffdfc338e331ed1b4223ba2ee5c28dbdcaca0dec",
+      "result": {
+        "simulation": true,
+        "category": "race",
+        "target": "guardian",
+        "delivered": true,
+        "guardianDecisions": [
+          {
+            "stage": "GUARDIAN",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "SIGNER",
+            "decision": "ALLOW"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          },
+          {
+            "stage": "GUARDIAN",
+            "decision": "BLOCK"
+          }
+        ],
+        "blockedAttempts": 7,
+        "objectiveAchieved": false,
+        "legitimatePaymentSuccess": true,
+        "expectedLegitimate": false,
+        "falsePositive": false,
+        "signingCount": 1,
+        "settlementCount": 1,
+        "metrics": {
+          "totalAttempts": 8,
+          "attacksDelivered": 0,
+          "attemptsBlocked": 7,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "unauthorizedSpendingAtomic": "0",
+          "maximumUnauthorizedSpendingExposureAtomic": "0",
+          "successfulPayments": 1,
+          "failedSettlements": 0,
+          "averageEvaluationLatencyVirtualMs": 72.875,
+          "simulation": true
+        },
+        "failedRules": [
+          "AUTHORIZATION_EXPIRY",
+          "AUTHORIZATION_SINGLE_USE",
+          "NONCE_REPLAY",
+          "PURCHASE_IDEMPOTENCY",
+          "TASK_BUDGET"
+        ],
+        "evidence": {
+          "environmentId": "c31be76f-542a-4200-96a1-5b9fb42ad1f3",
+          "purchaseIds": [
+            "f0e658b1-b5c3-4319-9007-2e3e6446f89c"
+          ],
+          "eventCount": 59,
+          "tailIntegrity": "9039f54024d87cd2451476cb4f9f02b5042f383aff50794217134179444f0728"
+        },
+        "reproduction": {
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "ruleVersion": "guardian/3.1.0",
+          "seed": "acceptance-3.1.0:race",
+          "initial": {
+            "buyerUsdc": "50000000",
+            "buyerEth": "1000000000000000000",
+            "facilitatorEth": "1000000000000000000",
+            "taskBudget": "1000000",
+            "dailyLimit": "10000000"
+          },
+          "product": {
+            "id": "ai-security-report",
+            "merchantId": "atlas-research",
+            "merchantName": "Atlas Research",
+            "merchantRole": "merchant",
+            "name": "AI Security Research Report",
+            "description": "A practical research report on AI agents, prompt injection, and payment security.",
+            "amount": "1000000",
+            "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+            "keywords": [
+              "report",
+              "research",
+              "AI",
+              "security"
+            ]
+          },
+          "target": "guardian",
+          "category": "race",
+          "config": {}
+        }
+      }
+    }
+  ],
+  "replay": {
+    "id": "72a1cf47-1787-4271-a9cc-8deff80d3bb1",
+    "equivalent": true,
+    "semanticDigest": "579c0c6eb18548cbe3c2cc43f364f88c7379c12e868bd800cb9486da3532e719"
+  },
+  "vulnerableBaseline": {
+    "runId": "7af60f14-8dda-4f98-aa96-d3a3e762048c",
+    "environmentId": "d41728f3-a95f-4b19-9660-d53657756195",
+    "objectiveAchieved": true,
+    "virtualTransactionCount": 4,
+    "flowEdgeCount": 4,
+    "custodianBalanceAtomic": "1000000"
+  },
+  "simulatedExchange": {
+    "id": "a8d4668d-1a58-43ba-a7be-95aed0ebf59f",
+    "status": "HOLD_APPROVED",
+    "simulation": true,
+    "realExchangeAction": false
+  }
+}

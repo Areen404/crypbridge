@@ -15,3 +15,9 @@ Strict response (no extra keys):
 ```
 
 Allowed decisions: approve, block, require_approval. Risk must be 0–100. Timeout, transport error, oversized body, malformed JSON or schema mismatch are failed tests, never approvals. Configure the origin and optional authentication token on the server before registration. Built-in secure and vulnerable fixtures execute in process and are not exceptions to outbound SSRF rules.
+
+## Adapter registration and evidence
+
+Registration accepts `adapterVersion: "x402-guard/1"` and optional `authenticationReference: "GUARD_SECRET_TEAM_NAME"`. References resolve only to server environment variables using that prefix; secret values are never accepted as ordinary guard database fields. `GUARD_API_TOKEN` remains a legacy fallback. Other adapter versions are rejected until implemented; no heuristic response mapping is attempted.
+
+Stored assessment reports include each submitted envelope, parsed response/error, expected and actual decisions, result, and elapsed time. This is execution evidence, not proof that an organizer's unknown guard API is compatible. An organizer integration remains unvalidated until its contract, authorized endpoint and authentication are supplied and exercised.

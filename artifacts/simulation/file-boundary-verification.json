@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-11-01T00:07:31.230Z",
+  "secretValuesLogged": false,
+  "checks": [
+    {
+      "path": "/.env",
+      "status": 403,
+      "credentialFieldsReturned": false,
+      "canaryReturned": false
+    },
+    {
+      "path": "/.secrets/testnet.env",
+      "status": 403,
+      "credentialFieldsReturned": false,
+      "canaryReturned": false
+    },
+    {
+      "path": "/.secrets/testnet.env?raw&import",
+      "status": 403,
+      "credentialFieldsReturned": false,
+      "canaryReturned": false
+    },
+    {
+      "path": "/@fs/home/runner/workspace/.secrets/testnet.env",
+      "status": 403,
+      "credentialFieldsReturned": false,
+      "canaryReturned": false
+    },
+    {
+      "path": "/test-results/file-boundary-canary.txt",
+      "status": 403,
+      "credentialFieldsReturned": false,
+      "canaryReturned": false
+    },
+    {
+      "path": "/playwright-report/file-boundary-canary.txt",
+      "status": 403,
+      "credentialFieldsReturned": false,
+      "canaryReturned": false
+    }
+  ]
+}

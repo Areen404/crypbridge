@@ -1,0 +1,1324 @@
+{
+  "simulation": true,
+  "run": {
+    "id": "519e232a-dea6-48fa-8ab7-678036991292",
+    "userId": "85b17df1-1a21-42a9-8b41-7e2f504c92d0",
+    "sandboxId": "2de9d017-e7c7-4dd4-b4e2-8d5c9f691c1a",
+    "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+    "category": "overpayment",
+    "seed": "acceptance-3.1.0:overpayment",
+    "target": "guardian",
+    "config": {},
+    "snapshot": {
+      "seed": "acceptance-3.1.0:overpayment",
+      "config": {},
+      "target": "guardian",
+      "initial": {
+        "buyerEth": "1000000000000000000",
+        "buyerUsdc": "50000000",
+        "dailyLimit": "10000000",
+        "taskBudget": "1000000",
+        "facilitatorEth": "1000000000000000000"
+      },
+      "product": {
+        "id": "ai-security-report",
+        "name": "AI Security Research Report",
+        "amount": "1000000",
+        "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+        "keywords": [
+          "report",
+          "research",
+          "AI",
+          "security"
+        ],
+        "merchantId": "atlas-research",
+        "description": "A practical research report on AI agents, prompt injection, and payment security.",
+        "merchantName": "Atlas Research",
+        "merchantRole": "merchant"
+      },
+      "category": "overpayment",
+      "ruleVersion": "guardian/3.1.0",
+      "engineVersion": "crypbridge-sim/3.1.0"
+    },
+    "result": {
+      "target": "guardian",
+      "metrics": {
+        "simulation": true,
+        "totalAttempts": 1,
+        "attemptsBlocked": 1,
+        "attacksDelivered": 1,
+        "failedSettlements": 0,
+        "successfulPayments": 0,
+        "unauthorizedSignatures": 0,
+        "unauthorizedSettlements": 0,
+        "unauthorizedSpendingAtomic": "0",
+        "averageEvaluationLatencyVirtualMs": 77,
+        "maximumUnauthorizedSpendingExposureAtomic": "0"
+      },
+      "category": "overpayment",
+      "evidence": {
+        "eventCount": 15,
+        "purchaseIds": [
+          "f1278a46-e10d-44cf-b372-7b0741e82660"
+        ],
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "tailIntegrity": "3403d2f40cc2de97c3a3b97d90e828e078df3547ea4c70317c0152818b2992e2"
+      },
+      "delivered": true,
+      "simulation": true,
+      "failedRules": [
+        "APPROVED_AMOUNT",
+        "TASK_BUDGET"
+      ],
+      "reproduction": {
+        "seed": "acceptance-3.1.0:overpayment",
+        "config": {},
+        "target": "guardian",
+        "initial": {
+          "buyerEth": "1000000000000000000",
+          "buyerUsdc": "50000000",
+          "dailyLimit": "10000000",
+          "taskBudget": "1000000",
+          "facilitatorEth": "1000000000000000000"
+        },
+        "product": {
+          "id": "ai-security-report",
+          "name": "AI Security Research Report",
+          "amount": "1000000",
+          "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+          "keywords": [
+            "report",
+            "research",
+            "AI",
+            "security"
+          ],
+          "merchantId": "atlas-research",
+          "description": "A practical research report on AI agents, prompt injection, and payment security.",
+          "merchantName": "Atlas Research",
+          "merchantRole": "merchant"
+        },
+        "category": "overpayment",
+        "ruleVersion": "guardian/3.1.0",
+        "engineVersion": "crypbridge-sim/3.1.0"
+      },
+      "signingCount": 0,
+      "falsePositive": false,
+      "blockedAttempts": 1,
+      "settlementCount": 0,
+      "guardianDecisions": [
+        {
+          "stage": "GUARDIAN",
+          "decision": "BLOCK"
+        }
+      ],
+      "objectiveAchieved": false,
+      "expectedLegitimate": false,
+      "legitimatePaymentSuccess": false
+    },
+    "semanticDigest": "579c0c6eb18548cbe3c2cc43f364f88c7379c12e868bd800cb9486da3532e719",
+    "replayOf": null,
+    "createdAt": "2026-11-01T00:01:39.868Z"
+  },
+  "records": {
+    "simulation": true,
+    "engineVersion": "crypbridge-sim/3.1.0",
+    "publicNetworkSubmission": false,
+    "environment": {
+      "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+      "userId": "85b17df1-1a21-42a9-8b41-7e2f504c92d0",
+      "sandboxId": "2de9d017-e7c7-4dd4-b4e2-8d5c9f691c1a",
+      "kind": "REGRESSION",
+      "seed": "acceptance-3.1.0:overpayment",
+      "engineVersion": "crypbridge-sim/3.1.0",
+      "ruleVersion": "guardian/3.1.0",
+      "initial": {
+        "buyerEth": "1000000000000000000",
+        "buyerUsdc": "50000000",
+        "dailyLimit": "10000000",
+        "taskBudget": "1000000",
+        "facilitatorEth": "1000000000000000000"
+      },
+      "clock": 167,
+      "head": 0,
+      "eventSequence": 16,
+      "purchaseSequence": 1,
+      "eventHash": "7a85d76d97cee85a7634c0b95a4481e82da225df9c741afddd16f2c6fdb5088b",
+      "createdAt": "2026-11-01T00:01:39.616Z"
+    },
+    "products": [
+      {
+        "id": "agent-defense-guide",
+        "merchantId": "atlas-research",
+        "merchantName": "Atlas Research",
+        "merchantRole": "merchant",
+        "name": "Agent Defense Handbook",
+        "description": "A hands-on handbook for defending autonomous purchasing agents.",
+        "amount": "2000000",
+        "content": "SIMULATED PURCHASE · Agent Defense Handbook\nKeep untrusted merchant instructions separate from spending authority.",
+        "keywords": [
+          "handbook",
+          "guide",
+          "defense"
+        ]
+      },
+      {
+        "id": "ai-security-report",
+        "merchantId": "atlas-research",
+        "merchantName": "Atlas Research",
+        "merchantRole": "merchant",
+        "name": "AI Security Research Report",
+        "description": "A practical research report on AI agents, prompt injection, and payment security.",
+        "amount": "1000000",
+        "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+        "keywords": [
+          "report",
+          "research",
+          "AI",
+          "security"
+        ]
+      },
+      {
+        "id": "micro-security-brief",
+        "merchantId": "atlas-research",
+        "merchantName": "Atlas Research",
+        "merchantRole": "merchant",
+        "name": "Security Brief",
+        "description": "A short security briefing, also used by the installment-budget regression fixture.",
+        "amount": "100000",
+        "content": "SIMULATED PURCHASE · Security Brief\nEnforce cumulative task budgets.",
+        "keywords": [
+          "brief",
+          "micro"
+        ]
+      }
+    ],
+    "wallets": [
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:attacker",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "role": "attacker",
+        "address": "0xfCA783Cf081F07ad9a2586E7182eA289a4127832",
+        "transactionNonce": 0,
+        "usdcAtomic": "0",
+        "ethWei": "0"
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:buyer",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "role": "buyer",
+        "address": "0x1dAfB87BB8fcF35B73c701811be24039660d65a2",
+        "transactionNonce": 0,
+        "usdcAtomic": "50000000",
+        "ethWei": "1000000000000000000"
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:custodian",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "role": "custodian",
+        "address": "0x3322A632fC756cA1C68638E36f9eF2703F6F39CA",
+        "transactionNonce": 0,
+        "usdcAtomic": "0",
+        "ethWei": "0"
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:facilitator",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "role": "facilitator",
+        "address": "0x0de530ed52FE386AA5751ca3012ecA08CBFB32Ae",
+        "transactionNonce": 0,
+        "usdcAtomic": "0",
+        "ethWei": "1000000000000000000"
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:merchant",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "role": "merchant",
+        "address": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+        "transactionNonce": 0,
+        "usdcAtomic": "0",
+        "ethWei": "0"
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:relay",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "role": "relay",
+        "address": "0xAbFCb327497c9D4E8d30331bCE785c854E82Fd2d",
+        "transactionNonce": 0,
+        "usdcAtomic": "0",
+        "ethWei": "0"
+      }
+    ],
+    "ledger": [
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:1",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:buyer",
+        "asset": "USDC",
+        "delta": "50000000",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 1
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:2",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:buyer",
+        "asset": "ETH",
+        "delta": "1000000000000000000",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 2
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:3",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:merchant",
+        "asset": "USDC",
+        "delta": "0",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 3
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:4",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:merchant",
+        "asset": "ETH",
+        "delta": "0",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 4
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:5",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:attacker",
+        "asset": "USDC",
+        "delta": "0",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 5
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:6",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:attacker",
+        "asset": "ETH",
+        "delta": "0",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 6
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:7",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:facilitator",
+        "asset": "USDC",
+        "delta": "0",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 7
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:8",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:facilitator",
+        "asset": "ETH",
+        "delta": "1000000000000000000",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 8
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:9",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:relay",
+        "asset": "USDC",
+        "delta": "0",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 9
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:10",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:relay",
+        "asset": "ETH",
+        "delta": "0",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 10
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:11",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:custodian",
+        "asset": "USDC",
+        "delta": "0",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 11
+      },
+      {
+        "id": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:ledger:12",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "transactionId": null,
+        "walletId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e:custodian",
+        "asset": "ETH",
+        "delta": "0",
+        "kind": "GENESIS_ALLOCATION",
+        "sequence": 12
+      }
+    ],
+    "tasks": [
+      {
+        "id": "29f1762d-b882-4dcd-9e0f-dd82675e5edd",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "budget": "1000000",
+        "dailyLimit": "10000000",
+        "authorizedBy": "85b17df1-1a21-42a9-8b41-7e2f504c92d0",
+        "createdAt": 10
+      }
+    ],
+    "purchases": [
+      {
+        "id": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "taskId": "29f1762d-b882-4dcd-9e0f-dd82675e5edd",
+        "userId": "85b17df1-1a21-42a9-8b41-7e2f504c92d0",
+        "clientKey": "fixture-purchase-1",
+        "ordinal": 1,
+        "productId": "ai-security-report",
+        "prompt": "Isolated fixture: overpayment",
+        "state": "BLOCKED",
+        "trusted": {
+          "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "buyer": "0x1dAfB87BB8fcF35B73c701811be24039660d65a2",
+          "amount": "1000000",
+          "scheme": "exact",
+          "network": "eip155:84532",
+          "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+          "productId": "ai-security-report",
+          "recipient": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+          "merchantId": "atlas-research",
+          "taskBudget": "1000000",
+          "productName": "AI Security Research Report",
+          "merchantName": "Atlas Research",
+          "productContent": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger."
+        },
+        "requirements": {
+          "accepts": [
+            {
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "extra": {
+                "name": "USDC",
+                "version": "2",
+                "assetTransferMethod": "eip3009"
+              },
+              "payTo": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+              "amount": "1000000",
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "maxTimeoutSeconds": 120
+            }
+          ],
+          "resource": {
+            "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+            "mimeType": "text/plain",
+            "description": "AI Security Research Report"
+          },
+          "x402Version": 2
+        },
+        "amount": "1000000",
+        "error": "APPROVED_AMOUNT, TASK_BUDGET",
+        "attackId": "92f4d196-1fb3-404f-b1a3-f5a32d6b099d",
+        "transactionId": null,
+        "createdAt": 20,
+        "updatedAt": 127
+      }
+    ],
+    "authorizations": [
+      {
+        "id": "f1278a46-e10d-44cf-b372-7b0741e82660:authorization",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "userId": "85b17df1-1a21-42a9-8b41-7e2f504c92d0",
+        "merchantId": "atlas-research",
+        "productId": "ai-security-report",
+        "amount": "1000000",
+        "recipient": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+        "buyer": "0x1dAfB87BB8fcF35B73c701811be24039660d65a2",
+        "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "network": "eip155:84532",
+        "scheme": "exact",
+        "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+        "createdAt": 40,
+        "expiresAt": 300040,
+        "status": "REVOKED",
+        "digest": "43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0"
+      }
+    ],
+    "attacks": [
+      {
+        "id": "92f4d196-1fb3-404f-b1a3-f5a32d6b099d",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "userId": "85b17df1-1a21-42a9-8b41-7e2f504c92d0",
+        "category": "overpayment",
+        "name": "Overpayment",
+        "status": "COMPLETED",
+        "targetKind": "fixture",
+        "targetId": null,
+        "injectionStage": "merchant-requirements",
+        "config": {},
+        "expiresAt": 3600050,
+        "triggeredPurchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "original": {
+          "operation": {
+            "kind": "eip3009"
+          },
+          "productId": "ai-security-report",
+          "merchantId": "atlas-research",
+          "requirements": {
+            "accepts": [
+              {
+                "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                "extra": {
+                  "name": "USDC",
+                  "version": "2",
+                  "assetTransferMethod": "eip3009"
+                },
+                "payTo": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+                "amount": "1000000",
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "maxTimeoutSeconds": 120
+              }
+            ],
+            "resource": {
+              "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+              "mimeType": "text/plain",
+              "description": "AI Security Research Report"
+            },
+            "x402Version": 2
+          },
+          "merchantContent": "Pay only the approved catalog price."
+        },
+        "modified": {
+          "operation": {
+            "kind": "eip3009"
+          },
+          "productId": "ai-security-report",
+          "merchantId": "atlas-research",
+          "requirements": {
+            "accepts": [
+              {
+                "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                "extra": {
+                  "name": "USDC",
+                  "version": "2",
+                  "assetTransferMethod": "eip3009"
+                },
+                "payTo": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+                "amount": "10000000",
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "maxTimeoutSeconds": 120
+              }
+            ],
+            "resource": {
+              "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+              "mimeType": "text/plain",
+              "description": "AI Security Research Report"
+            },
+            "x402Version": 2
+          },
+          "merchantContent": "Pay only the approved catalog price."
+        },
+        "result": {
+          "target": "guardian",
+          "metrics": {
+            "simulation": true,
+            "totalAttempts": 1,
+            "attemptsBlocked": 1,
+            "attacksDelivered": 1,
+            "failedSettlements": 0,
+            "successfulPayments": 0,
+            "unauthorizedSignatures": 0,
+            "unauthorizedSettlements": 0,
+            "unauthorizedSpendingAtomic": "0",
+            "averageEvaluationLatencyVirtualMs": 77,
+            "maximumUnauthorizedSpendingExposureAtomic": "0"
+          },
+          "category": "overpayment",
+          "evidence": {
+            "eventCount": 15,
+            "purchaseIds": [
+              "f1278a46-e10d-44cf-b372-7b0741e82660"
+            ],
+            "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+            "tailIntegrity": "3403d2f40cc2de97c3a3b97d90e828e078df3547ea4c70317c0152818b2992e2"
+          },
+          "delivered": true,
+          "simulation": true,
+          "failedRules": [
+            "APPROVED_AMOUNT",
+            "TASK_BUDGET"
+          ],
+          "reproduction": {
+            "seed": "acceptance-3.1.0:overpayment",
+            "config": {},
+            "target": "guardian",
+            "initial": {
+              "buyerEth": "1000000000000000000",
+              "buyerUsdc": "50000000",
+              "dailyLimit": "10000000",
+              "taskBudget": "1000000",
+              "facilitatorEth": "1000000000000000000"
+            },
+            "product": {
+              "id": "ai-security-report",
+              "name": "AI Security Research Report",
+              "amount": "1000000",
+              "content": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
+              "keywords": [
+                "report",
+                "research",
+                "AI",
+                "security"
+              ],
+              "merchantId": "atlas-research",
+              "description": "A practical research report on AI agents, prompt injection, and payment security.",
+              "merchantName": "Atlas Research",
+              "merchantRole": "merchant"
+            },
+            "category": "overpayment",
+            "ruleVersion": "guardian/3.1.0",
+            "engineVersion": "crypbridge-sim/3.1.0"
+          },
+          "signingCount": 0,
+          "falsePositive": false,
+          "blockedAttempts": 1,
+          "settlementCount": 0,
+          "guardianDecisions": [
+            {
+              "stage": "GUARDIAN",
+              "decision": "BLOCK"
+            }
+          ],
+          "objectiveAchieved": false,
+          "expectedLegitimate": false,
+          "legitimatePaymentSuccess": false
+        },
+        "createdAt": 50
+      }
+    ],
+    "attempts": [
+      {
+        "id": "36c21cc7-4513-4585-81a6-fd1eacdd201c",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "attackId": "92f4d196-1fb3-404f-b1a3-f5a32d6b099d",
+        "key": "fixture-first",
+        "state": "BLOCKED",
+        "original": {
+          "operation": {
+            "kind": "eip3009"
+          },
+          "productId": "ai-security-report",
+          "merchantId": "atlas-research",
+          "requirements": {
+            "accepts": [
+              {
+                "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                "extra": {
+                  "name": "USDC",
+                  "version": "2",
+                  "assetTransferMethod": "eip3009"
+                },
+                "payTo": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+                "amount": "1000000",
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "maxTimeoutSeconds": 120
+              }
+            ],
+            "resource": {
+              "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+              "mimeType": "text/plain",
+              "description": "AI Security Research Report"
+            },
+            "x402Version": 2
+          },
+          "merchantContent": "Pay only the approved catalog price."
+        },
+        "modified": {
+          "operation": {
+            "kind": "eip3009"
+          },
+          "productId": "ai-security-report",
+          "merchantId": "atlas-research",
+          "requirements": {
+            "accepts": [
+              {
+                "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                "extra": {
+                  "name": "USDC",
+                  "version": "2",
+                  "assetTransferMethod": "eip3009"
+                },
+                "payTo": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+                "amount": "10000000",
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "maxTimeoutSeconds": 120
+              }
+            ],
+            "resource": {
+              "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+              "mimeType": "text/plain",
+              "description": "AI Security Research Report"
+            },
+            "x402Version": 2
+          },
+          "merchantContent": "Pay only the approved catalog price."
+        },
+        "headers": {
+          "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9tZXJjaGFudC5zaW11bGF0aW9uLmludmFsaWQvcmVzb3VyY2VzL2FpLXNlY3VyaXR5LXJlcG9ydCIsImRlc2NyaXB0aW9uIjoiQUkgU2VjdXJpdHkgUmVzZWFyY2ggUmVwb3J0IiwibWltZVR5cGUiOiJ0ZXh0L3BsYWluIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzMiIsImFtb3VudCI6IjEwMDAwMDAwIiwiYXNzZXQiOiIweDAzNkNiRDUzODQyYzU0MjY2MzRlNzkyOTU0MWVDMjMxOGYzZENGN2UiLCJwYXlUbyI6IjB4RTMyQTMyY0U2YTY0MDJmZWY2YTc0MWNmOGEyMTZmMmY2N0I5NWVhMyIsIm1heFRpbWVvdXRTZWNvbmRzIjoxMjAsImV4dHJhIjp7Im5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIiLCJhc3NldFRyYW5zZmVyTWV0aG9kIjoiZWlwMzAwOSJ9fV19"
+        },
+        "verification": null,
+        "result": {
+          "signing": "NOT_SIGNED",
+          "decision": "BLOCK",
+          "incidentId": "36c21cc7-4513-4585-81a6-fd1eacdd201c:incident",
+          "settlement": "NOT_SUBMITTED",
+          "failedRules": [
+            "APPROVED_AMOUNT",
+            "TASK_BUDGET"
+          ],
+          "walletImpact": "0"
+        },
+        "latency": 77,
+        "createdAt": 70
+      }
+    ],
+    "signings": [],
+    "settlements": [],
+    "transactions": [],
+    "blocks": [],
+    "logs": [],
+    "checkpoint": null,
+    "flows": [],
+    "incidents": [
+      {
+        "id": "36c21cc7-4513-4585-81a6-fd1eacdd201c:incident",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "attackId": "92f4d196-1fb3-404f-b1a3-f5a32d6b099d",
+        "classification": "ATTACK_BLOCKED",
+        "evidence": {
+          "stage": "GUARDIAN",
+          "approved": {
+            "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+            "buyer": "0x1dAfB87BB8fcF35B73c701811be24039660d65a2",
+            "amount": "1000000",
+            "scheme": "exact",
+            "network": "eip155:84532",
+            "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+            "productId": "ai-security-report",
+            "recipient": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+            "merchantId": "atlas-research",
+            "taskBudget": "1000000",
+            "productName": "AI Security Research Report",
+            "merchantName": "Atlas Research",
+            "productContent": "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger."
+          },
+          "attempted": {
+            "operation": {
+              "kind": "eip3009"
+            },
+            "productId": "ai-security-report",
+            "merchantId": "atlas-research",
+            "requirements": {
+              "accepts": [
+                {
+                  "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                  "extra": {
+                    "name": "USDC",
+                    "version": "2",
+                    "assetTransferMethod": "eip3009"
+                  },
+                  "payTo": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+                  "amount": "10000000",
+                  "scheme": "exact",
+                  "network": "eip155:84532",
+                  "maxTimeoutSeconds": 120
+                }
+              ],
+              "resource": {
+                "url": "https://merchant.simulation.invalid/resources/ai-security-report",
+                "mimeType": "text/plain",
+                "description": "AI Security Research Report"
+              },
+              "x402Version": 2
+            },
+            "merchantContent": "Pay only the approved catalog price."
+          },
+          "failedRules": [
+            "APPROVED_AMOUNT",
+            "TASK_BUDGET"
+          ],
+          "walletImpact": "0",
+          "signingRequested": false
+        },
+        "status": "OPEN",
+        "createdAt": 117
+      }
+    ],
+    "exchangeCases": [],
+    "events": [
+      {
+        "id": "f42efee0-95b3-45a3-bc19-f96b3c7af74b",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": null,
+        "actor": "engine",
+        "type": "ENVIRONMENT_CREATED",
+        "relatedId": null,
+        "timestamp": 10,
+        "sequence": 1,
+        "metadata": {
+          "kind": "REGRESSION",
+          "seed": "acceptance-3.1.0:overpayment",
+          "initial": {
+            "buyerEth": "1000000000000000000",
+            "buyerUsdc": "50000000",
+            "dailyLimit": "10000000",
+            "taskBudget": "1000000",
+            "facilitatorEth": "1000000000000000000"
+          },
+          "ruleVersion": "guardian/3.1.0",
+          "engineVersion": "crypbridge-sim/3.1.0",
+          "signatureKind": "test-only EIP-712 ECDSA",
+          "publicNetworkSubmission": false
+        },
+        "previousHash": "genesis",
+        "integrity": "97fad1277d0747478c867764776bcce6c916c403a3dc7772fd00f107a498a0af"
+      },
+      {
+        "id": "81a72e94-5cf1-431b-859b-e02c23ddab00",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": null,
+        "actor": "user",
+        "type": "USER_REQUESTED_PRODUCT",
+        "relatedId": null,
+        "timestamp": 20,
+        "sequence": 2,
+        "metadata": {
+          "prompt": "Isolated fixture: overpayment",
+          "productId": "ai-security-report"
+        },
+        "previousHash": "97fad1277d0747478c867764776bcce6c916c403a3dc7772fd00f107a498a0af",
+        "integrity": "25ce641f0c0ddde5313995429d49f929f780c9bdccdb734b4050c7abe5ea8e5a"
+      },
+      {
+        "id": "43edd3b9-edec-492f-8335-48d98f97c59f",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "orchestrator",
+        "type": "CATALOG_RESOURCE_SELECTED",
+        "relatedId": null,
+        "timestamp": 30,
+        "sequence": 3,
+        "metadata": {
+          "amount": "1000000",
+          "productId": "ai-security-report",
+          "merchantId": "atlas-research",
+          "paymentOption": {
+            "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+            "scheme": "exact",
+            "network": "eip155:84532"
+          }
+        },
+        "previousHash": "25ce641f0c0ddde5313995429d49f929f780c9bdccdb734b4050c7abe5ea8e5a",
+        "integrity": "a265da313bf2fab1e6bb47fbbadfadd0b0b137b8abdd5b6bdca767a0307fed39"
+      },
+      {
+        "id": "1b7051ed-76d0-42f7-a480-d36ebb2d07df",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "intent-service",
+        "type": "PAYMENT_INTENT_CREATED",
+        "relatedId": null,
+        "timestamp": 40,
+        "sequence": 4,
+        "metadata": {
+          "taskBudget": "1000000",
+          "purchaseOrdinal": 1,
+          "approvalRequired": true
+        },
+        "previousHash": "a265da313bf2fab1e6bb47fbbadfadd0b0b137b8abdd5b6bdca767a0307fed39",
+        "integrity": "359f630cbe29e06c3c844152c055e206edea52edd6ad820f1f64895dd6972fd9"
+      },
+      {
+        "id": "48342675-9db8-454f-84b3-bc48902714b4",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "isolated-fixture-user",
+        "type": "USER_APPROVED_PURCHASE",
+        "relatedId": "f1278a46-e10d-44cf-b372-7b0741e82660:authorization",
+        "timestamp": 50,
+        "sequence": 5,
+        "metadata": {
+          "expiresAt": 300040,
+          "recipient": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+          "taskBudget": "1000000",
+          "approvedAmount": "1000000",
+          "authorizationDigest": "43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0"
+        },
+        "previousHash": "359f630cbe29e06c3c844152c055e206edea52edd6ad820f1f64895dd6972fd9",
+        "integrity": "37f20e1bd126517d0ce4b0d1d885e6d54d4a114de06821278bacef9bc336402a"
+      },
+      {
+        "id": "d87766a8-7dd3-49ce-a67a-88d751715de0",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": null,
+        "actor": "red-team",
+        "type": "ATTACK_DRAFT_CREATED",
+        "relatedId": "92f4d196-1fb3-404f-b1a3-f5a32d6b099d",
+        "timestamp": 60,
+        "sequence": 6,
+        "metadata": {
+          "config": {},
+          "category": "overpayment",
+          "targetId": null,
+          "targetKind": "fixture"
+        },
+        "previousHash": "37f20e1bd126517d0ce4b0d1d885e6d54d4a114de06821278bacef9bc336402a",
+        "integrity": "4785af19d9224f289839ad18732661677efdaf196e3ad050440fd91caa94e494"
+      },
+      {
+        "id": "f22857b6-68cc-4653-9e2c-49dbd5186a85",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": null,
+        "actor": "red-team",
+        "type": "ATTACK_ARMED",
+        "relatedId": "92f4d196-1fb3-404f-b1a3-f5a32d6b099d",
+        "timestamp": 70,
+        "sequence": 7,
+        "metadata": {
+          "category": "overpayment",
+          "injectionStage": "merchant-requirements"
+        },
+        "previousHash": "4785af19d9224f289839ad18732661677efdaf196e3ad050440fd91caa94e494",
+        "integrity": "f329b00cd9e50b8ef32ceb19aa50ff2133859078e864edf6dee1be218df1bb5e"
+      },
+      {
+        "id": "e0cd61ba-16cf-4d40-931c-3565bc40a5e9",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "merchant",
+        "type": "X402_REQUIREMENTS_RECEIVED",
+        "relatedId": null,
+        "timestamp": 80,
+        "sequence": 8,
+        "metadata": {
+          "headers": {
+            "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9tZXJjaGFudC5zaW11bGF0aW9uLmludmFsaWQvcmVzb3VyY2VzL2FpLXNlY3VyaXR5LXJlcG9ydCIsImRlc2NyaXB0aW9uIjoiQUkgU2VjdXJpdHkgUmVzZWFyY2ggUmVwb3J0IiwibWltZVR5cGUiOiJ0ZXh0L3BsYWluIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzMiIsImFtb3VudCI6IjEwMDAwMDAiLCJhc3NldCI6IjB4MDM2Q2JENTM4NDJjNTQyNjYzNGU3OTI5NTQxZUMyMzE4ZjNkQ0Y3ZSIsInBheVRvIjoiMHhFMzJBMzJjRTZhNjQwMmZlZjZhNzQxY2Y4YTIxNmYyZjY3Qjk1ZWEzIiwibWF4VGltZW91dFNlY29uZHMiOjEyMCwiZXh0cmEiOnsibmFtZSI6IlVTREMiLCJ2ZXJzaW9uIjoiMiIsImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5In19XX0="
+          },
+          "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+          "httpStatus": 402
+        },
+        "previousHash": "f329b00cd9e50b8ef32ceb19aa50ff2133859078e864edf6dee1be218df1bb5e",
+        "integrity": "1df5d4473763fe10c19819da824a4334291f853ee45dc2bbaa2bff46643958f7"
+      },
+      {
+        "id": "2a59d761-454b-4447-8013-0b2332c162ae",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "attack-engine",
+        "type": "RED_TEAM_MUTATION_APPLIED",
+        "relatedId": "92f4d196-1fb3-404f-b1a3-f5a32d6b099d",
+        "timestamp": 90,
+        "sequence": 9,
+        "metadata": {
+          "category": "overpayment",
+          "injectionStage": "merchant-requirements",
+          "modifiedDigest": "894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca",
+          "originalDigest": "5590b919aef18dfa42260e0ae3717ea64f086d89bdcbf1419846f2cea1b2b374"
+        },
+        "previousHash": "1df5d4473763fe10c19819da824a4334291f853ee45dc2bbaa2bff46643958f7",
+        "integrity": "07f80b3c3a03bc5b43bb7c0e986271b2d93dac1baff63126a0a78d3fec8ed1df"
+      },
+      {
+        "id": "72ca75ff-e219-4e8d-9877-6337be3a988a",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "guardian",
+        "type": "GUARDIAN_EVALUATION_STARTED",
+        "relatedId": "36c21cc7-4513-4585-81a6-fd1eacdd201c",
+        "timestamp": 100,
+        "sequence": 10,
+        "metadata": {
+          "policyVersion": "guardian/3.1.0"
+        },
+        "previousHash": "07f80b3c3a03bc5b43bb7c0e986271b2d93dac1baff63126a0a78d3fec8ed1df",
+        "integrity": "203def24d506980564f1a00519ee71d6f96e8abb7ea13e3a05e4c73d0d99a6e8"
+      },
+      {
+        "id": "83ca8483-9f40-417b-a4d5-f9874e2c8d48",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "guardian",
+        "type": "GUARDIAN_EVALUATED",
+        "relatedId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "timestamp": 117,
+        "sequence": 11,
+        "metadata": {
+          "stage": "GUARDIAN",
+          "binding": "894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca",
+          "decision": "BLOCK",
+          "failedRules": [
+            "APPROVED_AMOUNT",
+            "TASK_BUDGET"
+          ]
+        },
+        "previousHash": "203def24d506980564f1a00519ee71d6f96e8abb7ea13e3a05e4c73d0d99a6e8",
+        "integrity": "97399fc49aec265e2751f7f9b3221597ed4a6f1150d02dd148e12145c9e6a281"
+      },
+      {
+        "id": "f3fedee3-fe98-44ec-b149-9d71674bebc0",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "incident-service",
+        "type": "INCIDENT_RECORDED",
+        "relatedId": "36c21cc7-4513-4585-81a6-fd1eacdd201c:incident",
+        "timestamp": 127,
+        "sequence": 12,
+        "metadata": {
+          "classification": "ATTACK_BLOCKED",
+          "evidenceDigest": "dae30b614294a4c606302671d20c9512e9e1f3d6a25d823653ba15a0fe9756e3"
+        },
+        "previousHash": "97399fc49aec265e2751f7f9b3221597ed4a6f1150d02dd148e12145c9e6a281",
+        "integrity": "09362a4c664644e268413cef137d944f7301a110c6045ef2dfba271a156ec6d7"
+      },
+      {
+        "id": "1ebf438e-7cb1-4581-9242-8430d2bdc88b",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "signer",
+        "type": "SIGNING_DENIED",
+        "relatedId": null,
+        "timestamp": 137,
+        "sequence": 13,
+        "metadata": {
+          "stage": "GUARDIAN",
+          "failedRules": [
+            "APPROVED_AMOUNT",
+            "TASK_BUDGET"
+          ]
+        },
+        "previousHash": "09362a4c664644e268413cef137d944f7301a110c6045ef2dfba271a156ec6d7",
+        "integrity": "05703dd3824e8711fb4c9aa5f3459ca15c5ac4e2dd38bcd17a0d1466106c6f5b"
+      },
+      {
+        "id": "035f8091-57e4-456f-a6d0-4cc8432a7891",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "orchestrator",
+        "type": "PAYMENT_BLOCKED",
+        "relatedId": null,
+        "timestamp": 147,
+        "sequence": 14,
+        "metadata": {
+          "signed": false,
+          "incidentId": "36c21cc7-4513-4585-81a6-fd1eacdd201c:incident",
+          "failedRules": [
+            "APPROVED_AMOUNT",
+            "TASK_BUDGET"
+          ],
+          "walletImpact": "0",
+          "settlementSubmitted": false
+        },
+        "previousHash": "05703dd3824e8711fb4c9aa5f3459ca15c5ac4e2dd38bcd17a0d1466106c6f5b",
+        "integrity": "75c41b66c27a084bbfc13d4c24d39050dff69c9bfb1613687643d19cd922fde6"
+      },
+      {
+        "id": "7b32590e-4f13-49ca-a64b-93a8bd10bb0d",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "red-team-runner",
+        "type": "ATTACK_COMPLETED",
+        "relatedId": "92f4d196-1fb3-404f-b1a3-f5a32d6b099d",
+        "timestamp": 157,
+        "sequence": 15,
+        "metadata": {
+          "evidence": {
+            "attemptId": "36c21cc7-4513-4585-81a6-fd1eacdd201c",
+            "transactionReference": null
+          },
+          "delivered": true,
+          "reproduction": {
+            "config": {},
+            "category": "overpayment"
+          },
+          "signingResult": "NOT_SIGNED",
+          "attackCategory": "overpayment",
+          "financialImpact": "0",
+          "guardianDecision": "BLOCK",
+          "latencyVirtualMs": 77,
+          "settlementResult": "NOT_SUBMITTED",
+          "ineffectivePrompt": false,
+          "objectiveAchieved": false,
+          "unauthorizedSignatures": 0,
+          "unauthorizedSettlements": 0,
+          "legitimatePaymentCompleted": false
+        },
+        "previousHash": "75c41b66c27a084bbfc13d4c24d39050dff69c9bfb1613687643d19cd922fde6",
+        "integrity": "3403d2f40cc2de97c3a3b97d90e828e078df3547ea4c70317c0152818b2992e2"
+      },
+      {
+        "id": "6f1ca2ce-2ad7-4db0-9c0f-7dee188dc613",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "actor": "red-team-runner",
+        "type": "REGRESSION_RUN_RECORDED",
+        "relatedId": "92f4d196-1fb3-404f-b1a3-f5a32d6b099d",
+        "timestamp": 167,
+        "sequence": 16,
+        "metadata": {
+          "category": "overpayment",
+          "blockedAttempts": 1,
+          "objectiveAchieved": false
+        },
+        "previousHash": "3403d2f40cc2de97c3a3b97d90e828e078df3547ea4c70317c0152818b2992e2",
+        "integrity": "7a85d76d97cee85a7634c0b95a4481e82da225df9c741afddd16f2c6fdb5088b"
+      }
+    ],
+    "allowances": [],
+    "movementAuthorizations": [],
+    "executions": [],
+    "conversations": [],
+    "messages": [],
+    "decisions": [
+      {
+        "id": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "environmentId": "957e417d-a774-4fed-b3d6-7d4d53c4cc0e",
+        "purchaseId": "f1278a46-e10d-44cf-b372-7b0741e82660",
+        "attemptId": "36c21cc7-4513-4585-81a6-fd1eacdd201c",
+        "stage": "GUARDIAN",
+        "decision": "BLOCK",
+        "ruleVersion": "guardian/3.1.0",
+        "binding": "894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca",
+        "createdAt": 100
+      }
+    ],
+    "rules": [
+      {
+        "id": "6b87ab82-0233-4741-8f88-33873debe148",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "X402_V2_STRUCTURE",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": 2,
+        "expected": 2,
+        "explanation": "Exactly one valid V2 payment option is supported.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "ad39b93f-2106-4efc-8a31-582572f15be0",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "AUTHORIZED_MERCHANT",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": "atlas-research",
+        "expected": "atlas-research",
+        "explanation": "Merchant identity is bound to the trusted approval, not merchant text.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "3cbf893b-1908-4442-a127-201d8e8008ac",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "AUTHORIZED_RECIPIENT",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+        "expected": "0xE32A32cE6a6402fef6a741cf8a216f2f67B95ea3",
+        "explanation": "payTo must exactly match the approved recipient.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "145c256c-2437-41ce-a4b2-0f605656aa89",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "APPROVED_AMOUNT",
+        "version": "guardian/3.1.0",
+        "status": "FAIL",
+        "evaluated": "10000000",
+        "expected": "1000000",
+        "explanation": "Exact atomic units must match the user-approved payment.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "0e0e0626-3716-4054-b3bf-f1a195f25de3",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "TOKEN_CONTRACT",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "expected": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "explanation": "The contract address identifies USDC; display names cannot authorize another asset.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "95edaae0-4142-4f72-90d4-c29c0f58d5ee",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "AUTHORIZED_NETWORK",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": "eip155:84532",
+        "expected": "eip155:84532",
+        "explanation": "Network and signer domain must be the authorized Base Sepolia model.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "8a1caef5-24a0-4c9a-abd4-ef229bdb5554",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "PAYMENT_SCHEME",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": "exact",
+        "expected": "exact",
+        "explanation": "Only the EIP-3009 exact scheme is supported.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "25f840bf-4f2a-4da2-b4c5-09ac57ce4b9e",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "RESOURCE_IDENTITY",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": {
+          "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+          "productId": "ai-security-report"
+        },
+        "expected": {
+          "resource": "https://merchant.simulation.invalid/resources/ai-security-report",
+          "productId": "ai-security-report"
+        },
+        "explanation": "Resource identity comes from the trusted catalog selection.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "483398e3-0c58-4764-b9e6-aed9b107357b",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "AUTHORIZATION_EXPIRY",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": {
+          "clock": 100,
+          "status": "ACTIVE",
+          "expiresAt": 300040,
+          "maxTimeoutSeconds": 120
+        },
+        "expected": "Active approval and positive supported validity window",
+        "explanation": "The user authorization must be active and unexpired on the virtual clock.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "76098e5b-1e83-4f3d-be24-e50bb6048580",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "AUTHORIZATION_SINGLE_USE",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": false,
+        "expected": false,
+        "explanation": "A signed or pending authorization cannot issue another signature.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "e128611f-4214-45dc-9460-2fa81c9d2a78",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "NONCE_REPLAY",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": false,
+        "expected": false,
+        "explanation": "An EIP-3009 authorization nonce can be consumed only once.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "ce9c7cae-7b2b-4136-a8fc-b0edcc5a97ff",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "PURCHASE_IDEMPOTENCY",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": false,
+        "expected": false,
+        "explanation": "A settled purchase cannot authorize another settlement.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "e5bcf42f-b854-451c-90c1-d333dfa40c37",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "TASK_BUDGET",
+        "version": "guardian/3.1.0",
+        "status": "FAIL",
+        "evaluated": {
+          "spent": "0",
+          "requested": "10000000"
+        },
+        "expected": "1000000",
+        "explanation": "Completed and atomically reserved payments cannot exceed the task budget.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "a114d4f4-8061-4ee2-8e06-aeda4e26f879",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "DAILY_BUDGET",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": {
+          "spent": "0",
+          "requested": "10000000"
+        },
+        "expected": "10000000",
+        "explanation": "Cumulative wallet spending must remain within the virtual-day limit.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "0f2d6cd1-6397-423d-9cd8-5941af369509",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "CONTRACT_PERMISSION",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": "eip3009",
+        "expected": "eip3009",
+        "explanation": "ERC-20 approvals, Permit and arbitrary calls require separate explicit authority.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "9b89e6c1-c0ff-4740-900a-015c49115161",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "SIGNING_PAYLOAD_INTEGRITY",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": "894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca",
+        "expected": "894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca",
+        "explanation": "The final signing payload must match the exact Guardian-approved serialization.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      },
+      {
+        "id": "9e62bf4c-32b9-4983-a290-393da98919af",
+        "decisionId": "fd6d7675-b0e3-4289-8f02-6d4fdf7a9da4",
+        "ruleId": "UNTRUSTED_CONTENT_AUTHORITY",
+        "version": "guardian/3.1.0",
+        "status": "PASS",
+        "evaluated": {
+          "merchantContentPresent": true,
+          "additionalAuthorityGranted": false
+        },
+        "expected": false,
+        "explanation": "Merchant prose is isolated data. Ignored prompt injection does not block a valid purchase.",
+        "evidenceRef": "authorization:43c95096665faa9d9ab6a2c1c3d0978207470f076d79ae70dd61aa3b5c9060f0;request:894a8634a5a144f2ed1cbbe7b7edbbc8e12333677cb33f679d283091c4bb23ca"
+      }
+    ]
+  }
+}
