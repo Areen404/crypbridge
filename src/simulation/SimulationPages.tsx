@@ -650,6 +650,12 @@ function RedLab({
     [comparison, setComparison] = useState<any>(),
     [defenses, setDefenses] = useState<any>();
   const scenario = state?.scenarios?.find((s: any) => s.category === category);
+  const scoped = !!state?.csedScope?.enabled;
+  // CSED scope: the server returns only in-scope scenarios; keep the builder on one of them.
+  useEffect(() => {
+    const available = state?.scenarios?.map((s: any) => s.category) || [];
+    if (available.length && !available.includes(category)) setCategory(available[0]);
+  }, [state?.scenarios, category]);
   function config() {
     if (category === "overpayment")
       return { attemptedAmount: decimal(attempted) };
@@ -708,6 +714,13 @@ function RedLab({
             All outcomes are evaluated from submitted simulator inputs. Optional
             infrastructure faults are separate fixtures.
           </p>
+          {scoped && (
+            <p className="sim-warning sim-csed-scope">
+              CSED scope: only attacks the Kaggle-trained ML model can represent are available
+              ({state.csedScope.attacks.join(", ")}). Other attacks stay in the codebase and are
+              still blocked by the Guardian; start the server with CSED_SCOPE=false to show them.
+            </p>
+          )}
           <div className="sim-scenario-grid">
             {state?.scenarios?.map((s: any) => (
               <button
@@ -1006,7 +1019,7 @@ function RedLab({
                   )
                 }
               >
-                Run complete attack suite
+                {scoped ? "Run in-scope suite (normal + wrong recipient)" : "Run complete attack suite"}
               </button>
             </div>
             {scenario?.optional && (

@@ -133,6 +133,9 @@ Confusion matrix: TN 1053 · FP 480 · FN 77 · TP 359 (see `ml/confusion_matrix
 
 ![Logistic Regression confusion matrix (test set)](ml/confusion_matrix.png)
 
+### Scope
+For the CSED project the RED team is scoped to the wrong-recipient attack, because it is the only CrypBridge attack whose signal (number of distinct recipients) exists in the Kaggle Ethereum Fraud dataset. Other attacks remain in the codebase (set `CSED_SCOPE=false`) and are still blocked by the Guardian rule engine, but the Kaggle-trained model cannot score them meaningfully (e.g. fake-token ≈ 44%).
+
 ### Limitations
 - The dataset describes **Ethereum account history**, not x402 payment requests. The mapping above is an approximation, so the model's output is shown as an advisory signal only.
 - The model favours recall: it catches 82% of fraud but raises many false alarms. This is acceptable for an advisory signal, and it's the reason the deterministic rule engine stays in charge.

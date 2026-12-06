@@ -41,7 +41,7 @@ import {
   seedSchema,
   walletId,
 } from "./core";
-import { categories, scenarioLibrary, validateConfig } from "./scenarios";
+import { categories, validateConfig, assertCsedScope, inCsedScope, csedScope, visibleScenarios, ML_SCOPED_ATTACKS } from "./scenarios";
 import {
   createPurchase,
   approveAndExecute,
@@ -262,7 +262,8 @@ labRouter.get("/state", async (req, res) => {
     simulation: true,
     environment: e,
     catalog: productsForEnvironment(await db.labProduct.findMany({ where: { available: true, catalogVisible: true }, orderBy: { id: "asc" } }), await db.labWallet.findMany({ where: { environmentId: id } })).map(publicProduct),
-    scenarios: scenarioLibrary,
+    scenarios: visibleScenarios(),
+    csedScope: csedScope() ? { enabled: true, attacks: ML_SCOPED_ATTACKS } : { enabled: false, attacks: categories },
     attacks: await db.labAttack.findMany({
       where: { environmentId: id },
       orderBy: { createdAt: "desc" },
@@ -674,6 +675,7 @@ labRouter.post("/attacks", role("red"), async (req, res) => {
     })
     .strict()
     .parse(req.body);
+  assertCsedScope(b.category);
   if (b.targetKind !== "next" && !b.targetId)
     throw new AppError(400, "TARGET_REQUIRED", "Choose the scoped target");
   res.json(
@@ -734,12 +736,14 @@ labRouter.post("/runs", role("red"), async (req, res) => {
     })
     .strict()
     .parse(req.body);
+  assertCsedScope(b.category);
   res.json(
     await runScenario(scope(res), b.category, b.seed, b.config, b.target),
   );
 });
 labRouter.post("/comparisons", role("red"), async (req, res) => {
   const b = z.object({ category: z.enum(comparisonCategories), seed: seedSchema, config: z.unknown().default({}) }).strict().parse(req.body);
+  assertCsedScope(b.category);
   res.json(await compareDefenses(scope(res), b.category, b.seed, b.config));
 });
 labRouter.post("/comparisons/:id/replay", role("red"), async (req, res) => res.json(await replayComparison(scope(res), String(req.params.id))));
@@ -759,8 +763,11 @@ labRouter.post("/suite", role("red"), async (req, res) => {
     })
     .strict()
     .parse(req.body);
+  for (const category of b.categories || []) assertCsedScope(category);
+  // Default suite: the legitimate control plus every in-scope attack (unchanged when CSED_SCOPE=false).
+  const selected = b.categories || (["normal", ...categories.slice(0, 10)] as const).filter(c => inCsedScope(c));
   const results = [];
-  for (const category of b.categories || ["normal", ...categories.slice(0, 10)])
+  for (const category of selected)
     results.push(
       await runScenario(scope(res), category, b.seed + ":" + category),
     );

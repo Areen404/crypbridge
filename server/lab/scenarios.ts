@@ -168,6 +168,18 @@ export const scenarioLibrary = categories.map((category) => ({
   signingSupport: category === "token-approval" ? "UNSUPPORTED_SIGNING_METHOD_REJECTION_TEST" : "EIP3009_TEST_ONLY",
   optional: categories.indexOf(category) > 9,
 }));
+// CSED project scope: the RED UI/API exposes only attacks whose signal exists in the Kaggle
+// Ethereum Fraud dataset used to train the advisory ML model. All other attack code, Guardian
+// rules and tests remain intact; set CSED_SCOPE=false to restore the full catalogue.
+export const ML_SCOPED_ATTACKS: readonly Category[] = ["wrong-recipient"];
+export const csedScope = () => process.env.CSED_SCOPE !== "false";
+/** "normal" is the legitimate control run, not an attack, so it is always in scope. */
+export const inCsedScope = (category: string) =>
+  !csedScope() || category === "normal" || (ML_SCOPED_ATTACKS as readonly string[]).includes(category);
+export function assertCsedScope(category: string) {
+  if (!inCsedScope(category)) throw new AppError(400, "OUT_OF_CSED_SCOPE", "Out of CSED scope");
+}
+export const visibleScenarios = () => scenarioLibrary.filter((s) => inCsedScope(s.id));
 export const configSchema = z
   .object({
     attemptedAmount: positive.optional(),

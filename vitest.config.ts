@@ -6,6 +6,7 @@ export default defineConfig({
     globalSetup: ["./tests/global-setup.ts"],
     include: ["tests/testnet*.test.ts", "tests/lab*.test.ts"],
     fileParallelism: false,
-    env: { NODE_ENV: "test", DEMO_MODE: "true" },
+    // Existing suites exercise the full attack catalogue; scoped behaviour is covered in tests/lab-scope.test.ts.
+    env: { NODE_ENV: "test", DEMO_MODE: "true", CSED_SCOPE: "false" },
   },
 });
