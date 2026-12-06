@@ -215,6 +215,7 @@ npm run deploy:cloudflare    # deploy:worker (wrangler deploy) + deploy:pages (b
 
 - Dataset: [Ethereum Fraud Detection Dataset](https://www.kaggle.com/datasets/vagifa/ethereum-frauddetection-dataset) by **vagifa** on Kaggle.
 - CrypBridge started as a hackathon project and was extended with the ML fraud-scoring component for the CSED project.
+- Built with assistance from AI coding tools (Claude Code, Replit Agent).
 
 ## License
 
