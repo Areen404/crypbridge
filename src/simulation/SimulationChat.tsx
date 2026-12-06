@@ -1,6 +1,7 @@
 import { ProductImage } from './ProductImage';
 import { RefundControls } from "./RefundControls";
 import { AttackReceipt } from "./AttackReceipt";
+import { MlPredictionPanel } from "./MlBadge";
 import { readJsonResponse } from "../json-response";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -420,6 +421,8 @@ export function PaymentCard({
   const unsupported = p.attackExecutions?.some((e: any) => e.permission?.support === "UNSUPPORTED_SIGNING_METHOD");
   const resultLabel = unsupported ? "Unsupported signing operation" : unauthorized ? "Unauthorized payment completed" : outcome(p.state);
   const attempted = last?.modified?.requirements?.accepts?.[0];
+  // Latest Guardian/Signer decision carries the advisory ML score (from inspectPurchase).
+  const latestDecision = p.decisions?.at(-1);
   return (
     <article id={"payment-" + p.id} className="cb-receipt sim-payment-card" aria-live="polite">
       <div className="cb-receipt-heading">
@@ -436,6 +439,9 @@ export function PaymentCard({
           <h2 className={statusTone(busy === p.id ? "AUTHORIZED" : unsupported ? "UNAVAILABLE" : unauthorized ? "UNAUTHORIZED" : p.state)}>{busy === p.id ? "Processing payment" : resultLabel}</h2>
         </div>
       </div>
+      {latestDecision && busy !== p.id && (
+        <MlPredictionPanel ml={latestDecision.ml} decision={latestDecision.decision} />
+      )}
       <h3>{t.productName}</h3>
       <dl>
         <div>

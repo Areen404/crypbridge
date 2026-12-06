@@ -31,6 +31,7 @@ import { db, defaultPolicy } from "./config";
 import { fixture, validate, uint } from "./engine";
 import { assess, categories } from "./attacks";
 export const app = express();
+app.set("trust proxy", 1);
 app.use(helmet());
 app.use(express.json({ limit: "64kb" }));
 // Workers enforce the same quota through durable coordination, not isolate-local timers.

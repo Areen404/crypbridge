@@ -968,3 +968,17 @@
 
 .sim-ml-badge { margin-left: 6px; border: 1px solid transparent; white-space: nowrap; cursor: help; }
 td > .sim-ml-badge { margin-left: 0; }
+/* ML prediction panel on the Blue payment result card (matches .sim-security-alert spacing). */
+.sim-ml-panel { --ml-fill: #94A3B8; border: 1px solid var(--line); border-radius: 11px; padding: 16px; margin: 0 0 22px; background: #fbfcfe; line-height: 1.6; }
+.sim-ml-panel.status-review { --ml-fill: #D97706; }
+.sim-ml-panel.status-danger { --ml-fill: #DC2626; }
+.sim-ml-panel, .sim-ml-panel.status-review, .sim-ml-panel.status-danger, .sim-ml-panel.status-neutral { color: inherit; }
+.sim-ml-panel > small { display: block; font-size: 9px; letter-spacing: 1px; font-weight: 600; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+.sim-ml-headline { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sim-ml-headline strong { font-size: 20px; font-weight: 600; letter-spacing: -0.4px; }
+.sim-ml-headline .cb-status { border: 1px solid transparent; }
+.sim-ml-bar { height: 8px; border-radius: 999px; background: #EEF2F7; overflow: hidden; margin: 10px 0 12px; }
+.sim-ml-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--ml-fill); transition: width .3s ease; }
+.sim-ml-meta { font-size: 10px; color: #626b7a; margin: 0; }
+.sim-ml-agreement { font-size: 11px; margin: 6px 0 0; }
+.sim-ml-unavailable { font-size: 12px; color: #64748B; margin: 0 0 8px; }
