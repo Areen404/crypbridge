@@ -79,6 +79,7 @@ Screenshots are taken from the live demo (Cloudflare D1 backend).
 - Preprocessing: median fill → clip at 0 → `log1p` (the values are heavy-tailed) → `StandardScaler`.
 - Split: 80/20, stratified, `random_state=42` (7,872 training rows, 1,969 test rows).
 - Code: [`ml/train.py`](ml/train.py). Output: [`ml/model.json`](ml/model.json) (scaler means/scales + weights), [`ml/metrics.json`](ml/metrics.json), [`ml/confusion_matrix.png`](ml/confusion_matrix.png).
+- 📓 **Analysis notebook: [`ml/analysis.ipynb`](ml/analysis.ipynb)** (executed, with all outputs). It covers EDA, preprocessing, training, evaluation (ROC and precision-recall curves), coefficient interpretation, a threshold table, the CrypBridge scenario scores, and an assertion that it reproduces `ml/model.json` exactly.
 
 ### Feature mapping (dataset → CrypBridge)
 | Dataset column | Model feature | CrypBridge equivalent (`featuresFrom`) | Related attacks |

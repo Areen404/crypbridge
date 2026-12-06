@@ -2,6 +2,8 @@
 
 *CSED project report · Areen404 · 2026*
 
+> The full executed analysis (EDA, plots, threshold table and model export) is in [`ml/analysis.ipynb`](../ml/analysis.ipynb).
+
 ## 1. Problem
 
 With the x402 protocol an AI agent pays for web resources inline. The merchant returns a `402 Payment Required` response describing the amount, token, network and recipient (`payTo`), and the agent signs a matching authorization. If the merchant is malicious or compromised, it can change those fields after the user approved the purchase. The most direct example is the **wrong-recipient attack**: the merchant swaps `payTo` for an attacker's wallet.
@@ -109,6 +111,8 @@ These limitations are why the model is presented strictly as an **advisory** sig
 - Compare with tree models (gradient boosting) and report SHAP-style explanations next to the Guardian rules.
 
 ## Reproducibility
+
+The notebook [`ml/analysis.ipynb`](../ml/analysis.ipynb) runs the same pipeline step by step and asserts that its export is byte-for-byte identical to the committed `ml/model.json`. To regenerate the model from the command line:
 
 ```sh
 pip install -r ml/requirements.txt
