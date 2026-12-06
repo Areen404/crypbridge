@@ -19,3 +19,11 @@ cloudflare/pages-worker.js
 
 # ML training data (download from Kaggle; not committed)
 ml/data/
+
+# Environment files (keep the documented template)
+.env.*
+!.env.example
+# Local tooling, credentials and logs
+.local/
+.config/
+*.log

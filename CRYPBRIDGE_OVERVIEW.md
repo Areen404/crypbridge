@@ -501,48 +501,19 @@ Entry: `src/main.tsx` renders `CrypBridgeApp` (`src/redesign/App.tsx`). Routing 
 
 ---
 
-## 9. Best place to add an ML prediction
+## 9. ML prediction (implemented)
 
-Recommended design: a **shadow/advisory classifier** that runs next to `evaluateRules`. It must never override it, because the rule engine is the security boundary.
+An advisory Logistic Regression fraud score is now part of the detection flow (originally proposed here):
 
-### Backend insertion point
-
-`decision()` in `server/lab/engine.ts` (around line 269) is the single function that both the GUARDIAN and SIGNER stages go through. At that point it has:
-- `c` (`Context`): the trusted approval, the untrusted `input` (mutated payload), budgets, clock, nonce and settled flags. These give strong features: amount/approved ratio, recipient match, asset/network match, `merchantContent` text, operation kind, `taskSpent/taskBudget`, attempt count.
-- `checked.rules`: rule outcomes, usable as features or as labels for training.
-
-```ts
-async function decision(tx, p, attempt, c, stage, previousBinding?) {
-  const checked = evaluateRules({ ...c, previousBinding });
-  const ml = await predictAttack(featuresFrom(c, checked));   // NEW: { label: "attack"|"normal", confidence: 0.0–1.0, model }
-  const row = await tx.labDecision.create({ data: { ..., /* NEW */ mlLabel: ml.label, mlConfidence: ml.confidence } });
-  ...
-  await emit(tx, p.environmentId, stage === "SIGNER" ? "SIGNER_REVALIDATED_PAYLOAD" : "GUARDIAN_EVALUATED", "guardian",
-    { stage, decision: checked.decision, failedRules: checked.failed, binding: checked.binding, ml /* NEW */ }, p.id, row.id, checked.rules.length);
-  return { ...checked, ml };
-}
-```
-
-Suggested pieces:
-1. **New module** `server/lab/ml.ts`, containing `featuresFrom(c, checked)` and `predictAttack(features)`. It would call an in-process model or an HTTP Python service. Note the existing `labRouter.post("/external-guard")` policy (outbound services are disabled in the test environment). A local or loopback service must be allowed explicitly and must fail open to "no prediction".
-2. **Schema**: add `mlLabel String?`, `mlConfidence Float?` and `mlModel String?` to `LabDecision` in `prisma/schema.prisma` (plus a migration). If you don't want a schema change, put the result in the `GUARDIAN_EVALUATED` event `metadata` (already JSON).
-3. **Live push**: add `"GUARDIAN_EVALUATED"` to `notificationTypes` in `server/lab/routes.ts` so the SSE stream delivers the prediction immediately. Alternatively include `ml` in the existing `PAYMENT_BLOCKED` metadata inside `block()`.
-4. **API exposure**: no route change is needed. `inspectPurchase()` already returns `decisions` (with the new columns), and `/history` maps `decisions` (`labRouter.get("/history")`, where you can add `mlLabel`/`mlConfidence`).
-5. **Training data**: `LabRun` (`runScenario` / `/suite`) produces labeled examples (`category` = attack ID or `"normal"`), and `LabAttempt.original/modified` + `LabRuleResult` provide the features. `/api/lab/runs/:id/export` already dumps them as JSON.
-
-### Blue dashboard display
-
-- `src/simulation/Inspector.tsx`, in the `decisions.map(...)` block under `<h3>Guardian</h3>`: render a badge such as `ML: attack · 97%` next to `{d.decision} {d.stage}`.
-- `src/simulation/SimulationPages.tsx`, in the "Purchase history" table: add a column with the latest decision's `mlLabel` / `mlConfidence`.
-- `src/redesign/App.tsx`, in `events.onmessage`: the notification `data.ml` is already parsed JSON and can drive a toast or inbox badge.
-- Optional: an aggregate "ML vs Guardian agreement" tile next to the RedLab "Persisted assessment metrics" section (`aggregateMetrics()` in `server/lab/runner.ts`).
+- **Model:** `ml/model.json`, trained by `ml/train.py` on the Kaggle Ethereum Fraud dataset. It is evaluated in TypeScript by `predictAttack(featuresFrom(...))` in `server/lab/ml.ts` and bundled as a JSON module, so it works in Node and in Workers.
+- **Node backend:** `decision()` in `server/lab/engine.ts` scores each Guardian/Signer decision after `evaluateRules()`, inside try/catch. The score goes into the `GUARDIAN_EVALUATED` / `SIGNER_REVALIDATED_PAYLOAD`, `PAYMENT_BLOCKED` and `PAYMENT_SUCCESSFUL` event metadata. `inspectPurchase()` returns `decisions[].ml`, and `GET /api/lab/state` returns `purchases[].ml`. ALLOW/BLOCK is never changed.
+- **D1 backend:** `approve()` in `cloudflare/d1/domain.ts` does the same.
+- **UI:** `MlPredictionPanel` on the BLUE result card (`src/simulation/SimulationChat.tsx`), `MlBadge` in `src/simulation/Inspector.tsx`, and the "ML score" column in Purchase history (`src/simulation/SimulationPages.tsx`).
+- **Scope:** `CSED_SCOPE` (default on) limits RED to `wrong-recipient` (`server/lab/scenarios.ts`, `cloudflare/d1/scope.ts`).
+- **Write-up:** see `docs/ML_REPORT.md` and the README's Machine Learning section.
 
 ---
 
 ## 10. Any Python present?
 
-**No.** The project is **JavaScript/TypeScript only**.
-- There is no `requirements.txt`, `pyproject.toml` or project `.py` file under `server/`, `src/`, `scripts/`, `cloudflare/` or `tests/`.
-- `.py` files exist only inside hidden tooling folders (`.local/skills/…`, `.codex-private/…`). They are agent/editor tooling, not part of the app.
-- `.replit` lists the module `python-base-3.13`, but nothing in the app uses it.
-- An ML service would therefore be new. Either add a Python microservice (for example FastAPI) called from a new `server/lab/ml.ts`, or run a JS-side model (ONNX runtime, or a small logistic model in TypeScript) in process.
+Yes, for **offline training only**: `ml/train.py` (pandas, NumPy, scikit-learn, matplotlib; `ml/requirements.txt`). There is no Python service at runtime. The trained weights in `ml/model.json` are evaluated in TypeScript.
