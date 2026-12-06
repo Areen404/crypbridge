@@ -350,6 +350,32 @@ svg {
   font-size: 14px;
   white-space: nowrap;
 }
+.cb-github {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #dce2ec;
+  border-radius: 24px;
+  padding: 11px 15px;
+  background: #fff;
+  color: #1f2937;
+  font-size: 14px;
+  line-height: normal;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.cb-github:hover {
+  background: #f5f7fa;
+  border-color: #cfd6e2;
+}
+.cb-github:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.cb-github svg {
+  flex-shrink: 0;
+}
 .cb-guardian.healthy {
   border-color: #d6e5ff;
   color: var(--blue);
@@ -1537,7 +1563,8 @@ td small {
   .cb-header-right {
     gap: 11px;
   }
-  .cb-guardian {
+  .cb-guardian,
+  .cb-github {
     font-size: 12px;
     padding: 10px;
   }
@@ -1710,7 +1737,8 @@ td small {
     width: 13px;
     margin-left: 0;
   }
-  .cb-guardian {
+  .cb-guardian,
+  .cb-github {
     padding: 9px 10px;
     font-size: 11px;
     gap: 5px;
@@ -1933,7 +1961,8 @@ td small {
   .cb-header-right {
     gap: 7px;
   }
-  .cb-guardian {
+  .cb-guardian,
+  .cb-github {
     font-size: 10px;
     padding: 8px;
   }
@@ -2007,5 +2036,12 @@ td small {
   }
   .cb-quick-actions > button {
     min-height: 210px;
+  }
+}
+
+/* Small screens: GitHub button collapses to the icon only. */
+@media (max-width: 900px) {
+  .cb-github span {
+    display: none;
   }
 }
