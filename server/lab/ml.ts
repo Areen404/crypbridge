@@ -1,22 +1,19 @@
 // server/lab/ml.ts — advisory ML prediction (never overrides evaluateRules)
 // Model: logistic regression trained in ml/train.py on Kaggle "Ethereum Fraud Detection" (vagifa).
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+// Bundled at build time (tsx/vitest in Node, esbuild in Workers): no filesystem access at runtime.
+import modelJson from "../../ml/model.json";
 
 type Model = { model: string; features: string[]; mean: number[]; scale: number[];
   coef: number[]; intercept: number; threshold: number };
 export type MlPrediction = { label: "fraud-like" | "normal"; confidence: number;
   probability: number; model: string; features: Record<string, number> } | null;
 
-let model: Model | null = null;
+const model: Model | null = isModel(modelJson) ? modelJson : null;
+function isModel(m: any): m is Model {
+  return !!m && Array.isArray(m.features) && Array.isArray(m.coef) && Array.isArray(m.mean) && Array.isArray(m.scale)
+    && m.features.length === m.coef.length && typeof m.intercept === "number" && typeof m.threshold === "number";
+}
 function load(): Model | null {
-  if (model) return model;
-  // Cloudflare Workers have no bundled ml/model.json on disk: fail open (rules still decide).
-  if (process.env.CLOUDFLARE_WORKER === "true") return null;
-  try {
-    // Resolved relative to this file, so it works for tsx dev/start regardless of the working directory.
-    model = JSON.parse(readFileSync(fileURLToPath(new URL("../../ml/model.json", import.meta.url).href), "utf8"));
-  } catch { model = null; }
   return model;
 }
 

@@ -17,7 +17,8 @@
     "SESSION_SECURE": "true",
     "APP_ORIGIN": "https://crypbridge.pages.dev",
     "NODE_ENV": "production",
-    "DEMO_STORAGE": "d1"
+    "DEMO_STORAGE": "d1",
+    "CSED_SCOPE": "true"
   },
   "durable_objects": {
     "bindings": [
