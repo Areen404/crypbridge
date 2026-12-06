@@ -108,6 +108,10 @@ export async function purchase(id: string, userId: string) {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(current_schema()),8453202)`;
     const i = await tx.liveIntent.findFirstOrThrow({ where: { id, userId } });
     if (i.state !== "AWAITING_APPROVAL") return false;
+    const unresolved = await tx.liveIntent.findFirst({ where: { buyer: i.buyer, id: { not: id }, state: { in: ["RESERVED", "SIGNED", "SUBMITTED", "CONFIRMING", "RECONCILING"] } } });
+    if (unresolved) throw new Error("Another payment requires settlement reconciliation before authorizing more spending");
+    const available = await balances(i.buyer as `0x${string}`);
+    if (BigInt(available.usdcAtomic) < BigInt(i.amount)) throw new Error("Insufficient testnet USDC");
     if (i.expiresAt.getTime() <= Date.now())
       throw new Error("Approval expired");
     const active = await tx.liveIntent.findMany({
@@ -173,7 +177,7 @@ export async function purchase(id: string, userId: string) {
     }
     await db.liveIntent.update({
       where: { id },
-      data: { requirements: required },
+      data: { requirements: required as any },
     });
     const balance = await balances(intent.buyer as `0x${string}`);
     if (BigInt(balance.usdcAtomic) < BigInt(intent.amount))

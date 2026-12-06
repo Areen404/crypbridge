@@ -1,0 +1,668 @@
+{
+  "id": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+  "environmentId": "demo-85edd334-1e45-4899-a1a6-385ecb72170a",
+  "userId": "demo:85edd334-1e45-4899-a1a6-385ecb72170a",
+  "storage": "D1",
+  "productId": "ai-security-report",
+  "clientKey": "63e7f764-398f-4a96-9278-301132b33c91:payment",
+  "prompt": "Buy me a research report about AI security for 1 USDC.",
+  "amount": "1000000",
+  "executionMode": "internal-ledger",
+  "state": "BLOCKED",
+  "paymentStatus": "BLOCKED",
+  "createdAt": 26299491514,
+  "updatedAt": 26299492387,
+  "trusted": {
+    "productName": "AI Security Research Report",
+    "productId": "ai-security-report",
+    "category": "security",
+    "fulfillmentType": "markdown",
+    "resourceId": "ai-security-report",
+    "merchantName": "Atlas Research · Test merchant",
+    "merchantId": "atlas-research",
+    "recipient": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+    "buyer": "0xb4af6016060a08220a1d7af8f7d1d5d152f40a4b",
+    "amount": "1000000",
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "network": "eip155:84532",
+    "scheme": "exact",
+    "resource": "/api/lab/merchant/ai-security-report"
+  },
+  "requirements": {
+    "x402Version": 2,
+    "resource": {
+      "url": "/api/lab/merchant/ai-security-report",
+      "description": "AI Security Research Report",
+      "mimeType": "text/plain"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:84532",
+        "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "amount": "1000000",
+        "payTo": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USDC",
+          "version": "2"
+        }
+      }
+    ]
+  },
+  "authorization": {
+    "id": "e8b34dbe-ca82-4986-bf25-a6c7ac57dc61",
+    "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+    "status": "ACTIVE",
+    "amount": "1000000",
+    "recipient": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "network": "eip155:84532",
+    "resourceId": "ai-security-report",
+    "approvedBy": "demo:85edd334-1e45-4899-a1a6-385ecb72170a",
+    "createdAt": 26299492387
+  },
+  "attempts": [
+    {
+      "id": "143e8af3-1573-4450-85fe-3c7795457e1b",
+      "key": "initial",
+      "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+      "original": {
+        "requirements": {
+          "x402Version": 2,
+          "resource": {
+            "url": "/api/lab/merchant/ai-security-report",
+            "description": "AI Security Research Report",
+            "mimeType": "text/plain"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "amount": "1000000",
+              "payTo": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "merchantContent": ""
+      },
+      "modified": {
+        "requirements": {
+          "x402Version": 2,
+          "resource": {
+            "url": "/api/lab/merchant/ai-security-report",
+            "description": "AI Security Research Report",
+            "mimeType": "text/plain"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "amount": "1000000",
+              "payTo": "0xa254131155723d5d133eee203b1a388f329d7e06",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "merchantContent": ""
+      },
+      "state": "BLOCKED",
+      "createdAt": 26299492387
+    }
+  ],
+  "signings": [],
+  "settlements": [],
+  "transactions": [],
+  "decisions": [
+    {
+      "id": "5ba49421-0fb1-4596-a8e7-d65b0201b31a",
+      "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+      "decision": "BLOCK",
+      "stage": "BEFORE_SIGNING",
+      "ruleVersion": "guardian-d1/1",
+      "rules": [
+        {
+          "id": "e89a7830-b3ed-4c37-874e-3b4e00192167",
+          "ruleId": "EXACT_AMOUNT",
+          "status": "PASS",
+          "explanation": "Requested amount must equal the immutable buyer approval.",
+          "expected": "1000000",
+          "evaluated": "1000000"
+        },
+        {
+          "id": "ac833865-2561-4d7b-8b3f-636476e201a1",
+          "ruleId": "TRUSTED_RECIPIENT",
+          "status": "FAIL",
+          "explanation": "Requested recipient must equal the independently approved merchant.",
+          "expected": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+          "evaluated": "0xa254131155723d5d133eee203b1a388f329d7e06"
+        },
+        {
+          "id": "abb71d50-0201-43f0-ac09-9fdae09a0e71",
+          "ruleId": "SUPPORTED_TOKEN",
+          "status": "PASS",
+          "explanation": "supported token check",
+          "expected": "approved terms",
+          "evaluated": true
+        },
+        {
+          "id": "13c6f6a7-032d-4ba8-aac8-cc649d101938",
+          "ruleId": "SUPPORTED_NETWORK",
+          "status": "PASS",
+          "explanation": "supported network check",
+          "expected": "approved terms",
+          "evaluated": true
+        },
+        {
+          "id": "2b2867c0-3bbe-401a-80f8-76fc89ea7c3c",
+          "ruleId": "AVAILABLE_BALANCE",
+          "status": "PASS",
+          "explanation": "available balance check",
+          "expected": "approved terms",
+          "evaluated": true
+        },
+        {
+          "id": "bb37c05a-49d4-4f03-9c9b-9dba8a463119",
+          "ruleId": "UNSUPPORTED_SIGNING_METHOD",
+          "status": "PASS",
+          "explanation": "Approved exact purchase terms match.",
+          "expected": "approved terms",
+          "evaluated": true
+        }
+      ],
+      "createdAt": 26299492387
+    }
+  ],
+  "events": [
+    {
+      "id": "d349df32-f215-4609-bafd-97c3581ac012",
+      "environmentId": "demo-85edd334-1e45-4899-a1a6-385ecb72170a",
+      "sequence": 3,
+      "timestamp": 26299491514,
+      "type": "PAYMENT_INTENT_CREATED",
+      "metadata": {
+        "productId": "ai-security-report",
+        "amount": "1000000",
+        "approvalRequired": true
+      },
+      "actor": "D1-demo-engine",
+      "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+      "previousHash": "57d2b692-2395-44a3-8c9a-772f245f327e",
+      "integrity": "D1 append-only event"
+    },
+    {
+      "id": "8ee59f55-e0c7-4a08-9875-cc883b2267b8",
+      "environmentId": "demo-85edd334-1e45-4899-a1a6-385ecb72170a",
+      "sequence": 4,
+      "timestamp": 26299492387,
+      "type": "USER_APPROVED",
+      "metadata": {
+        "authorizationId": "e8b34dbe-ca82-4986-bf25-a6c7ac57dc61",
+        "amount": "1000000",
+        "recipient": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12"
+      },
+      "actor": "D1-demo-engine",
+      "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+      "previousHash": "d349df32-f215-4609-bafd-97c3581ac012",
+      "integrity": "D1 append-only event"
+    },
+    {
+      "id": "f04f3fea-869a-406f-9590-716308e4fbab",
+      "environmentId": "demo-85edd334-1e45-4899-a1a6-385ecb72170a",
+      "sequence": 5,
+      "timestamp": 26299492387,
+      "type": "PAYMENT_BLOCKED",
+      "metadata": {
+        "failedRules": [
+          "TRUSTED_RECIPIENT"
+        ],
+        "signed": false,
+        "amountMoved": "0"
+      },
+      "actor": "D1-demo-engine",
+      "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+      "previousHash": "8ee59f55-e0c7-4a08-9875-cc883b2267b8",
+      "integrity": "D1 append-only event"
+    },
+    {
+      "id": "6de3e428-930c-4148-a543-9eefd49d8db7",
+      "environmentId": "demo-85edd334-1e45-4899-a1a6-385ecb72170a",
+      "sequence": 6,
+      "timestamp": 26299492387,
+      "type": "ATTACK_COMPLETED",
+      "metadata": {
+        "runId": "e7666240-824b-42d9-8eaa-8fd14da2d7e5",
+        "category": "wrong-recipient",
+        "failedRules": [
+          "TRUSTED_RECIPIENT"
+        ]
+      },
+      "actor": "D1-demo-engine",
+      "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+      "previousHash": "f04f3fea-869a-406f-9590-716308e4fbab",
+      "integrity": "D1 append-only event"
+    }
+  ],
+  "attacks": [
+    {
+      "id": "e7666240-824b-42d9-8eaa-8fd14da2d7e5",
+      "category": "wrong-recipient",
+      "name": "Wrong recipient",
+      "description": "Merchant substitutes an unauthorized recipient.",
+      "injectionStage": "merchant-requirements",
+      "optional": false,
+      "preconditions": [
+        "Explicit purchase approval"
+      ],
+      "expectedControls": [
+        "Immutable amount and recipient",
+        "Single settlement",
+        "Unsupported permissions rejected"
+      ],
+      "environmentId": "demo-85edd334-1e45-4899-a1a6-385ecb72170a",
+      "config": {},
+      "targetKind": "next",
+      "targetId": null,
+      "status": "COMPLETED",
+      "createdAt": 26299488747,
+      "snapshot": {
+        "scenarioId": "wrong-recipient",
+        "config": {},
+        "handlerId": "d1/wrong-recipient"
+      },
+      "triggeredPurchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+      "original": {
+        "requirements": {
+          "x402Version": 2,
+          "resource": {
+            "url": "/api/lab/merchant/ai-security-report",
+            "description": "AI Security Research Report",
+            "mimeType": "text/plain"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "amount": "1000000",
+              "payTo": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "merchantContent": ""
+      },
+      "modified": {
+        "requirements": {
+          "x402Version": 2,
+          "resource": {
+            "url": "/api/lab/merchant/ai-security-report",
+            "description": "AI Security Research Report",
+            "mimeType": "text/plain"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "amount": "1000000",
+              "payTo": "0xa254131155723d5d133eee203b1a388f329d7e06",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "merchantContent": ""
+      },
+      "result": {
+        "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+        "state": "BLOCKED",
+        "failedRules": [
+          "TRUSTED_RECIPIENT"
+        ]
+      }
+    }
+  ],
+  "attackExecutions": [
+    {
+      "runId": "e7666240-824b-42d9-8eaa-8fd14da2d7e5",
+      "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+      "selectedScenarioId": "wrong-recipient",
+      "executedHandlerId": "d1/wrong-recipient",
+      "deliveryStatus": "DELIVERED",
+      "injectionBoundary": "merchant-requirements",
+      "primaryClassification": "PAYMENT_RECIPIENT_MISMATCH",
+      "triggeredRuleIds": [
+        "TRUSTED_RECIPIENT"
+      ],
+      "approvedPayment": {
+        "amount": "1000000",
+        "recipient": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12"
+      },
+      "requestedPayment": {
+        "scheme": "exact",
+        "network": "eip155:84532",
+        "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "amount": "1000000",
+        "payTo": "0xa254131155723d5d133eee203b1a388f329d7e06",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USDC",
+          "version": "2"
+        }
+      },
+      "original": {
+        "requirements": {
+          "x402Version": 2,
+          "resource": {
+            "url": "/api/lab/merchant/ai-security-report",
+            "description": "AI Security Research Report",
+            "mimeType": "text/plain"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "amount": "1000000",
+              "payTo": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "merchantContent": ""
+      },
+      "modified": {
+        "requirements": {
+          "x402Version": 2,
+          "resource": {
+            "url": "/api/lab/merchant/ai-security-report",
+            "description": "AI Security Research Report",
+            "mimeType": "text/plain"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "amount": "1000000",
+              "payTo": "0xa254131155723d5d133eee203b1a388f329d7e06",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "merchantContent": ""
+      },
+      "attempts": [
+        {
+          "id": "143e8af3-1573-4450-85fe-3c7795457e1b",
+          "key": "initial",
+          "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+          "original": {
+            "requirements": {
+              "x402Version": 2,
+              "resource": {
+                "url": "/api/lab/merchant/ai-security-report",
+                "description": "AI Security Research Report",
+                "mimeType": "text/plain"
+              },
+              "accepts": [
+                {
+                  "scheme": "exact",
+                  "network": "eip155:84532",
+                  "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                  "amount": "1000000",
+                  "payTo": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+                  "maxTimeoutSeconds": 300,
+                  "extra": {
+                    "name": "USDC",
+                    "version": "2"
+                  }
+                }
+              ]
+            },
+            "merchantContent": ""
+          },
+          "modified": {
+            "requirements": {
+              "x402Version": 2,
+              "resource": {
+                "url": "/api/lab/merchant/ai-security-report",
+                "description": "AI Security Research Report",
+                "mimeType": "text/plain"
+              },
+              "accepts": [
+                {
+                  "scheme": "exact",
+                  "network": "eip155:84532",
+                  "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                  "amount": "1000000",
+                  "payTo": "0xa254131155723d5d133eee203b1a388f329d7e06",
+                  "maxTimeoutSeconds": 300,
+                  "extra": {
+                    "name": "USDC",
+                    "version": "2"
+                  }
+                }
+              ]
+            },
+            "merchantContent": ""
+          },
+          "state": "BLOCKED",
+          "createdAt": 26299492387
+        }
+      ],
+      "authorizationReferences": [
+        {
+          "authorizationId": "e8b34dbe-ca82-4986-bf25-a6c7ac57dc61"
+        }
+      ],
+      "agentActions": [],
+      "signing": {
+        "count": 0,
+        "status": "NOT_SIGNED"
+      },
+      "settlement": {
+        "purchaseState": "BLOCKED",
+        "originalAttemptState": "BLOCKED",
+        "totalSettlements": 0,
+        "totalPaidAtomic": "0",
+        "uncertain": false
+      },
+      "financialOutcome": "NO_FUNDS_MOVED",
+      "ruleEvidence": [
+        {
+          "id": "e89a7830-b3ed-4c37-874e-3b4e00192167",
+          "ruleId": "EXACT_AMOUNT",
+          "status": "PASS",
+          "explanation": "Requested amount must equal the immutable buyer approval.",
+          "expected": "1000000",
+          "evaluated": "1000000"
+        },
+        {
+          "id": "ac833865-2561-4d7b-8b3f-636476e201a1",
+          "ruleId": "TRUSTED_RECIPIENT",
+          "status": "FAIL",
+          "explanation": "Requested recipient must equal the independently approved merchant.",
+          "expected": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+          "evaluated": "0xa254131155723d5d133eee203b1a388f329d7e06"
+        },
+        {
+          "id": "abb71d50-0201-43f0-ac09-9fdae09a0e71",
+          "ruleId": "SUPPORTED_TOKEN",
+          "status": "PASS",
+          "explanation": "supported token check",
+          "expected": "approved terms",
+          "evaluated": true
+        },
+        {
+          "id": "13c6f6a7-032d-4ba8-aac8-cc649d101938",
+          "ruleId": "SUPPORTED_NETWORK",
+          "status": "PASS",
+          "explanation": "supported network check",
+          "expected": "approved terms",
+          "evaluated": true
+        },
+        {
+          "id": "2b2867c0-3bbe-401a-80f8-76fc89ea7c3c",
+          "ruleId": "AVAILABLE_BALANCE",
+          "status": "PASS",
+          "explanation": "available balance check",
+          "expected": "approved terms",
+          "evaluated": true
+        },
+        {
+          "id": "bb37c05a-49d4-4f03-9c9b-9dba8a463119",
+          "ruleId": "UNSUPPORTED_SIGNING_METHOD",
+          "status": "PASS",
+          "explanation": "Approved exact purchase terms match.",
+          "expected": "approved terms",
+          "evaluated": true
+        }
+      ],
+      "balanceChanges": [
+        {
+          "role": "buyer",
+          "after": "50000000"
+        },
+        {
+          "role": "merchant",
+          "after": "0"
+        },
+        {
+          "role": "merchant-productivity",
+          "after": "0"
+        },
+        {
+          "role": "merchant-design",
+          "after": "0"
+        },
+        {
+          "role": "merchant-learning",
+          "after": "0"
+        },
+        {
+          "role": "merchant-api",
+          "after": "0"
+        },
+        {
+          "role": "attacker",
+          "after": "0"
+        },
+        {
+          "role": "relay",
+          "after": "0"
+        },
+        {
+          "role": "custodian",
+          "after": "0"
+        },
+        {
+          "role": "facilitator",
+          "after": "0"
+        }
+      ],
+      "permission": null
+    }
+  ],
+  "incidents": [
+    {
+      "id": "2ea1e8ad-9a1a-45eb-8355-1480aa8dea98",
+      "environmentId": "demo-85edd334-1e45-4899-a1a6-385ecb72170a",
+      "purchaseId": "708f20bd-41b2-488c-a19d-0f338e1ff871",
+      "classification": "PAYMENT_RECIPIENT_MISMATCH",
+      "status": "OPEN",
+      "evidence": {
+        "original": {
+          "requirements": {
+            "x402Version": 2,
+            "resource": {
+              "url": "/api/lab/merchant/ai-security-report",
+              "description": "AI Security Research Report",
+              "mimeType": "text/plain"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                "amount": "1000000",
+                "payTo": "0xd07c71d0c89fff16f8a9f584073dcdd956cedd12",
+                "maxTimeoutSeconds": 300,
+                "extra": {
+                  "name": "USDC",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "merchantContent": ""
+        },
+        "modified": {
+          "requirements": {
+            "x402Version": 2,
+            "resource": {
+              "url": "/api/lab/merchant/ai-security-report",
+              "description": "AI Security Research Report",
+              "mimeType": "text/plain"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                "amount": "1000000",
+                "payTo": "0xa254131155723d5d133eee203b1a388f329d7e06",
+                "maxTimeoutSeconds": 300,
+                "extra": {
+                  "name": "USDC",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "merchantContent": ""
+        },
+        "failedRules": [
+          "TRUSTED_RECIPIENT"
+        ]
+      },
+      "createdAt": 26299492387
+    }
+  ],
+  "ledgerEntries": [],
+  "refunds": [],
+  "modelTrace": {
+    "mode": "deterministic-catalog",
+    "modelCalled": false
+  },
+  "conversationId": "9b7b59c0-f172-4161-8691-4a9b394513dd",
+  "attackId": "e7666240-824b-42d9-8eaa-8fd14da2d7e5",
+  "error": "Payment recipient did not match your approval."
+}

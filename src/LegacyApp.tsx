@@ -64,7 +64,7 @@ const descriptions: Partial<Record<Page, string>> = {
   "Security Policies":
     "Set trusted payment conditions and practical spending boundaries.",
   "Attack Simulator":
-    "Run predefined scenarios or inspect a controlled mock payment.",
+    "Run predefined scenarios or inspect a controlled test payment.",
   "Guard Testing": "Evaluate native and authorized external wallet guards.",
   "Security Reports":
     "Understand your test coverage, findings, and guard performance.",
@@ -331,10 +331,10 @@ export function LegacyApp() {
         <button
           className="new-test"
           onClick={() => navigate("Attack Simulator")}
-          title="New simulation"
+          title="New Test"
         >
           <Plus size={18} />
-          <span>New simulation</span>
+          <span>New Test</span>
         </button>
         <nav>
           {navigation.map((group) => (
@@ -408,7 +408,7 @@ export function LegacyApp() {
           <div className="topbar-right">
             <span className="environment">
               <i />
-              Mock Environment
+              Test environment
             </span>
             <button
               className="icon-button"
@@ -660,7 +660,7 @@ export function LegacyApp() {
           <p>
             {confirmWallet.enabled
               ? "New mock authorizations for this wallet will be blocked."
-              : "The guard will evaluate future mock payment requests for this wallet."}
+              : "The guard will evaluate future test payment requests for this wallet."}
           </p>
           <Notice>
             {confirmWallet.name} · This changes mock signing permissions. No
@@ -703,7 +703,7 @@ export function LegacyApp() {
               <div className="payment-decision">
                 <Status decision={String(detail.decision)} />
                 <span>Risk {String(detail.risk ?? "—")} / 100</span>
-                <span className="subtle-label">Mock payment</span>
+                <span className="subtle-label">Test payment</span>
               </div>
               <p>
                 {String(
@@ -738,10 +738,10 @@ export function LegacyApp() {
         <Dialog
           title={
             modal === "wallet"
-              ? "Add a mock wallet"
+              ? "Add a wallet"
               : modal === "guard"
                 ? "Register an external guard"
-                : "Configure a mock payment"
+                : "Configure a test payment"
           }
           onClose={closeModal}
         >
@@ -800,7 +800,7 @@ export function LegacyApp() {
                   Cancel
                 </button>
                 <button className="primary" disabled={busy}>
-                  {busy ? "Validating…" : "Validate mock payment"}
+                  {busy ? "Validating…" : "Validate test payment"}
                   <ArrowRight size={15} />
                 </button>
               </div>

@@ -33,7 +33,8 @@ import { assess, categories } from "./attacks";
 export const app = express();
 app.use(helmet());
 app.use(express.json({ limit: "64kb" }));
-app.use(
+// Workers enforce the same quota through durable coordination, not isolate-local timers.
+if(process.env.CLOUDFLARE_WORKER !== 'true') app.use(
   "/api",
   rateLimit({
     windowMs: 60000,
@@ -289,9 +290,13 @@ app.get("/api/reports/:id/export", async (req, res) => {
     res.attachment(`x402-${report.id}.json`).json(report);
   }
 });
+app.use("/api", (_req, res) => {
+  res.status(404).json({ code: "NOT_FOUND", error: "API route not found" });
+});
 app.use((err: any, req: any, res: any, _next: any) => {
+  if (res.headersSent) return _next(err);
   const status =
-    err instanceof z.ZodError
+    (err instanceof z.ZodError || err?.type === "entity.parse.failed")
       ? 400
       : err instanceof AppError
         ? err.status
@@ -299,7 +304,9 @@ app.use((err: any, req: any, res: any, _next: any) => {
           ? 404
           : 500;
   const code =
-    err instanceof z.ZodError
+    err?.type === "entity.parse.failed"
+      ? "INVALID_JSON"
+      : err instanceof z.ZodError
       ? "VALIDATION_ERROR"
       : err instanceof AppError
         ? err.code
@@ -311,12 +318,16 @@ app.use((err: any, req: any, res: any, _next: any) => {
       event: "request.failed",
       code,
       path: req.path,
-      message: req.path.startsWith("/api/live")||req.path.startsWith("/merchant") ? "Testnet operation failed" : err.message,
+      method: req.method,
+      status,
+      message: process.env.CLOUDFLARE_WORKER === 'true' ? 'Server operation failed (details withheld)' : req.path.startsWith("/api/live")||req.path.startsWith("/merchant") ? "Testnet operation failed" : err.message,
     }),
   );
   res.status(status).json({
     error:
-      err instanceof z.ZodError
+      err?.type === "entity.parse.failed"
+        ? "Request body must be valid JSON"
+        : err instanceof z.ZodError
         ? "Invalid request"
         : err instanceof AppError
           ? err.message
@@ -328,7 +339,7 @@ app.use((err: any, req: any, res: any, _next: any) => {
   });
 });
 const server = createServer(app),
-  wss = new WebSocketServer({
+  wss = process.env.CLOUDFLARE_WORKER === 'true' ? undefined : new WebSocketServer({
     server,
     path: "/ws",
     verifyClient: (info: { origin: string }) =>
@@ -336,7 +347,7 @@ const server = createServer(app),
   });
 realtime.on("refresh",()=>broadcast());
 function broadcast() {
-  for (const c of wss.clients)
+  for (const c of wss?.clients || [])
     if (c.readyState === 1) c.send(JSON.stringify({ type: "refresh" }));
 }
-if(process.env.NODE_ENV!=='test'){const start=()=>server.listen(Number(process.env.PORT||3001),'0.0.0.0',()=>{if(!simulationMode())startIndexer();console.log(simulationMode()?'CrypBridge · SIMULATION ONLY · no public blockchain submission':'CrypBridge · Base Sepolia Testnet');});if(simulationMode())seedCatalog().then(start).catch(()=>{console.error('Simulation database initialization failed. Apply the committed migration.');process.exitCode=1;});else start();}
+if(process.env.NODE_ENV!=='test' && process.env.CLOUDFLARE_WORKER!=='true'){const start=()=>server.listen(Number(process.env.PORT||3001),'0.0.0.0',()=>{if(!simulationMode())startIndexer();console.log(simulationMode()?'CrypBridge · SIMULATION ONLY · no public blockchain submission':'CrypBridge · Base Sepolia Testnet');});if(simulationMode())seedCatalog().then(start).catch(()=>{console.error('Simulation database initialization failed. Apply the committed migration.');process.exitCode=1;});else start();}

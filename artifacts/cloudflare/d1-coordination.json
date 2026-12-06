@@ -1,0 +1,8 @@
+{
+  "authenticatedWebsocketUpgrade": true,
+  "websocketRefresh": true,
+  "durableAlarmWithoutPolling": true,
+  "oneDeposit": true,
+  "exactCustodialBalance": "7250000",
+  "shoppingBalanceUnchanged": true
+}

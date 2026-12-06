@@ -39,7 +39,7 @@ const nav = [
   ["Payments", "/blue-team/payment-monitor", CreditCard],
   ["Tracking", "/platform/blockchain-tracing", Network],
   ["Reports", "/platform/scam-reports", FileText],
-  ["Account", "/account", User],
+  ["Wallet", "/account", Wallet],
   ["Settings", "/settings", Settings],
 ] as const;
 export type AppData = {
@@ -107,7 +107,7 @@ export function CrypBridgeApp() {
         runtime.mode === "simulation" ? lab("/state") : Promise.resolve(null),
       ]);
       setStatus(results[0].status === "fulfilled" ? results[0].value : null);
-      setBalance(results[1].status === "fulfilled" ? results[1].value : null);
+      if (results[1].status === "fulfilled") setBalance(results[1].value);
       if (results[2].status === "fulfilled") setHistory(results[2].value);
       if (results[3].status === "fulfilled") setNotifications(results[3].value);
       if (results[4].status === "fulfilled") setLabState(results[4].value);
@@ -375,8 +375,8 @@ export function CrypBridgeApp() {
             <span
               className={`cb-dot ${status?.rpc && !status.rpc.error ? "" : "muted"}`}
             />
-            <span>Base Sepolia</span>
-            <small>{mode === "simulation" ? "SIMULATED" : "Testnet"}</small>
+            <span>{mode === "simulation" ? "Internal test ledger" : "Base Sepolia"}</span>
+            {mode !== "simulation" && <small>Testnet</small>}
           </div>
           <div className="cb-wallet">
             <div className="cb-wallet-balances">
@@ -387,18 +387,20 @@ export function CrypBridgeApp() {
                 ) : (
                   <strong>
                     {balance
-                      ? `${units(balance.usdcAtomic)} USDC`
+                      ? `${units(balance.availableAtomic || balance.usdcAtomic)} USDC`
                       : "Balance unavailable"}
                   </strong>
                 )}
                 <small>
                   {balance
-                    ? `${units(balance.ethWei, 18)} ${mode === "simulation" ? "simulated ETH" : "test ETH"}`
+                    ? `${units(balance.ethWei, 18)} ${mode === "simulation" ? "ETH" : "test ETH"}`
                     : address
                       ? mode === "simulation"
-                        ? "Virtual ledger unavailable"
+                        ? "Wallet balance unavailable"
                         : "Unable to read live balances"
-                      : "Wallet not connected"}
+                      : mode === "simulation"
+                        ? "Wallet unavailable"
+                        : "Wallet not connected"}
                 </small>
               </div>
             </div>
@@ -448,7 +450,7 @@ export function CrypBridgeApp() {
               title="View connected network"
             >
               <span className="cb-dot" />
-              Base Sepolia
+              {mode === "simulation" ? <small>Test environment</small> : "Base Sepolia"}
               <ChevronDown size={16} />
             </button>
           </div>
@@ -512,12 +514,6 @@ export function CrypBridgeApp() {
             </button>
           </div>
         </header>
-        {mode === "simulation" && (
-          <div className="sim-global-banner">
-            SIMULATION ENVIRONMENT · Financial activity and blocks are virtual.
-            No real funds.
-          </div>
-        )}
         <main
           id="workspace"
           className={chat ? "cb-main cb-chat-main" : "cb-main"}
@@ -530,7 +526,7 @@ export function CrypBridgeApp() {
         </main>
         <footer className="cb-footer">
           {mode === "simulation"
-            ? "SIMULATION · No real funds or public blockchain transactions"
+            ? ""
             : "Base Sepolia Testnet · Test tokens have no monetary value"}
         </footer>
       </div>

@@ -52,7 +52,7 @@ export async function postPublicJson(
   const address = records[0].address;
   return new Promise<unknown>((resolve, reject) => {
     const request = https.request(
-      url,
+      url.toString(),
       {
         method: "POST",
         lookup: ((_host: any, _opts: any, cb: any) =>

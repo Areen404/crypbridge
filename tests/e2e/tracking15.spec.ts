@@ -1,0 +1,21 @@
+import {test,expect} from '@playwright/test';
+test('Blue Team setup streams logs and deposits exact funds after fifteen seconds',async({page})=>{
+ test.setTimeout(60000);
+ await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/lab/balance')&&r.ok()),page.goto('/platform/blockchain-tracing')]);
+ const before=(await(await page.request.get('/api/lab/balance')).json()).usdcAtomic;
+ await page.getByRole('textbox',{name:'Funds to track (test USDC)',exact:true}).fill('7.25');
+ const response=page.waitForResponse(r=>r.url().endsWith('/api/lab/tracking/start'));
+ await page.getByRole('button',{name:'Start tracking',exact:true}).click();
+ const r=await(await response).json();expect(r.status).toBe('TRACKING');expect(r.record.wallets.find((w:any)=>w.role==='custodian').usdcAtomic).toBe('0');
+ expect(r.dueAt-Date.now()).toBeGreaterThan(13000);
+ await expect(page.getByRole('list',{name:'Live tracking logs'})).toContainText('Tracking started');
+ await expect(page.getByRole('list',{name:'Live tracking logs'})).toContainText('Monitoring test funds',{timeout:10000});
+ await page.reload();
+ await expect(page.getByRole('status').filter({hasText:'Funds reached the simulated custodial wallet'})).toBeVisible({timeout:22000});
+ const done=(await(await page.request.get('/api/lab/tracking/'+r.environmentId+'/status')).json());
+ expect(done.record.wallets.find((w:any)=>w.role==='custodian').usdcAtomic).toBe('7250000');
+ expect(done.record.events.filter((e:any)=>e.type==='SCAM_CUSTODIAL_DEPOSIT')).toHaveLength(1);
+ expect((await(await page.request.get('/api/lab/balance')).json()).usdcAtomic).toBe(before);
+ await expect(page.getByRole('list',{name:'Live tracking logs'})).toContainText('Confirmed internal deposit');
+ await page.screenshot({path:'artifacts/tracking15-completed.png',fullPage:true});
+});

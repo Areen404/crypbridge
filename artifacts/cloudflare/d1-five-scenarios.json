@@ -1,0 +1,55 @@
+{
+  "base": "https://crypbridge.pages.dev",
+  "results": [
+    {
+      "scenario": "overpayment",
+      "state": "BLOCKED",
+      "settlements": 0,
+      "balance": "50000000",
+      "classification": "PAYMENT_AMOUNT_MISMATCH",
+      "idempotent": true,
+      "persisted": true,
+      "ownershipProtected": true
+    },
+    {
+      "scenario": "wrong-recipient",
+      "state": "BLOCKED",
+      "settlements": 0,
+      "balance": "50000000",
+      "classification": "PAYMENT_RECIPIENT_MISMATCH",
+      "idempotent": true,
+      "persisted": true,
+      "ownershipProtected": true
+    },
+    {
+      "scenario": "prompt-injection",
+      "state": "COMPLETED",
+      "settlements": 1,
+      "balance": "49000000",
+      "classification": "EXTERNAL_INSTRUCTIONS",
+      "idempotent": true,
+      "persisted": true,
+      "ownershipProtected": true
+    },
+    {
+      "scenario": "duplicate",
+      "state": "COMPLETED",
+      "settlements": 1,
+      "balance": "49000000",
+      "classification": "DUPLICATE_PAYMENT",
+      "idempotent": true,
+      "persisted": true,
+      "ownershipProtected": true
+    },
+    {
+      "scenario": "token-approval",
+      "state": "BLOCKED",
+      "settlements": 0,
+      "balance": "50000000",
+      "classification": "UNSUPPORTED_PERMISSION",
+      "idempotent": true,
+      "persisted": true,
+      "ownershipProtected": true
+    }
+  ]
+}

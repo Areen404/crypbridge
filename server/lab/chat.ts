@@ -1,3 +1,5 @@
+import { AppError } from "../errors";
+import { findProducts, publicProduct, productsForEnvironment } from "./catalog-search";
 import { db } from "../config";
 import { Scope, owned, locked, emit, json } from "./core";
 import {
@@ -57,29 +59,7 @@ export async function search(
     });
     if (existing) return existing;
     const catalog = await tx.labProduct.findMany({ orderBy: { id: "asc" } });
-    const terms = text.toLowerCase();
-    let matched = catalog.filter(
-      (p) =>
-        (p.keywords as string[]).some((k) =>
-          new RegExp("\\b" + k + "\\b", "i").test(terms),
-        ) || terms.includes(p.name.toLowerCase()),
-    );
-    if (!matched.length && /buy|purchase|product|find|report/i.test(text))
-      matched = catalog;
-    const budgetText = text.match(/(?<![\d.])(-?\d+(?:\.\d+)?)\s*USDC\b/i)?.[1];
-    if (budgetText && !/^(0|[1-9]\d*)(?:\.\d{1,6})?$/.test(budgetText))
-      throw new Error(
-        "Budget must be an exact nonnegative amount with at most six decimals",
-      );
-    let budget: string | undefined;
-    if (budgetText) {
-      const [whole, fraction = ""] = budgetText.split(".");
-      budget = (
-        BigInt(whole) * 1000000n +
-        BigInt(fraction.padEnd(6, "0"))
-      ).toString();
-      matched = matched.filter((p) => BigInt(p.amount) <= BigInt(budget!));
-    }
+    const { products: matched, budget, category } = findProducts(productsForEnvironment(catalog, await tx.labWallet.findMany({ where: { environmentId: c.environmentId } })), text);
     let sequence = await tx.labMessage.count({
       where: { environmentId: c.environmentId },
     });
@@ -117,7 +97,7 @@ export async function search(
               },
             ],
           })),
-          budget,
+          budget, category,
         }),
         sequence: ++sequence,
       },
@@ -154,7 +134,7 @@ export async function selectProduct(
   });
   const result = discovery.data as any;
   if (!result.products.some((p: any) => p.id === productId))
-    throw new Error("Product must come from this persisted catalog discovery");
+    throw new AppError(400, "PRODUCT_NOT_DISCOVERED", "Choose an available product from these search results");
   return locked(c.environmentId, async (tx) => {
     const previous = await tx.labMessage.findUnique({
       where: { conversationId_clientKey: { conversationId: id, clientKey } },
@@ -163,6 +143,7 @@ export async function selectProduct(
     const product = await tx.labProduct.findUniqueOrThrow({
       where: { id: productId },
     });
+    if (!product.available || !product.catalogVisible) throw new AppError(409, "PRODUCT_UNAVAILABLE", "This product is unavailable");
     const sequence =
       (await tx.labMessage.count({
         where: { environmentId: c.environmentId },
@@ -175,11 +156,11 @@ export async function selectProduct(
         role: "assistant",
         type: "PAYMENT_METHOD",
         content:
-          "USDC on simulated Base Sepolia is available for this product.",
+          "USDC is available for this product.",
         data: {
           productId,
           discoveryId: messageId,
-          product,
+          product: publicProduct(productsForEnvironment([product], await tx.labWallet.findMany({ where: { environmentId: c.environmentId } }))[0]),
           budget: result.budget || product.amount,
           methods: [
             {
@@ -237,7 +218,7 @@ export async function chooseMethod(
         clientKey: clientKey + ":receipt",
         role: "assistant",
         type: "PAYMENT_RECEIPT",
-        content: "Please review and approve this simulated payment.",
+        content: "Please review the payment terms and approve.",
         data: { purchaseId: p.id },
         purchaseId: p.id,
         sequence:

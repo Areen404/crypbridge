@@ -16,6 +16,7 @@ import {
   journal,
   walletId,
   json,
+  executionMode,
 } from "./core";
 export const transferAbi = parseAbiItem(
   "event Transfer(address indexed from,address indexed to,uint256 value)",
@@ -144,9 +145,19 @@ export async function transfer(
     (movement.fromRole !== fromRole ||
       movement.recipient !== recipient ||
       movement.amount !== value ||
-      env.kind !== "BASELINE")
+      (env.kind !== "BASELINE" && !(operation === "AUTHORIZED_REFUND" && movement.signatureKind === "EXPLICIT_INTERNAL_REFUND_AUTHORIZATION")))
   )
     throw new Error("Virtual movement authorization mismatch");
+  if (signing) {
+    const payload = signing.payload as any;
+    if (signing.purchaseId !== purchaseId || fromRole !== "buyer" ||
+        payload.accepted.payTo.toLowerCase() !== recipient.toLowerCase() || payload.accepted.amount !== value ||
+        payload.payload.authorization.from.toLowerCase() !== sender.address.toLowerCase() ||
+        !typedPayload || digest(typedPayload) !== digest(payload))
+      throw new Error("Execution payload differs from persisted signing authorization");
+  }
+  if (await tx.labTransaction.findFirst({ where: { environmentId, authorizationRef, status: { not: "REORGANIZED" } } }))
+    throw new Error("Execution authorization already used");
   const block = await mine(tx, environmentId, operation);
   const facilitator = await tx.labWallet.findUniqueOrThrow({
     where: { id: walletId(environmentId, "facilitator") },
@@ -281,6 +292,8 @@ export async function transfer(
       state: revert ? "FAILED" : "SUCCESS",
       receipt: {
         simulation: true,
+        executionMode,
+        gasSource: "MODELED_TEST_PARAMETER_NOT_MEASURED",
         transactionReference: reference,
         blockNumber: block.number,
         blockHash: block.hash,

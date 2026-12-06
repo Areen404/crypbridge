@@ -1,0 +1,293 @@
+{
+  "count": 36,
+  "checks": [
+    {
+      "id": "sample-weather-api-pass",
+      "category": "api",
+      "format": "json",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "sample-translation-api-pass",
+      "category": "api",
+      "format": "json",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "crypto-safety-checklist",
+      "category": "security",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "sample-document-summary-pass",
+      "category": "api",
+      "format": "json",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "mobile-wallpaper-collection",
+      "category": "design",
+      "format": "svg",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "ai-security-report",
+      "category": "security",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "desktop-wallpaper-collection",
+      "category": "design",
+      "format": "svg",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "freelancer-invoice-template",
+      "category": "templates",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "blockchain-beginner-guide",
+      "category": "books",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "study-planner",
+      "category": "templates",
+      "format": "csv",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "personal-budget-spreadsheet",
+      "category": "templates",
+      "format": "csv",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "wallet-security-workbook",
+      "category": "security",
+      "format": "csv",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "travel-planning-workbook",
+      "category": "templates",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "resume-template-pack",
+      "category": "templates",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "digital-planner",
+      "category": "templates",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "crypto-portfolio-spreadsheet",
+      "category": "templates",
+      "format": "csv",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "web3-career-handbook",
+      "category": "books",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "social-media-template-pack",
+      "category": "templates",
+      "format": "json",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "smart-contract-security-guide",
+      "category": "security",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "icon-pack",
+      "category": "design",
+      "format": "svg",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "business-proposal-template-pack",
+      "category": "templates",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "public-speaking-mini-course",
+      "category": "courses",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "sound-effects-pack",
+      "category": "design",
+      "format": "json",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "presentation-template-pack",
+      "category": "templates",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "photography-preset-pack",
+      "category": "design",
+      "format": "json",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "ai-productivity-mini-course",
+      "category": "courses",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "illustration-asset-pack",
+      "category": "design",
+      "format": "svg",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "music-sample-pack",
+      "category": "design",
+      "format": "json",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "photo-editing-mini-course",
+      "category": "courses",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "video-editing-preset-pack",
+      "category": "design",
+      "format": "json",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "python-fundamentals-course",
+      "category": "courses",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "sample-research-dataset",
+      "category": "data",
+      "format": "csv",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "javascript-fundamentals-course",
+      "category": "courses",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "ui-design-kit",
+      "category": "design",
+      "format": "css",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "blockchain-fundamentals-course",
+      "category": "courses",
+      "format": "markdown",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    },
+    {
+      "id": "website-landing-page-template",
+      "category": "design",
+      "format": "html",
+      "paid": true,
+      "delivered": true,
+      "download": true
+    }
+  ]
+}

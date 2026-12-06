@@ -32,6 +32,8 @@ export async function restore(scope: Scope, id: string, activate = false) {
         ["ledger", "labLedger"],
         ["tasks", "labTask"],
         ["purchases", "labPurchase"],
+        ["entitlements", "labEntitlement"],
+        ["refunds", "labRefund"],
         ["authorizations", "labAuthorization"],
         ["attacks", "labAttack"],
         ["attempts", "labAttempt"],

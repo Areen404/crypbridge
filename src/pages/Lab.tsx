@@ -156,7 +156,7 @@ export function Lab({
           <div className="quick-actions">
             {[
               {
-                title: "Run Simulation",
+                title: "Run Test",
                 description: "Execute a predefined attack scenario.",
                 icon: Play,
                 tone: "blue",

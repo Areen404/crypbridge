@@ -1,4 +1,5 @@
-import { workspaceSession } from "../workspace-api";
+import { readJsonResponse } from "../json-response";
+import { workspaceSession, currentWorkspace } from "../workspace-api";
 export type Intent = {
   id: string;
   clientKey: string;
@@ -44,25 +45,24 @@ export async function live<T = any>(path: string, body?: unknown): Promise<T> {
     headers: { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  const data = await r.json();
-  if (!r.ok) throw new Error(data.error || `Request failed (${r.status})`);
-  return data;
+  return readJsonResponse<T>(r, apiPrefix() + path);
 }
 export const initialize = (red: boolean) =>
   workspaceSession(red ? "red" : "blue");
 export function units(value: string, decimals = 6) {
-  const n = BigInt(value),
+  const signed = BigInt(value),
+    n = signed < 0n ? -signed : signed,
     scale = 10n ** BigInt(decimals),
     fraction = (n % scale)
       .toString()
       .padStart(decimals, "0")
       .replace(/0+$/, "");
-  return `${n / scale}${fraction ? "." + fraction : ".00"}`;
+  return `${signed < 0n ? "-" : ""}${n / scale}${fraction ? "." + fraction : ".00"}`;
 }
 export const shorten = (s?: string) =>
   s ? `${s.slice(0, 6)}…${s.slice(-4)}` : "Not connected";
 export const explorer = (hash: string) =>
-  hash.startsWith("simtx:")
+  !/^0x[0-9a-fA-F]{64}$/.test(hash)
     ? `/platform/blockchain-tracing?transaction=${encodeURIComponent(hash)}`
     : `https://sepolia.basescan.org/tx/${hash}`;
 export const stateLabel = (s: string) =>
@@ -91,20 +91,19 @@ let cachedRuntime: { mode: "simulation" | "testnet" } | undefined;
 export async function loadRuntime() {
   if (cachedRuntime) return cachedRuntime;
   const r = await fetch("/api/runtime");
-  const data = await r.json();
-  if (!r.ok) throw new Error(data.error || "Runtime connection failed");
+  const data = await readJsonResponse(r, "/api/runtime");
+  if (data.mode !== "simulation" && data.mode !== "testnet")
+    throw new Error("/api/runtime: invalid runtime mode");
   runtimeMode = data.mode;
   cachedRuntime = data as { mode: "simulation" | "testnet" };
   return cachedRuntime;
 }
 export async function lab<T = any>(path: string, body?: unknown): Promise<T> {
+  await workspaceSession(currentWorkspace());
   const r = await fetch("/api/lab" + path, {
     method: body === undefined ? "GET" : "POST",
     headers: { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  const d = await r.json();
-  if (!r.ok)
-    throw new Error(d.error || `Simulation request failed (${r.status})`);
-  return d;
+  return readJsonResponse<T>(r, "/api/lab" + path);
 }

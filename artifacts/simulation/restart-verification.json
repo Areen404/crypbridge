@@ -1,26 +1,26 @@
 {
-  "checkedAt": "2026-11-01T00:04:50.085Z",
+  "checkedAt": "2026-11-01T06:28:58.814Z",
   "simulation": true,
   "backendProcessRestarted": true,
-  "purchaseId": "e053fb82-355c-4b60-b9f9-ee7e4c3b62c6",
-  "environmentId": "63ca3b95-ed29-4a25-aaa0-7fa7f21507d7",
+  "purchaseId": "e089d37f-c3c1-4bf1-8c22-0b4cb688469c",
+  "environmentId": "6c3f6e57-03ca-4ea1-9134-99294b0279f8",
   "state": "COMPLETED",
-  "transactionReference": "simtx:b20e593189e37013e4a03e649b351a698b6b64b8deaf15f9a096f537c3262390",
+  "transactionReference": "simtx:f2c54d4be548a7caf0bfda0a42a67d6b40c03e82679ffa04f6c8ba965f411fef",
   "signatureCount": 1,
   "transactionCount": 1,
-  "auditTailIntegrity": "862150a0bb32cbf16255b2d3a7d161560f11300d2010336f447517218af7ceaf",
+  "auditTailIntegrity": "eafea33edd9138c350062ef06a162c855bca512b148fe61326e791ecb03e6a98",
   "buyerBalanceAtomic": "49000000",
   "idempotentAfterRestart": true,
   "checkpointBefore": {
-    "environmentId": "63ca3b95-ed29-4a25-aaa0-7fa7f21507d7",
+    "environmentId": "6c3f6e57-03ca-4ea1-9134-99294b0279f8",
     "blockNumber": 1,
-    "blockHash": "simblock:f530df026c33a84a5aaf349d833d2cd39174cdf51d192d6da3c122f2bdf09b54",
+    "blockHash": "simblock:bce81940d97daeeb0aeabd64acd00994acd7e09b4b5355f92a343940264221d6",
     "eventSequence": 14
   },
   "checkpointAfter": {
-    "environmentId": "63ca3b95-ed29-4a25-aaa0-7fa7f21507d7",
+    "environmentId": "6c3f6e57-03ca-4ea1-9134-99294b0279f8",
     "blockNumber": 1,
-    "blockHash": "simblock:f530df026c33a84a5aaf349d833d2cd39174cdf51d192d6da3c122f2bdf09b54",
+    "blockHash": "simblock:bce81940d97daeeb0aeabd64acd00994acd7e09b4b5355f92a343940264221d6",
     "eventSequence": 14
   }
 }

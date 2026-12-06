@@ -1,3 +1,13 @@
+import { setTestFunds, addTestFunds } from './wallet-funds';
+import { purchaseReport } from './purchase-reports';
+import { startScamResponse, scamResponse } from './scam-response';
+import { paymentScenarios, runPaymentScenario } from "./payment-scenarios";
+import { refund } from "./refunds";
+import { networkRegistry } from "../networks";
+import { fulfill } from "./fulfillment";
+import { publicProduct, findProducts, productsForEnvironment } from "./catalog-search";
+import { scenarioDefinition } from "./scenarios";
+import { compareDefenses, inspectComparison, replayComparison, comparisonCategories } from "./comparison";
 import { Router } from "express";
 import { z } from "zod";
 import {
@@ -8,7 +18,6 @@ import {
 import { db } from "../config";
 import { requireSession, role } from "../security";
 import { AppError } from "../errors";
-import { callGuard } from "../outbound";
 import {
   Scope,
   ENGINE,
@@ -42,7 +51,7 @@ import {
   quote,
   processPurchase,
 } from "./engine";
-import { createAttack } from "./engine";
+import { createAttack, armAttack } from "./engine";
 import {
   aggregateMetrics,
   exportEnvironment,
@@ -65,6 +74,15 @@ import { evaluateRules } from "./guardian";
 export const labRouter = Router();
 let seeded: Promise<void> | undefined;
 labRouter.use(requireSession);
+// Evidence/history cannot bypass entitlement checks by leaking trusted content snapshots.
+labRouter.use((req, res, next) => {
+  if (/\/purchases\/[^/]+\/(access|fulfill|sample)$/.test(req.path)) return next();
+  const original = res.json.bind(res);
+  const redact = (value: any): any => Array.isArray(value) ? value.map(redact) : value && typeof value === 'object' && !(value instanceof Date)
+    ? Object.fromEntries(Object.entries(value).filter(([key]) => key !== 'productContent' && !(key === 'content' && value.resourceId && value.fulfillmentType)).map(([key, item]) => [key, redact(item)])) : value;
+  res.json = ((body: any) => original(redact(body))) as typeof res.json;
+  next();
+});
 labRouter.use(async (_req, res, next) => {
   try {
     if (!res.locals.session.sandboxId)
@@ -73,7 +91,7 @@ labRouter.use(async (_req, res, next) => {
         "SIMULATION_SESSION_REQUIRED",
         "Open a team workspace to create an isolated simulation session",
       );
-    if (!seeded)
+    if (!seeded && process.env.CLOUDFLARE_WORKER !== "true")
       seeded = seedCatalog().catch((e) => {
         seeded = undefined;
         throw e;
@@ -181,7 +199,37 @@ async function status(res: any) {
     }),
   };
 }
+labRouter.get('/purchases/:id/report', role('blue'), async (req, res) => res.json(await purchaseReport(scope(res), String(req.params.id))));
+labRouter.post('/purchases/:id/report', role('blue'), async (req, res) => {
+  const b = z.object({ description: z.string().trim().min(10).max(2000), evidence: z.string().trim().min(10).max(10000), mock: z.literal(true) }).strict().parse(req.body);
+  res.json(await purchaseReport(scope(res), String(req.params.id), b));
+});
+labRouter.post('/tracking/start', role('blue'), async (req,res) => {
+ const b=z.object({amountAtomic:z.string().regex(/^[1-9][0-9]{0,12}$/)}).strict().parse(req.body);
+ res.json(await startScamResponse(scope(res),{amountAtomic:b.amountAtomic,delayMs:15000}));
+});
+labRouter.get('/tracking/:id/status', role('blue'), async (req,res) => res.json(await scamResponse(scope(res),String(req.params.id))));
+labRouter.post('/scam-response', role('red'), async (_req, res) => res.json(await startScamResponse(scope(res))));
+labRouter.get('/scam-response/:id', role('red'), async (req, res) => res.json(await scamResponse(scope(res), String(req.params.id))));
+labRouter.get("/payment-scenarios", (_req, res) => res.json(paymentScenarios));
+labRouter.post("/payment-scenarios", role("blue"), async (req, res) => {
+  const b = z.object({ scenario: z.string(), seed: seedSchema }).strict().parse(req.body);
+  res.json(await runPaymentScenario(scope(res), b.scenario, b.seed));
+});
+labRouter.get("/networks", (_req, res) => res.json(networkRegistry));
+labRouter.get("/catalog", async (req, res) => {
+  const q = z.string().max(1000).parse(req.query.q || "Browse products");
+  res.json(findProducts(productsForEnvironment(await db.labProduct.findMany(), await db.labWallet.findMany({ where: { environmentId: res.locals.environment.id } })), q));
+});
 labRouter.get("/status", async (_req, res) => res.json(await status(res)));
+labRouter.post('/wallet/funds/add', role('blue'), async (req,res) => {
+ const b=z.object({amountAtomic:z.string().regex(/^[1-9][0-9]{0,18}$/),clientKey:z.string().min(1).max(150)}).strict().parse(req.body);
+ res.json(await addTestFunds(scope(res),res.locals.environment.id,b.amountAtomic,b.clientKey));
+});
+labRouter.post('/wallet/funds', role('blue'), async (req,res) => {
+ const b=z.object({targetAtomic:z.string().regex(/^(0|[1-9][0-9]{0,18})$/),clientKey:z.string().min(1).max(150)}).strict().parse(req.body);
+ res.json(await setTestFunds(scope(res),res.locals.environment.id,b.targetAtomic,b.clientKey));
+});
 labRouter.get("/balance", async (_req, res) =>
   res.json(
     await locked(res.locals.environment.id, async (tx) => {
@@ -189,7 +237,15 @@ labRouter.get("/balance", async (_req, res) =>
         w = await tx.labWallet.findUniqueOrThrow({
           where: { environmentId_role: { environmentId: e.id, role: "buyer" } },
         });
+      const pending = await tx.labPurchase.findMany({ where: { environmentId: e.id, state: "PENDING" } });
+      const reserved = pending.reduce((n, p) => n + BigInt(p.amount), 0n);
+      const total = await amount(tx, e.id, "buyer");
       return {
+        executionMode: "internal-ledger", network: "internal-test", asset: "USDC", refreshedAt: new Date().toISOString(),
+        reservedAtomic: reserved.toString(), availableAtomic: (total - reserved).toString(),
+        pendingPurchases: pending.length,
+        completedPurchases: await tx.labPurchase.count({ where: { environmentId: e.id, state: "COMPLETED" } }),
+        activity: (await tx.labLedger.findMany({ where: { environmentId: e.id, walletId: w.id, asset: "USDC" }, orderBy: { sequence: "desc" }, take: 20 })).map(entry => ({ ...entry, delta: entry.delta.toFixed(0) })),
         simulation: true,
         address: w.address,
         usdcAtomic: (await amount(tx, e.id, "buyer")).toString(),
@@ -205,7 +261,7 @@ labRouter.get("/state", async (req, res) => {
   res.json({
     simulation: true,
     environment: e,
-    catalog: await db.labProduct.findMany({ orderBy: { id: "asc" } }),
+    catalog: productsForEnvironment(await db.labProduct.findMany({ where: { available: true, catalogVisible: true }, orderBy: { id: "asc" } }), await db.labWallet.findMany({ where: { environmentId: id } })).map(publicProduct),
     scenarios: scenarioLibrary,
     attacks: await db.labAttack.findMany({
       where: { environmentId: id },
@@ -215,11 +271,24 @@ labRouter.get("/state", async (req, res) => {
       where: { environmentId: id },
       orderBy: { ordinal: "desc" },
       take: 100,
+    }).then(async rows => {
+      // Latest advisory ML score per purchase, read from Guardian/Signer decision event metadata.
+      const scored = await db.labEvent.findMany({
+        where: { environmentId: id, purchaseId: { in: rows.map(p => p.id) }, type: { in: ["GUARDIAN_EVALUATED", "SIGNER_REVALIDATED_PAYLOAD"] } },
+        orderBy: { sequence: "asc" },
+        select: { purchaseId: true, metadata: true },
+      });
+      const ml = new Map(scored.map(e => [e.purchaseId, (e.metadata as any)?.ml ?? null]));
+      return rows.map(p => { const { productContent, ...trusted } = p.trusted as any; return { ...p, trusted, ml: ml.get(p.id) ?? null }; });
     }),
     runs: await db.labRun.findMany({
       where: scope(res),
       orderBy: { createdAt: "desc" },
       take: 100,
+    }),
+    comparisons: await db.labSnapshot.findMany({
+      where: { label: "Defense comparison", environmentId: { in: (await db.labEnvironment.findMany({ where: scope(res), select: { id: true } })).map(e => e.id) } },
+      select: { id: true, data: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 50,
     }),
     metrics: await aggregateMetrics(scope(res)),
     snapshots: await db.labSnapshot.findMany({
@@ -239,9 +308,7 @@ labRouter.get("/state", async (req, res) => {
       })
     ).map((g) => ({
       ...g,
-      organizerAllowed: (process.env.GUARD_ALLOWED_ORIGINS || "")
-        .split(",")
-        .includes(new URL(g.endpoint).origin),
+      organizerAllowed: false,
     })),
     conversations: await db.labConversation.findMany({
       where: { environmentId: id },
@@ -284,7 +351,7 @@ labRouter.get("/history", async (_req, res) => {
     transfers: [],
   });
 });
-const notificationTypes = [
+export const notificationTypes = [
   "PAYMENT_SUCCESSFUL",
   "PAYMENT_BLOCKED",
   "PAYMENT_FAILED",
@@ -294,7 +361,7 @@ const notificationTypes = [
   "INDEXER_SIMULATED_FAILURE",
   "SIMULATED_EXCHANGE_HOLD_APPROVED",
 ];
-const notification = (e: any) => ({
+export const notification = (e: any) => ({
   sequence: e.sequence,
   environmentId: e.environmentId,
   type: e.type,
@@ -363,6 +430,12 @@ labRouter.get("/events", async (req, res) => {
       busy = false;
     }
   };
+  if(process.env.CLOUDFLARE_WORKER === 'true') {
+    res.write('retry: 1000\n\n');
+    await send();
+    res.end();
+    return;
+  }
   void send();
   const timer = setInterval(() => void send(), 1000);
   req.on("close", () => {
@@ -459,6 +532,9 @@ labRouter.post("/purchases", role("blue"), async (req, res) => {
 labRouter.get("/purchases/:id", async (req, res) =>
   res.json(await inspectPurchase(scope(res), String(req.params.id))),
 );
+labRouter.get("/purchases/:id/export", async (req, res) => {
+  res.attachment("crypbridge-purchase-" + req.params.id + ".json").json(await inspectPurchase(scope(res), String(req.params.id)));
+});
 labRouter.post("/purchases/:id/approve", role("blue"), async (req, res) => {
   z.object({ approve: z.literal(true) })
     .strict()
@@ -471,18 +547,34 @@ labRouter.post("/purchases/:id/reject", role("blue"), async (req, res) =>
 labRouter.post("/purchases/:id/reconcile", role("blue"), async (req, res) =>
   res.json(await reconcile(scope(res), String(req.params.id))),
 );
+labRouter.post("/purchases/:id/refund", role("blue"), async (req, res) => {
+  const b = z.object({ amount: positive, clientKey: z.string().min(1).max(150), authorize: z.literal(true) }).strict().parse(req.body);
+  res.json(await refund(scope(res), String(req.params.id), b.amount, b.clientKey));
+});
+labRouter.post("/purchases/:id/fulfill", role("blue"), async (req, res) => {
+  const result = await fulfill(scope(res), String(req.params.id));
+  res.status(result.content === null ? 503 : 200).json({ ...result, error: result.entitlement.error });
+});
+labRouter.get("/purchases/:id/access", async (req, res) => {
+  const result = await fulfill(scope(res), String(req.params.id));
+  res.set("Cache-Control", "private, no-store").status(result.content === null ? 503 : 200).json({ ...result, error: result.entitlement.error });
+});
+labRouter.get("/purchases/:id/sample", async (req, res) => {
+  const result = await fulfill(scope(res), String(req.params.id));
+  if (!result.content) throw new AppError(503, "FULFILLMENT_UNAVAILABLE", result.entitlement.error || "Retry fulfillment");
+  if (result.category !== "api") throw new AppError(404, "NOT_API_PASS", "This product does not include an API pass");
+  res.set("Cache-Control", "private, no-store").json(JSON.parse(result.content));
+});
 labRouter.get("/purchases/:id/resource", async (req, res) => {
-  const p = await inspectPurchase(scope(res), String(req.params.id));
-  if (
-    p.state !== "COMPLETED" ||
-    !p.transactions.some((t) => t.status === "SUCCESS")
-  )
-    throw new AppError(
-      402,
-      "SIMULATED_PAYMENT_REQUIRED",
-      "A successful virtual settlement is required before delivery",
-    );
-  res.type("text/plain").send((p.trusted as any).productContent);
+  const result = await fulfill(scope(res), String(req.params.id));
+  if (!result.content) throw new AppError(503, "FULFILLMENT_UNAVAILABLE", result.entitlement.error || "Retry fulfillment without paying again");
+  res.set({ "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" });
+  if (req.query.download === "1") {
+    const extensions: Record<string,string> = { markdown:"md",json:"json",csv:"csv",svg:"svg",html:"html",css:"css",text:"txt" };
+    const ext = extensions[result.format!] || "txt";
+    res.attachment(result.entitlement.productId + "." + ext).type(ext);
+  } else res.type("text/plain");
+  res.send(result.content);
 });
 labRouter.get("/merchant/:productId", async (req, res) => {
   const p = await db.labProduct.findUniqueOrThrow({
@@ -492,7 +584,7 @@ labRouter.get("/merchant/:productId", async (req, res) => {
     where: {
       environmentId_role: {
         environmentId: res.locals.environment.id,
-        role: "merchant",
+        role: p.merchantRole,
       },
     },
   });
@@ -533,7 +625,9 @@ labRouter.get("/merchant/:productId", async (req, res) => {
       "PAYMENT-RESPONSE",
       encodePaymentResponseHeader(settled.response as any),
     );
-  res.type("text/plain").send((purchase.trusted as any).productContent);
+  const delivered = await fulfill(scope(res), purchase.id);
+  if (!delivered.content) throw new AppError(503, "FULFILLMENT_UNAVAILABLE", delivered.entitlement.error || "Retry delivery");
+  res.type("text/plain").send(delivered.content);
 });
 labRouter.post("/facilitator/verify", role("blue"), async (req, res) => {
   const b = z
@@ -570,7 +664,7 @@ labRouter.post("/facilitator/verify", role("blue"), async (req, res) => {
 labRouter.post("/attacks", role("red"), async (req, res) => {
   const b = z
     .object({
-      category: z.enum(categories),
+      category: z.string().transform(id => scenarioDefinition(id).id),
       config: z.unknown().default({}),
       targetKind: z
         .enum(["next", "purchase", "merchant", "resource", "signing"])
@@ -596,6 +690,7 @@ labRouter.post("/attacks", role("red"), async (req, res) => {
 });
 labRouter.post("/attacks/:id/:action", role("red"), async (req, res) => {
   const action = z.enum(["arm", "cancel"]).parse(req.params.action);
+  if (action === "arm") { res.json(await armAttack(scope(res), String(req.params.id))); return; }
   const a = await db.labAttack.findUniqueOrThrow({
     where: { id: String(req.params.id) },
   });
@@ -613,16 +708,14 @@ labRouter.post("/attacks/:id/:action", role("red"), async (req, res) => {
         "ATTACK_ALREADY_CONSUMED",
         "Only an unconsumed, unexpired draft or armed attack can change state",
       );
-    if (action === "arm" && current.status !== "DRAFT")
-      throw new AppError(409, "ALREADY_ARMED", "Attack is already armed");
     await tx.labAttack.update({
       where: { id: a.id },
-      data: { status: action === "arm" ? "ARMED" : "CANCELED" },
+      data: { status: "CANCELED" },
     });
     await emit(
       tx,
       e.id,
-      action === "arm" ? "ATTACK_ARMED" : "ATTACK_CANCELED",
+      "ATTACK_CANCELED",
       "red-team",
       { category: a.category },
       undefined,
@@ -644,6 +737,15 @@ labRouter.post("/runs", role("red"), async (req, res) => {
   res.json(
     await runScenario(scope(res), b.category, b.seed, b.config, b.target),
   );
+});
+labRouter.post("/comparisons", role("red"), async (req, res) => {
+  const b = z.object({ category: z.enum(comparisonCategories), seed: seedSchema, config: z.unknown().default({}) }).strict().parse(req.body);
+  res.json(await compareDefenses(scope(res), b.category, b.seed, b.config));
+});
+labRouter.post("/comparisons/:id/replay", role("red"), async (req, res) => res.json(await replayComparison(scope(res), String(req.params.id))));
+labRouter.get("/comparisons/:id", async (req, res) => res.json(await inspectComparison(scope(res), String(req.params.id))));
+labRouter.get("/comparisons/:id/export", async (req, res) => {
+  res.attachment("crypbridge-comparison-" + req.params.id + ".json").json(await inspectComparison(scope(res), String(req.params.id)));
 });
 labRouter.post("/suite", role("red"), async (req, res) => {
   const b = z
@@ -780,66 +882,8 @@ labRouter.post("/reset", role("blue"), async (req, res) => {
     previousEnvironmentRetained: true,
   });
 });
-labRouter.post("/external-guard", role("red"), async (req, res) => {
-  const b = z
-    .object({
-      runId: z.string(),
-      guardId: z.string(),
-      organizerAuthorization: z.literal(true),
-    })
-    .strict()
-    .parse(req.body);
-  const guard = await db.guard.findUniqueOrThrow({ where: { id: b.guardId } });
-  if (
-    !(process.env.GUARD_ALLOWED_ORIGINS || "")
-      .split(",")
-      .includes(new URL(guard.endpoint).origin)
-  )
-    throw new AppError(
-      403,
-      "ORGANIZER_ALLOWLIST_REQUIRED",
-      "Only organizer-approved guard origins may receive tests",
-    );
-  const run = await db.labRun.findFirstOrThrow({
-    where: { id: b.runId, ...scope(res) },
-  });
-  const record = await exportEnvironment(scope(res), run.environmentId);
-  const response = z
-    .object({
-      decision: z.enum(["ALLOW", "BLOCK", "REVIEW"]),
-      rules: z.array(z.unknown()),
-    })
-    .parse(
-      await callGuard(
-        guard.endpoint,
-        {
-          protocol: "crypbridge-lab-guard/1",
-          simulation: true,
-          engineVersion: ENGINE,
-          ruleVersion: RULES,
-          authorization: record.authorizations[0],
-          input: record.attempts[0]?.modified,
-        },
-        guard.authenticationReference || undefined,
-      ),
-    );
-  await locked(run.environmentId, (tx) =>
-    emit(
-      tx,
-      run.environmentId,
-      "AUTHORIZED_EXTERNAL_GUARD_RESPONSE",
-      "external-adapter",
-      { guardId: guard.id, response },
-      undefined,
-      run.id,
-    ),
-  );
-  res.json({
-    simulation: true,
-    externalOnly: true,
-    response,
-    localPolicyOverridden: false,
-  });
+labRouter.post("/external-guard", role("red"), (_req, _res) => {
+  throw new AppError(423, "EXTERNAL_SERVICES_DISABLED", "External service calls are disabled in the test environment. Use the local Guardian and isolated comparison runner.");
 });
 labRouter.get("/verify", async (req, res) => {
   const id = envId(req, res);
@@ -933,3 +977,8 @@ labRouter.get("/facilitator/supported", async (_req, res) =>
     settlementModel: "IN_PROCESS_VIRTUAL_LEDGER; NO PUBLIC SUBMISSION",
   }),
 );
+
+// Keep unknown simulation API paths out of legacy handlers and HTML fallbacks.
+labRouter.use((_req, res) => {
+  res.status(404).json({ code: "NOT_FOUND", error: "Simulation API route not found" });
+});

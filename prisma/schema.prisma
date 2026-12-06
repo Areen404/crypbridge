@@ -386,6 +386,7 @@ model ChainWallet {
  createdAt DateTime @default(now())
 }
 model LiveIntent {
+ executionMode String @default("public-testnet")
  id String @id @default(uuid())
  userId String
  clientKey String
@@ -433,6 +434,7 @@ model LiveSettlement {
  createdAt DateTime @default(now())
 }
 model ChainTransaction {
+ executionMode String @default("public-testnet")
  hash String @id
  blockNumber BigInt
  blockHash String
@@ -564,6 +566,14 @@ model LabAllowance {
  amount String
 }
 model LabProduct {
+ category String @default("internal-fixture")
+ asset String @default("0x036CbD53842c5426634e7929541eC2318f3dCF7e")
+ network String @default("eip155:84532")
+ recipient String @default("")
+ resourceId String @default("")
+ available Boolean @default(true)
+ catalogVisible Boolean @default(true)
+ fulfillmentType String @default("text")
  id String @id
  merchantId String
  merchantName String
@@ -623,6 +633,7 @@ model LabAuthorization {
  digest String
 }
 model LabAttack {
+ snapshot Json?
  id String @id @default(uuid())
  environmentId String
  userId String
@@ -724,6 +735,7 @@ model LabBlock {
  @@index([environmentId,number])
 }
 model LabTransaction {
+ executionMode String @default("internal-ledger")
  id String @id
  tokenSender String
  tokenRecipient String
@@ -877,4 +889,29 @@ model LabExecution {
  authorizationRef String
  state String
  receipt Json
+}
+
+model LabEntitlement {
+ purchaseId String @id
+ environmentId String
+ userId String
+ productId String
+ resourceId String
+ status String @default("PENDING")
+ error String?
+ attempts Int @default(0)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model LabRefund {
+ id String @id
+ purchaseId String
+ environmentId String
+ originalPaymentId String
+ authorizedBy String
+ amount String
+ state String
+ transactionId String? @unique
+ createdAt DateTime @default(now())
+ @@index([purchaseId])
 }

@@ -1,0 +1,20 @@
+import {test,expect} from '@playwright/test';
+test('wallet renders activity and preserves edited test funds after refresh',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/lab/balance')&&r.ok()),page.goto('/account')]);
+ await expect(page.getByRole('heading',{name:'Wallet overview',exact:true})).toBeVisible();
+ await page.getByText('Edit test funds',{exact:true}).click();
+ await page.getByRole('textbox',{name:'Total test balance (USDC)',exact:true}).fill('125.123456');
+ await page.getByRole('button',{name:'Save test balance',exact:true}).click();
+ await expect(page.getByRole('status').filter({hasText:'Test balance updated.'})).toBeVisible();
+ expect((await(await page.request.get('/api/lab/balance')).json()).usdcAtomic).toBe('125123456');
+ await expect(page.getByText('MANUAL_TEST_FUNDS',{exact:false}).first()).toBeVisible();
+ await expect(page.getByRole('button',{name:'Add USDC',exact:true})).toBeVisible();
+ await page.getByRole('region',{name:'Add USDC',exact:true}).screenshot({path:'artifacts/wallet-form-fixed.png'});
+ await page.getByRole('textbox',{name:'USDC to add',exact:true}).fill('25');
+ await page.getByRole('button',{name:'Add USDC',exact:true}).click();
+ await expect(page.getByRole('status').filter({hasText:'USDC added'})).toBeVisible();
+ await page.reload();await expect(page.getByRole('heading',{name:'Wallet overview',exact:true})).toBeVisible();
+ expect((await(await page.request.get('/api/lab/balance')).json()).usdcAtomic).toBe('150123456');
+ expect(errors).toEqual([]);
+});

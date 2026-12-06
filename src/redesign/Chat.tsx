@@ -194,7 +194,7 @@ function LiveChat({ data }: { data: AppData }) {
             >
               <ShoppingCart />
               <h2>Buy a Product</h2>
-              <p>Find and purchase with USDC.</p>
+              <p>Find and purchase products with USDC.</p>
             </button>
             <button
               onClick={() =>
@@ -203,14 +203,14 @@ function LiveChat({ data }: { data: AppData }) {
             >
               <Shield />
               <h2>Verify Payment</h2>
-              <p>Check a transaction or address.</p>
+              <p>Inspect payment details and security checks.</p>
             </button>
             <button
               onClick={() => data.navigate("/platform/blockchain-tracing")}
             >
               <Network />
               <h2>Trace Funds</h2>
-              <p>Track and analyze USDC movements.</p>
+              <p>Explore transaction flows and wallet activity.</p>
             </button>
           </div>
         </div>

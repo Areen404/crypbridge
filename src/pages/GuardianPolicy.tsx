@@ -61,7 +61,7 @@ export function GuardianPolicies({
           {[
             { key: "maxPayment", label: "Maximum per purchase" },
             { key: "dailyLimit", label: "Daily spending limit" },
-            { key: "sessionLimit", label: "Mock wallet session limit" },
+            { key: "sessionLimit", label: "Wallet session limit" },
           ].map((f) => (
             <label key={f.key}>
               {f.label}

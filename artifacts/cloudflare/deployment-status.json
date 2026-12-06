@@ -1,0 +1,52 @@
+{
+  "frontend": "https://crypbridge.pages.dev",
+  "worker": "https://crypbridge-api.x402-red-blue.workers.dev",
+  "database": "crypbridge-demo",
+  "storage": "D1",
+  "productionServiceBindings": {
+    "API": {
+      "service": "crypbridge-api",
+      "environment": ""
+    }
+  },
+  "workerBindingNames": [
+    {
+      "name": "APP_ORIGIN",
+      "type": "plain_text"
+    },
+    {
+      "name": "CLOUDFLARE_WORKER",
+      "type": "plain_text"
+    },
+    {
+      "name": "COORDINATOR",
+      "type": "durable_object_namespace"
+    },
+    {
+      "name": "CRYPBRIDGE_MODE",
+      "type": "plain_text"
+    },
+    {
+      "name": "DEMO_DB",
+      "type": "d1"
+    },
+    {
+      "name": "DEMO_MODE",
+      "type": "plain_text"
+    },
+    {
+      "name": "DEMO_STORAGE",
+      "type": "plain_text"
+    },
+    {
+      "name": "NODE_ENV",
+      "type": "plain_text"
+    },
+    {
+      "name": "SESSION_SECURE",
+      "type": "plain_text"
+    }
+  ],
+  "mode": "simulation",
+  "paidServicesEnabledByThisWork": false
+}

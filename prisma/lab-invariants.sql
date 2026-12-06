@@ -54,3 +54,21 @@ CREATE TRIGGER lab_authorized_execution BEFORE INSERT ON "LabTransaction" FOR EA
 
 -- EVM addresses are case-insensitive; checksum variants cannot split one account into two balances.
 CREATE UNIQUE INDEX IF NOT EXISTS lab_wallet_evm_address_unique ON "LabWallet"("environmentId",lower(address));
+
+-- One canonical internal execution per persisted signing or movement authorization.
+CREATE UNIQUE INDEX IF NOT EXISTS lab_single_execution_authorization ON "LabTransaction"("environmentId","authorizationRef") WHERE status <> 'REORGANIZED';
+
+-- Legacy unversioned selections cannot safely execute under the new dispatch contract.
+UPDATE "LabAttack" SET status='SUPERSEDED' WHERE snapshot IS NULL AND status IN ('ARMED','DRAFT');
+-- One explicit active selection per environment; replace older queued selections.
+WITH ranked AS (SELECT id,row_number() OVER (PARTITION BY "environmentId" ORDER BY "createdAt" DESC,id DESC) AS n FROM "LabAttack" WHERE status='ARMED')
+UPDATE "LabAttack" SET status='SUPERSEDED' WHERE id IN (SELECT id FROM ranked WHERE n>1);
+CREATE UNIQUE INDEX IF NOT EXISTS lab_one_armed_attack ON "LabAttack"("environmentId") WHERE status='ARMED';
+CREATE OR REPLACE FUNCTION lab_attack_snapshot_immutable() RETURNS trigger AS $$ BEGIN
+ IF (to_jsonb(NEW)-ARRAY['status','triggeredPurchaseId','original','modified','result']) IS DISTINCT FROM (to_jsonb(OLD)-ARRAY['status','triggeredPurchaseId','original','modified','result']) THEN
+ RAISE EXCEPTION 'Armed scenario identity and parameters are immutable' USING ERRCODE='23514'; END IF;
+ IF OLD."triggeredPurchaseId" IS NOT NULL AND NEW."triggeredPurchaseId" IS DISTINCT FROM OLD."triggeredPurchaseId" THEN RAISE EXCEPTION 'Attack already consumed by a purchase' USING ERRCODE='23514'; END IF;
+ RETURN NEW;
+END $$ LANGUAGE plpgsql;
+DROP TRIGGER IF EXISTS lab_attack_snapshot_guard ON "LabAttack";
+CREATE TRIGGER lab_attack_snapshot_guard BEFORE UPDATE ON "LabAttack" FOR EACH ROW EXECUTE FUNCTION lab_attack_snapshot_immutable();

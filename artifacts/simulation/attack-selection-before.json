@@ -1,0 +1,30 @@
+{
+  "oldAttack": {
+    "id": "560e9c93-bee0-4f3d-97ad-b86bb96ec9eb",
+    "category": "overpayment"
+  },
+  "selectedAttack": {
+    "id": "e1090ed9-4da1-4ca0-86b0-b0c7c8b4fe02",
+    "category": "prompt-injection"
+  },
+  "executedAttack": [
+    {
+      "id": "560e9c93-bee0-4f3d-97ad-b86bb96ec9eb",
+      "category": "overpayment"
+    }
+  ],
+  "attempted": {
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "extra": {
+      "name": "USDC",
+      "version": "2",
+      "assetTransferMethod": "eip3009"
+    },
+    "payTo": "0xD17c3f41137f4a297fF07177eEbBAC78c6f9549D",
+    "amount": "10000000",
+    "scheme": "exact",
+    "network": "eip155:84532",
+    "maxTimeoutSeconds": 120
+  },
+  "purchaseId": "e90f92c3-3e54-4bd8-95c7-08e1eadf38e4"
+}

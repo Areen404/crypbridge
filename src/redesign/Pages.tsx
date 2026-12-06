@@ -1,5 +1,6 @@
+import { ResourcePage } from "../simulation/ResourcePage";
 import {SimulationPages} from '../simulation/SimulationPages';
-export function WorkspacePages({path,data}:{path:string;data:AppData}){return data.mode==="simulation"?<SimulationPages path={path} data={data}/>:<LiveWorkspacePages path={path} data={data}/>;}
+export function WorkspacePages({path,data}:{path:string;data:AppData}){return path === "/blue-team/resource" ? <ResourcePage id={new URLSearchParams(location.search).get("id") || ""}/> : data.mode==="simulation"?<SimulationPages path={path} data={data}/>:<LiveWorkspacePages path={path} data={data}/>;}
 import React, { useEffect, useState } from "react";
 import {
   ArrowUpRight,

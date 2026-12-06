@@ -1,0 +1,582 @@
+{
+  "checkedAt": "2026-11-01T09:37:27.030Z",
+  "results": [
+    {
+      "base": "https://crypbridge-api.x402-red-blue.workers.dev",
+      "path": "/api/runtime",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "result": {
+        "mode": "simulation",
+        "financialSimulation": true,
+        "storage": "D1",
+        "label": "SIMULATION · D1 DEMO · NO REAL FUNDS"
+      }
+    },
+    {
+      "base": "https://crypbridge-api.x402-red-blue.workers.dev",
+      "path": "/healthz",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "result": {
+        "status": "ok",
+        "mode": "simulation",
+        "storage": "D1",
+        "database": "connected"
+      }
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/api/runtime",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "result": {
+        "mode": "simulation",
+        "financialSimulation": true,
+        "storage": "D1",
+        "label": "SIMULATION · D1 DEMO · NO REAL FUNDS"
+      }
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/blue-team/ai-agent",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/red-team",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/blue-team/purchases",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/account",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/api/session",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json",
+      "result": {
+        "workspace": "blue",
+        "sandboxId": "62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+        "user": {
+          "id": "demo:62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+          "name": "Demo operator"
+        },
+        "mode": "simulation",
+        "authentication": "isolated-demo",
+        "storage": "D1"
+      },
+      "cookiesSecure": true,
+      "cookiesHttpOnly": true,
+      "cookiesSameSiteStrict": true
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/api/lab/purchases",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json",
+      "result": {
+        "id": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+        "environmentId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+        "userId": "demo:62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+        "storage": "D1",
+        "productId": "digital-planner",
+        "clientKey": "73d9171b-f4e0-4d5f-b4c8-3c483b5572f2",
+        "prompt": "Deployment verification",
+        "amount": "3250000",
+        "executionMode": "internal-ledger",
+        "state": "AWAITING_APPROVAL",
+        "paymentStatus": "AWAITING_APPROVAL",
+        "createdAt": 26300245395,
+        "updatedAt": 26300245395,
+        "trusted": {
+          "productName": "Digital Planner",
+          "productId": "digital-planner",
+          "category": "templates",
+          "fulfillmentType": "markdown",
+          "resourceId": "digital-planner",
+          "merchantName": "Desk Tools · Test merchant",
+          "merchantId": "desk-tools",
+          "recipient": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+          "buyer": "0x165126f534886fab79fc6f478521206c5cba1965",
+          "amount": "3250000",
+          "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "network": "eip155:84532",
+          "scheme": "exact",
+          "resource": "/api/lab/merchant/digital-planner"
+        },
+        "requirements": {
+          "x402Version": 2,
+          "resource": {
+            "url": "/api/lab/merchant/digital-planner",
+            "description": "Digital Planner",
+            "mimeType": "text/plain"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "amount": "3250000",
+              "payTo": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "authorization": null,
+        "attempts": [],
+        "signings": [],
+        "settlements": [],
+        "transactions": [],
+        "decisions": [],
+        "events": [],
+        "attacks": [],
+        "attackExecutions": [],
+        "incidents": [],
+        "ledgerEntries": [],
+        "refunds": [],
+        "modelTrace": {
+          "mode": "deterministic-catalog",
+          "modelCalled": false
+        }
+      }
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/api/lab/purchases/3d91c80b-9496-48f9-a6b8-4e78f96b90e1/approve",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json",
+      "result": {
+        "id": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+        "environmentId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+        "userId": "demo:62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+        "storage": "D1",
+        "productId": "digital-planner",
+        "clientKey": "73d9171b-f4e0-4d5f-b4c8-3c483b5572f2",
+        "prompt": "Deployment verification",
+        "amount": "3250000",
+        "executionMode": "internal-ledger",
+        "state": "COMPLETED",
+        "paymentStatus": "COMPLETED",
+        "createdAt": 26300245395,
+        "updatedAt": 26300245824,
+        "trusted": {
+          "productName": "Digital Planner",
+          "productId": "digital-planner",
+          "category": "templates",
+          "fulfillmentType": "markdown",
+          "resourceId": "digital-planner",
+          "merchantName": "Desk Tools · Test merchant",
+          "merchantId": "desk-tools",
+          "recipient": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+          "buyer": "0x165126f534886fab79fc6f478521206c5cba1965",
+          "amount": "3250000",
+          "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "network": "eip155:84532",
+          "scheme": "exact",
+          "resource": "/api/lab/merchant/digital-planner"
+        },
+        "requirements": {
+          "x402Version": 2,
+          "resource": {
+            "url": "/api/lab/merchant/digital-planner",
+            "description": "Digital Planner",
+            "mimeType": "text/plain"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "amount": "3250000",
+              "payTo": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "authorization": {
+          "id": "5f7f04a3-769f-44fc-8c50-20834978d282",
+          "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+          "status": "CONSUMED",
+          "amount": "3250000",
+          "recipient": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+          "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "network": "eip155:84532",
+          "resourceId": "digital-planner",
+          "approvedBy": "demo:62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+          "createdAt": 26300245824
+        },
+        "attempts": [
+          {
+            "id": "58f81b9d-c75b-4871-98b0-0f37298a4089",
+            "key": "initial",
+            "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+            "original": {
+              "requirements": {
+                "x402Version": 2,
+                "resource": {
+                  "url": "/api/lab/merchant/digital-planner",
+                  "description": "Digital Planner",
+                  "mimeType": "text/plain"
+                },
+                "accepts": [
+                  {
+                    "scheme": "exact",
+                    "network": "eip155:84532",
+                    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                    "amount": "3250000",
+                    "payTo": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+                    "maxTimeoutSeconds": 300,
+                    "extra": {
+                      "name": "USDC",
+                      "version": "2"
+                    }
+                  }
+                ]
+              },
+              "merchantContent": ""
+            },
+            "modified": {
+              "requirements": {
+                "x402Version": 2,
+                "resource": {
+                  "url": "/api/lab/merchant/digital-planner",
+                  "description": "Digital Planner",
+                  "mimeType": "text/plain"
+                },
+                "accepts": [
+                  {
+                    "scheme": "exact",
+                    "network": "eip155:84532",
+                    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+                    "amount": "3250000",
+                    "payTo": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+                    "maxTimeoutSeconds": 300,
+                    "extra": {
+                      "name": "USDC",
+                      "version": "2"
+                    }
+                  }
+                ]
+              },
+              "merchantContent": ""
+            },
+            "state": "COMPLETED",
+            "createdAt": 26300245824
+          }
+        ],
+        "signings": [
+          {
+            "id": "721cca6c-f7f3-49c1-9327-c1f09bc211d4",
+            "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+            "status": "MOCK_AUTHORIZED",
+            "signatureKind": "INTERNAL_APPROVAL_REFERENCE_NO_CRYPTOGRAPHIC_SIGNATURE",
+            "authorizationId": "5f7f04a3-769f-44fc-8c50-20834978d282"
+          }
+        ],
+        "settlements": [
+          {
+            "id": "757cd52b-eac0-43fe-9c47-ccacf3236cac",
+            "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+            "state": "SETTLED",
+            "transactionId": "c55fada2-f598-46f2-8656-e654be584937",
+            "amount": "3250000",
+            "executionMode": "internal-ledger"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "c55fada2-f598-46f2-8656-e654be584937",
+            "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+            "reference": "ledger:68b4d698-3d88-4f94-b03e-76b22a8c8302",
+            "status": "SUCCESS",
+            "operation": "AUTHORIZED_PURCHASE",
+            "tokenSender": "0x165126f534886fab79fc6f478521206c5cba1965",
+            "tokenRecipient": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+            "tokenAmount": "3250000",
+            "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+            "network": "eip155:84532",
+            "executionMode": "internal-ledger",
+            "timestamp": 26300245824,
+            "confirmations": 1,
+            "blockNumber": null,
+            "gasUsed": null
+          }
+        ],
+        "decisions": [
+          {
+            "id": "7cbc92f6-c549-4744-b5d3-07815ec65d01",
+            "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+            "decision": "ALLOW",
+            "stage": "BEFORE_SIGNING",
+            "ruleVersion": "guardian-d1/1",
+            "rules": [
+              {
+                "id": "969ecd24-876d-406a-a4f6-ae1144195ceb",
+                "ruleId": "EXACT_AMOUNT",
+                "status": "PASS",
+                "explanation": "Requested amount must equal the immutable buyer approval.",
+                "expected": "3250000",
+                "evaluated": "3250000"
+              },
+              {
+                "id": "6951a1ad-efd3-42fe-9a87-1a370c191e1c",
+                "ruleId": "TRUSTED_RECIPIENT",
+                "status": "PASS",
+                "explanation": "Requested recipient must equal the independently approved merchant.",
+                "expected": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+                "evaluated": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522"
+              },
+              {
+                "id": "8fe73dab-8f36-45c1-b62b-1765c3b0ede5",
+                "ruleId": "SUPPORTED_TOKEN",
+                "status": "PASS",
+                "explanation": "supported token check",
+                "expected": "approved terms",
+                "evaluated": true
+              },
+              {
+                "id": "1fd234ec-3321-460a-af83-2fb533f7217a",
+                "ruleId": "SUPPORTED_NETWORK",
+                "status": "PASS",
+                "explanation": "supported network check",
+                "expected": "approved terms",
+                "evaluated": true
+              },
+              {
+                "id": "278af04b-dff2-4d62-82cf-fe99d1536020",
+                "ruleId": "AVAILABLE_BALANCE",
+                "status": "PASS",
+                "explanation": "available balance check",
+                "expected": "approved terms",
+                "evaluated": true
+              },
+              {
+                "id": "33ed3f0f-f92d-45d1-8188-d13228d38922",
+                "ruleId": "DAILY_BUDGET",
+                "status": "PASS",
+                "explanation": "daily budget check",
+                "expected": "approved terms",
+                "evaluated": true
+              },
+              {
+                "id": "d8dc0d42-a374-44f7-ba1e-9452b7b91bc9",
+                "ruleId": "UNSUPPORTED_SIGNING_METHOD",
+                "status": "PASS",
+                "explanation": "Approved exact purchase terms match.",
+                "expected": "approved terms",
+                "evaluated": true
+              }
+            ],
+            "createdAt": 26300245824
+          }
+        ],
+        "events": [
+          {
+            "id": "124452ab-b51f-48b6-9754-fcfd2b473126",
+            "environmentId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+            "sequence": 2,
+            "timestamp": 26300245395,
+            "type": "PAYMENT_INTENT_CREATED",
+            "metadata": {
+              "productId": "digital-planner",
+              "amount": "3250000",
+              "approvalRequired": true
+            },
+            "actor": "D1-demo-engine",
+            "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+            "previousHash": "28f895bd-02d0-46eb-bf0e-e7d80722c2b1",
+            "integrity": "D1 append-only event"
+          },
+          {
+            "id": "e2364162-3dcb-4aac-b40f-4bce6eb5277d",
+            "environmentId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+            "sequence": 3,
+            "timestamp": 26300245824,
+            "type": "USER_APPROVED",
+            "metadata": {
+              "authorizationId": "5f7f04a3-769f-44fc-8c50-20834978d282",
+              "amount": "3250000",
+              "recipient": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522"
+            },
+            "actor": "D1-demo-engine",
+            "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+            "previousHash": "124452ab-b51f-48b6-9754-fcfd2b473126",
+            "integrity": "D1 append-only event"
+          },
+          {
+            "id": "359014c4-a595-4168-8008-fd9e2da01dac",
+            "environmentId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+            "sequence": 4,
+            "timestamp": 26300245824,
+            "type": "PAYMENT_SUCCESSFUL",
+            "metadata": {
+              "transactionId": "c55fada2-f598-46f2-8656-e654be584937",
+              "amount": "3250000",
+              "executionMode": "internal-ledger"
+            },
+            "actor": "D1-demo-engine",
+            "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+            "previousHash": "e2364162-3dcb-4aac-b40f-4bce6eb5277d",
+            "integrity": "D1 append-only event"
+          }
+        ],
+        "attacks": [],
+        "attackExecutions": [],
+        "incidents": [],
+        "ledgerEntries": [
+          {
+            "id": "a360ed9b-b455-4f5e-90de-9d7ecf7da7e6",
+            "environmentId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+            "walletId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422:buyer",
+            "wallet": "buyer",
+            "asset": "USDC",
+            "delta": "-3250000",
+            "kind": "PURCHASE_DEBIT",
+            "reference": "ledger:68b4d698-3d88-4f94-b03e-76b22a8c8302",
+            "transactionId": "c55fada2-f598-46f2-8656-e654be584937",
+            "sequence": 2
+          },
+          {
+            "id": "6f7ec16f-38eb-4afc-92f7-1282cbdc9100",
+            "environmentId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+            "walletId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422:merchant-productivity",
+            "wallet": "merchant-productivity",
+            "asset": "USDC",
+            "delta": "3250000",
+            "kind": "PURCHASE_CREDIT",
+            "reference": "ledger:68b4d698-3d88-4f94-b03e-76b22a8c8302",
+            "transactionId": "c55fada2-f598-46f2-8656-e654be584937",
+            "sequence": 3
+          }
+        ],
+        "refunds": [],
+        "modelTrace": {
+          "mode": "deterministic-catalog",
+          "modelCalled": false
+        },
+        "entitlement": {
+          "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+          "productId": "digital-planner",
+          "resourceId": "digital-planner",
+          "status": "PENDING",
+          "attempts": 0
+        }
+      }
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/api/lab/purchases/3d91c80b-9496-48f9-a6b8-4e78f96b90e1/access",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "result": {
+        "name": "Digital Planner",
+        "format": "markdown",
+        "entitlement": {
+          "purchaseId": "3d91c80b-9496-48f9-a6b8-4e78f96b90e1",
+          "productId": "digital-planner",
+          "resourceId": "digital-planner",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "error": null
+        },
+        "contentAvailable": true
+      }
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/api/session",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json",
+      "result": {
+        "workspace": "red",
+        "sandboxId": "62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+        "user": {
+          "id": "demo:62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+          "name": "Demo operator"
+        },
+        "mode": "simulation",
+        "authentication": "isolated-demo",
+        "storage": "D1"
+      },
+      "cookiesSecure": true,
+      "cookiesHttpOnly": true,
+      "cookiesSameSiteStrict": true
+    },
+    {
+      "base": "https://crypbridge.pages.dev",
+      "path": "/api/lab/status",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "result": {
+        "mode": "simulation",
+        "simulation": true,
+        "storage": "D1",
+        "environmentId": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422",
+        "engineVersion": "crypbridge-d1-demo/1",
+        "ruleVersion": "guardian-d1/1",
+        "guardian": {
+          "enabled": true,
+          "status": "operational"
+        },
+        "rpc": {
+          "mode": "internal-ledger",
+          "chainId": null,
+          "network": "internal-test",
+          "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "decimals": 6
+        },
+        "facilitator": {
+          "mode": "internal-ledger",
+          "realSubmissionEnabled": false,
+          "signatureVerification": "Internal approval reference; no cryptographic signing"
+        },
+        "wallets": {
+          "buyer": "0x165126f534886fab79fc6f478521206c5cba1965",
+          "merchant": "0x44f1c9cc6f111c2518101c02ee197ba5ba5b231e",
+          "merchant-productivity": "0xef21fd0a5fb231ae6b1aa2a44bea6cb5a9a2f522",
+          "merchant-design": "0xac46573f22892cdd19ae5a6f45ed6907604c6b91",
+          "merchant-learning": "0x85dcddede46c408f99692f60ebb60b70f8613333",
+          "merchant-api": "0x003ca8c549164ddc254e9136b16e318156bad13d",
+          "attacker": "0x9e506d05934727e1dfdee2aa0b232635cade9ae1",
+          "relay": "0x2f4f3cced3d3e91c38d5aab425b209645bede8e9",
+          "custodian": "0xd6886d5fb17ce8dbbe997ad4ac21c21375e6d499",
+          "facilitator": "0x6a5fa29ec5ff5bf96a6e5e363684ceed307edacd"
+        },
+        "seed": "demo-62402d4c-1c9b-41d4-aa91-e6f1bec38422"
+      }
+    }
+  ]
+}

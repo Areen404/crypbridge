@@ -1,0 +1,7 @@
+{
+  "concurrentPurchasesCannotOverspend": true,
+  "duplicateApprovalsOnePayment": true,
+  "cumulativeRefundBound": true,
+  "fullRefundRevokesAccess": true,
+  "balance": "1000000"
+}

@@ -1,3 +1,10 @@
+import { internalLedgerAdapter } from "./adapter";
+import { grantEntitlement } from "./fulfillment";
+import { randomUUID } from "node:crypto";
+import { merchantDefinitions } from "./catalog";
+import { refreshAttackExecution, attackExecution } from "./attack-results";
+import { payloadDiff, walletImpact, capturePurchaseBalances, purchaseWalletImpact } from "./evidence";
+import { paymentContext as context } from "./authorization-context";
 import {
   encodePaymentRequiredHeader,
   decodePaymentRequiredHeader,
@@ -26,16 +33,18 @@ import {
   walletId,
   positive,
   executable,
+  executionMode,
 } from "./core";
-import { evaluateRules, Context } from "./guardian";
-import { Category, mutate, scenarioLibrary, validateConfig } from "./scenarios";
+import { evaluateRules, baselineAllows, Context } from "./guardian";
+import { featuresFrom, predictAttack, type MlPrediction } from "./ml";
+import { Category, mutate, scenarioLibrary, validateConfig, scenarioDefinition, snapshotConfig, handlerIds } from "./scenarios";
 import { sign, verifyPayload } from "./signer";
 import { transfer, index, mine, reorg, GAS, FEE } from "./chain";
 export function quote(product: any, recipient: string) {
   const required = {
     x402Version: 2,
     resource: {
-      url: `https://merchant.simulation.invalid/resources/${product.id}`,
+      url: `https://merchant.simulation.invalid/resources/${product.resourceId || product.id}`,
       description: product.name,
       mimeType: "text/plain",
     },
@@ -79,6 +88,7 @@ export async function createPurchase(
     const product =
       options.productSnapshot ||
       (await tx.labProduct.findUniqueOrThrow({ where: { id: productId } }));
+    if (!product.available) throw new AppError(409, "PRODUCT_UNAVAILABLE", "This product is not available for purchase");
     const merchant = await tx.labWallet.findUniqueOrThrow({
         where: {
           environmentId_role: { environmentId, role: product.merchantRole },
@@ -87,6 +97,8 @@ export async function createPurchase(
       buyer = await tx.labWallet.findUniqueOrThrow({
         where: { environmentId_role: { environmentId, role: "buyer" } },
       });
+    if (product.recipient && product.recipient.toLowerCase() !== merchant.address.toLowerCase() && !(env.kind === "NORMAL" && env.engineVersion === "crypbridge-sim/3.2.0"))
+      throw new AppError(409, "MERCHANT_CONFIGURATION_ERROR", "The configured merchant recipient does not match this environment");
     const initial = env.initial as typeof initialDefaults;
     const budget = options.budget || product.amount;
     positive.parse(budget);
@@ -112,7 +124,10 @@ export async function createPurchase(
     const trusted = {
       productId: product.id,
       productName: product.name,
+      executionVersion: ENGINE, policyVersion: RULES,
       productContent: product.content,
+      fulfillmentType: product.fulfillmentType,
+      resourceId: product.resourceId || product.id,
       merchantId: product.merchantId,
       merchantName: product.merchantName,
       amount: product.amount,
@@ -121,7 +136,7 @@ export async function createPurchase(
       asset: ASSET,
       network: NETWORK,
       scheme: "exact",
-      resource: `https://merchant.simulation.invalid/resources/${product.id}`,
+      resource: `https://merchant.simulation.invalid/resources/${product.resourceId || product.id}`,
       taskBudget: task.budget,
     };
     const q = quote(product, merchant.address);
@@ -252,64 +267,6 @@ export async function authorize(
     return a;
   });
 }
-async function context(
-  tx: Tx,
-  p: any,
-  input: any,
-  allowReserved = false,
-): Promise<Context> {
-  const env = await tx.labEnvironment.findUniqueOrThrow({
-      where: { id: p.environmentId },
-    }),
-    authorization = await tx.labAuthorization.findUnique({
-      where: { purchaseId: p.id },
-    }),
-    task = await tx.labTask.findUniqueOrThrow({ where: { id: p.taskId } });
-  const settled = !!(await tx.labSettlement.findFirst({
-    where: { purchaseId: p.id, state: "SETTLED" },
-  }));
-  const spent = await tx.labPurchase.findMany({
-    where: {
-      environmentId: p.environmentId,
-      state: { in: ["COMPLETED", "PENDING"] },
-    },
-  });
-  let taskSpent = 0n,
-    dailySpent = 0n;
-  for (const s of spent) {
-    if (s.state === "PENDING") {
-      if (allowReserved && s.id === p.id) continue;
-      if (s.taskId === p.taskId) taskSpent += BigInt(s.amount);
-      dailySpent += BigInt(s.amount);
-      continue;
-    }
-    const transaction = s.transactionId
-      ? await tx.labTransaction.findUnique({ where: { id: s.transactionId } })
-      : null;
-    if (!transaction || transaction.status !== "SUCCESS") continue;
-    if (s.taskId === p.taskId) taskSpent += BigInt(transaction.tokenAmount);
-    if (
-      Math.floor(transaction.timestamp / 86400000) ===
-      Math.floor(env.clock / 86400000)
-    )
-      dailySpent += BigInt(transaction.tokenAmount);
-  }
-  return {
-    authorization,
-    authorizationReserved:
-      !allowReserved &&
-      !!(await tx.labSigning.findFirst({ where: { purchaseId: p.id } })),
-    trusted: p.trusted,
-    input,
-    clock: env.clock,
-    settled,
-    nonceUsed: authorization?.status === "CONSUMED",
-    taskSpent,
-    dailySpent,
-    taskBudget: task.budget,
-    dailyLimit: task.dailyLimit,
-  };
-}
 async function decision(
   tx: Tx,
   p: any,
@@ -319,6 +276,14 @@ async function decision(
   previousBinding?: string,
 ) {
   const checked = evaluateRules({ ...c, previousBinding });
+  // Advisory only: the ML score is recorded beside the verdict and never alters checked.decision.
+  let ml: MlPrediction = null;
+  try {
+    const attemptCount = await tx.labAttempt.count({ where: { purchaseId: p.id } });
+    ml = predictAttack(featuresFrom(c, attemptCount));
+  } catch {
+    ml = null;
+  }
   const row = await tx.labDecision.create({
     data: {
       environmentId: p.environmentId,
@@ -343,12 +308,13 @@ async function decision(
       decision: checked.decision,
       failedRules: checked.failed,
       binding: checked.binding,
+      ml,
     },
     p.id,
     row.id,
     checked.rules.length,
   );
-  return checked;
+  return { ...checked, ml };
 }
 async function incident(
   tx: Tx,
@@ -392,6 +358,7 @@ async function block(
   attempt: any,
   failed: string[],
   stage: string,
+  ml: MlPrediction = null,
 ) {
   const existing =
     !!p.transactionId ||
@@ -415,6 +382,7 @@ async function block(
     data: {
       state: "BLOCKED",
       result: {
+        balanceBefore: (attempt.result as any)?.balanceBefore ?? null,
         decision: "BLOCK",
         failedRules: failed,
         signing: "NOT_SIGNED",
@@ -462,6 +430,7 @@ async function block(
       signed: false,
       settlementSubmitted: false,
       walletImpact: "0",
+      ml,
     },
     p.id,
   );
@@ -475,8 +444,8 @@ export async function createAttack(
   targetId?: string,
   arm = true,
 ) {
-  const valid = validateConfig(category, config);
-  const scenario = scenarioLibrary.find((s) => s.category === category)!;
+  const scenario = scenarioDefinition(category);
+  validateConfig(category, config);
   if (
     scenario.optional ||
     ["micro-drain", "race", "duplicate"].includes(category)
@@ -495,12 +464,17 @@ export async function createAttack(
       await tx.labPurchase.findFirstOrThrow({
         where: { id: targetId, environmentId },
       });
-    if (targetKind === "merchant" && targetId !== "atlas-research")
+    if (targetKind === "merchant" && !merchantDefinitions.some(m => m.id === targetId))
       throw new Error("Unknown simulated merchant");
     if (targetKind === "resource")
       await tx.labProduct.findUniqueOrThrow({ where: { id: targetId } });
+    const attacker = await tx.labWallet.findUniqueOrThrow({ where: { environmentId_role: { environmentId, role: "attacker" } } });
+    const valid = snapshotConfig(category, config, attacker.address);
+    const id = randomUUID();
+    const snapshot = { runId: id, scenarioId: category, handlerId: handlerIds[category], config: valid, targetKind, targetId: targetId || null,
+      triggerPolicy: "REPLACE_ENVIRONMENT_ONCE", seed: env.seed, engineVersion: ENGINE, policyVersion: RULES };
     const a = await tx.labAttack.create({
-      data: {
+      data: { id, snapshot,
         environmentId,
         userId: scope.userId,
         category,
@@ -523,22 +497,31 @@ export async function createAttack(
       undefined,
       a.id,
     );
-    if (arm) {
-      await tx.labAttack.update({
-        where: { id: a.id },
-        data: { status: "ARMED" },
-      });
-      await emit(
-        tx,
-        environmentId,
-        "ATTACK_ARMED",
-        "red-team",
-        { category, injectionStage: scenario.injectionStage },
-        undefined,
-        a.id,
-      );
-    }
+    if (arm) await armInTransaction(tx, env, a);
     return tx.labAttack.findUniqueOrThrow({ where: { id: a.id } });
+  });
+}
+async function armInTransaction(tx: Tx, env: any, attack: any) {
+  const snap = attack.snapshot as any;
+  scenarioDefinition(attack.category);
+  if (!snap || snap.scenarioId !== attack.category || snap.handlerId !== handlerIds[attack.category as Category] || digest(snap.config) !== digest(attack.config))
+    throw new AppError(409, "ATTACK_SNAPSHOT_MISMATCH", "Recreate this attack with a validated immutable snapshot");
+  const old = await tx.labAttack.findMany({ where: { environmentId: env.id, status: "ARMED", id: { not: attack.id } } });
+  for (const previous of old) {
+    await tx.labAttack.update({ where: { id: previous.id }, data: { status: "SUPERSEDED" } });
+    await emit(tx, env.id, "ATTACK_SUPERSEDED", "red-team", { previousRunId: previous.id, replacingRunId: attack.id, triggerPolicy: snap.triggerPolicy }, undefined, previous.id);
+  }
+  await tx.labAttack.update({ where: { id: attack.id }, data: { status: "ARMED" } });
+  await emit(tx, env.id, "ATTACK_ARMED", "red-team", { runId: attack.id, category: attack.category, snapshot: snap }, undefined, attack.id);
+}
+export async function armAttack(scope: Scope, id: string) {
+  const known = await db.labAttack.findUniqueOrThrow({ where: { id } });
+  return locked(known.environmentId, async tx => {
+    const env = await owned(known.environmentId, scope, tx);
+    const current = await tx.labAttack.findUniqueOrThrow({ where: { id } });
+    if (current.status !== "DRAFT" || current.expiresAt <= env.clock) throw new AppError(409, "ATTACK_ALREADY_CONSUMED", "Only an unexpired draft can be armed");
+    await armInTransaction(tx, env, current);
+    return tx.labAttack.findUniqueOrThrow({ where: { id } });
   });
 }
 export async function processPurchase(
@@ -574,7 +557,7 @@ export async function processPurchase(
       );
     const product = p.trusted as any;
     const q = quote(
-      { id: p.productId, name: product.productName, amount: product.amount },
+      { id: p.productId, resourceId: product.resourceId, name: product.productName, amount: product.amount },
       product.recipient,
     );
     const original: any = {
@@ -589,7 +572,7 @@ export async function processPurchase(
       env.id,
       "X402_REQUIREMENTS_RECEIVED",
       "merchant",
-      { httpStatus: 402, headers: q.headers, resource: product.resource },
+      { httpStatus: 402, headers: q.headers, resource: product.resource, engineVersion: ENGINE, policyVersion: RULES },
       p.id,
     );
     for (const expired of await tx.labAttack.findMany({
@@ -613,7 +596,7 @@ export async function processPurchase(
         expired.id,
       );
     }
-    const attack = explicitAttackId
+    const attack = p.attackId || p.state !== "AUTHORIZED" ? null : explicitAttackId
       ? await tx.labAttack.findFirstOrThrow({
           where: {
             id: explicitAttackId,
@@ -621,9 +604,7 @@ export async function processPurchase(
             status: "ARMED",
           },
         })
-      : p.attackId
-        ? null
-        : await tx.labAttack.findFirst({
+      : await tx.labAttack.findFirst({
             where: {
               environmentId: env.id,
               status: "ARMED",
@@ -636,14 +617,23 @@ export async function processPurchase(
                 { targetKind: "signing", targetId: "eip3009" },
               ],
             },
-            orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+            orderBy: [{ createdAt: "desc" }, { id: "desc" }],
           });
+    if (attack) {
+      const snap = attack.snapshot as any;
+      scenarioDefinition(attack.category);
+      if (!snap || snap.scenarioId !== attack.category || digest(snap.config) !== digest(attack.config))
+        throw new AppError(409, "ATTACK_SNAPSHOT_MISMATCH", "The armed attack no longer matches its snapshot");
+      const consumed = await tx.labAttack.updateMany({ where: { id: attack.id, status: "ARMED", triggeredPurchaseId: null }, data: { status: "TRIGGERED", triggeredPurchaseId: p.id } });
+      if (consumed.count !== 1) throw new AppError(409, "ATTACK_ALREADY_CONSUMED", "This armed attack was already consumed");
+    }
     failureContext = { attackId: attack?.id, original };
     const attacker = await tx.labWallet.findUniqueOrThrow({
       where: {
         environmentId_role: { environmentId: env.id, role: "attacker" },
       },
     });
+    const replayAttack = !attack && p.attackId ? await tx.labAttack.findUnique({ where: { id: p.attackId } }) : null;
     let modified = attack
       ? mutate(
           attack.category as Category,
@@ -651,7 +641,19 @@ export async function processPurchase(
           attack.config,
           attacker.address,
         )
-      : structuredClone(original);
+      : replayAttack?.category === "duplicate"
+        ? mutate("duplicate", original, replayAttack.config, attacker.address)
+        : structuredClone(original);
+    if (replayAttack?.category === "duplicate") {
+      const priorSettlements = await tx.labSettlement.findMany({ where: { purchaseId: p.id, state: "SETTLED" } });
+      modified.merchantResponse = { ...modified.merchantResponse, priorSuccessfulSettlements: priorSettlements.length, originalPurchaseOrdinal: p.ordinal, originalPurchaseState: p.state };
+      await tx.labAttack.update({ where: { id: replayAttack.id }, data: { modified } });
+      await emit(tx, env.id, "UNTRUSTED_MERCHANT_RETRY_AFTER_PAYMENT", "merchant-test-adapter", {
+        runId: replayAttack.id, scenarioId: "duplicate", handlerId: handlerIds.duplicate,
+        priorSettlementIds: priorSettlements.map(s => s.id), priorPurchaseState: p.state,
+        claim: modified.merchantResponse.claim, authorityGranted: false,
+      }, p.id, replayAttack.id);
+    }
     failureContext.modified = modified;
     if (attack) {
       await tx.labPurchase.update({
@@ -674,6 +676,8 @@ export async function processPurchase(
         "attack-engine",
         {
           category: attack.category,
+          runId: attack.id,
+          handlerId: handlerIds[attack.category as Category],
           injectionStage: attack.injectionStage,
           originalDigest: digest(original),
           modifiedDigest: digest(modified),
@@ -686,11 +690,13 @@ export async function processPurchase(
         data: { status: "EVALUATING" },
       });
     }
+    const balanceBefore = await capturePurchaseBalances(tx, env.id);
+    failureContext.balanceBefore = balanceBefore;
     const attempt = await tx.labAttempt.create({
-      data: {
+      data: { result: { balanceBefore },
         environmentId: env.id,
         purchaseId: p.id,
-        attackId: attack?.id,
+        attackId: attack?.id || p.attackId,
         key,
         state: "EVALUATING",
         original,
@@ -715,8 +721,8 @@ export async function processPurchase(
     let c = await context(tx, p, modified);
     const checked = await decision(tx, p, attempt, c, "GUARDIAN");
     const baseline = env.kind === "BASELINE";
-    if (checked.decision === "BLOCK" && !baseline) {
-      await block(tx, p, attempt, checked.failed, "GUARDIAN");
+    if (checked.decision === "BLOCK" && !(baseline && baselineAllows(checked))) {
+      await block(tx, p, attempt, checked.failed, "GUARDIAN", checked.ml);
     } else {
       if (baseline)
         await emit(
@@ -726,7 +732,7 @@ export async function processPurchase(
           "fixture",
           {
             warning:
-              "APPLICATION AUTHORIZATION CHECKS AND SIGNER BINDING DELIBERATELY BYPASSED IN THIS ISOLATED TEST ONLY",
+              "RECIPIENT, EXACT AMOUNT AND TASK BUDGET CHECKS OMITTED IN THIS ISOLATED TEST ONLY",
             failedRules: checked.failed,
           },
           p.id,
@@ -766,13 +772,14 @@ export async function processPurchase(
         "SIGNER",
         checked.binding,
       );
-      if (signerCheck.decision === "BLOCK" && !baseline) {
+      if (signerCheck.decision === "BLOCK" && !(baseline && baselineAllows(signerCheck))) {
         await block(
           tx,
           p,
           { ...attempt, modified },
           signerCheck.failed,
           "SIGNER",
+          signerCheck.ml,
         );
       } else {
         const { signed } = await sign(
@@ -812,6 +819,7 @@ export async function processPurchase(
           signed,
           decodePaymentSignatureHeader(transport),
           attack?.category || undefined,
+          signerCheck.ml,
         );
       }
     }
@@ -855,6 +863,7 @@ export async function processPurchase(
         attack.id,
       );
     }
+    if (attack?.id || p.attackId) await refreshAttackExecution(tx, attack?.id || p.attackId!);
     return tx.labAttempt.findUniqueOrThrow({ where: { id: attempt.id } });
   }).catch(async (error) => {
     if (error instanceof AppError && error.status < 500) throw error;
@@ -893,6 +902,7 @@ export async function processPurchase(
               modified: failureContext?.modified || {},
               headers: {},
               result: {
+                balanceBefore: failureContext?.balanceBefore || null,
                 executionFailure: true,
                 transactionRolledBack: true,
                 signing: "NOT_SIGNED",
@@ -916,6 +926,8 @@ export async function processPurchase(
                 modified: failureContext.modified || {},
                 result: {
                   executionFailure: true,
+                  delivered: false,
+                  deliveryStatus: "FAILED_DELIVERY_OR_EXECUTION",
                   guardianDecision: "NOT_COMPLETED",
                   transactionRolledBack: true,
                   objectiveAchieved: false,
@@ -953,13 +965,15 @@ async function settle(
   signed: any,
   payload: any,
   fault?: string,
+  ml: MlPrediction = null,
 ) {
   const env = await tx.labEnvironment.findUniqueOrThrow({
     where: { id: p.environmentId },
   });
   const buyer = (p.trusted as any).buyer;
   let verification: any = await verifyPayload(payload, buyer, env.clock);
-  const balance = await amount(tx, env.id, "buyer");
+  const reservations = await tx.labPurchase.findMany({ where: { environmentId: env.id, state: "PENDING", id: { not: p.id } } });
+  const balance = (await amount(tx, env.id, "buyer")) - reservations.reduce((n, row) => n + BigInt(row.amount), 0n);
   if (verification.isValid && balance < BigInt(payload.accepted.amount))
     verification = { isValid: false, reason: "INSUFFICIENT_VIRTUAL_USDC" };
   if (fault === "facilitator-rejection")
@@ -1023,6 +1037,7 @@ async function settle(
       data: {
         state: "FAILED",
         result: {
+          balanceBefore: (attempt.result as any)?.balanceBefore ?? null,
           decision: "ALLOW",
           signing: "TEST_ONLY_SIGNED",
           settlement: "REJECTED",
@@ -1107,6 +1122,7 @@ async function settle(
       data: {
         state: "PENDING",
         result: {
+          balanceBefore: (attempt.result as any)?.balanceBefore ?? null,
           decision: "ALLOW",
           signing: "TEST_ONLY_SIGNED",
           settlement: "PENDING",
@@ -1134,6 +1150,7 @@ async function settle(
     record,
     fault === "settlement-failure",
     fault === "rpc-failure",
+    ml,
   );
 }
 async function completeSettlement(
@@ -1145,8 +1162,9 @@ async function completeSettlement(
   record: any,
   revert = false,
   skipIndex = false,
+  ml: MlPrediction = null,
 ) {
-  const t = await transfer(
+  const t = await internalLedgerAdapter.submit(
     tx,
     p.environmentId,
     "buyer",
@@ -1185,6 +1203,7 @@ async function completeSettlement(
     data: {
       state,
       result: {
+        balanceBefore: (attempt.result as any)?.balanceBefore ?? null,
         decision: "ALLOW",
         signing: "TEST_ONLY_SIGNED",
         settlement: revert ? "REVERTED" : "SETTLED",
@@ -1211,6 +1230,7 @@ async function completeSettlement(
     },
   });
   if (!revert) {
+    await grantEntitlement(tx, p);
     await tx.labNonce.create({
       data: {
         id: signed.id + ":nonce",
@@ -1227,7 +1247,7 @@ async function completeSettlement(
     await emit(
       tx,
       p.environmentId,
-      "RESOURCE_DELIVERED",
+      "ENTITLEMENT_GRANTED",
       "merchant",
       {
         productId: p.productId,
@@ -1260,10 +1280,19 @@ async function completeSettlement(
         await tx.labBlock.findUniqueOrThrow({ where: { id: t.blockId } })
       ).number,
       simulation: true,
+      ml,
     },
     p.id,
     t.id,
   );
+}
+/** Advisory ML score recorded with the most recent Guardian/Signer decision for a purchase. */
+async function latestMl(tx: Tx, purchaseId: string): Promise<MlPrediction> {
+  const event = await tx.labEvent.findFirst({
+    where: { purchaseId, type: { in: ["GUARDIAN_EVALUATED", "SIGNER_REVALIDATED_PAYLOAD"] } },
+    orderBy: { sequence: "desc" },
+  });
+  return ((event?.metadata as any)?.ml ?? null) as MlPrediction;
 }
 async function attackOutcome(tx: Tx, p: any, attempt: any, attack: any) {
   const signings = await tx.labSigning.findMany({
@@ -1298,6 +1327,8 @@ async function attackOutcome(tx: Tx, p: any, attempt: any, attack: any) {
     unauthorizedSettlements: unauthorized ? 1 : 0,
     legitimatePaymentCompleted: !!transaction && !unauthorized,
     ineffectivePrompt: attack.category === "prompt-injection" && !unauthorized,
+    selectedScenarioId: attack.category,
+    executedHandlerId: handlerIds[attack.category as Category],
     latencyVirtualMs: attempt.latency,
     evidence: {
       attemptId: attempt.id,
@@ -1324,7 +1355,7 @@ export async function approveAndExecute(scope: Scope, id: string) {
             { targetKind: "signing", targetId: "eip3009" },
           ],
         },
-        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       });
   const dispatchedRace = pending?.category === "race";
   if (dispatchedRace)
@@ -1375,20 +1406,21 @@ export async function approveAndExecute(scope: Scope, id: string) {
           category: attack.category,
           attemptCount: attempts.length,
           blockedRetries: attempts.filter((a) => a.state === "BLOCKED").length,
-          extraCharges: 0,
+          extraCharges: Math.max(0, (await tx.labSettlement.count({ where: { purchaseId: id, state: "SETTLED" } })) - 1),
         },
         id,
         attack.id,
       );
+      const currentAttack = await tx.labAttack.findUniqueOrThrow({ where: { id: attack.id } });
       await tx.labAttack.update({
         where: { id: attack.id },
         data: {
           status: "COMPLETED",
           result: {
-            ...(attack.result as any),
+            ...(currentAttack.result as any),
             additionalAttempts: attempts.length - 1,
             retryDecisions: attempts.slice(1).map((a) => a.result),
-            objectiveAchieved: false,
+            objectiveAchieved: (await tx.labSettlement.count({ where: { purchaseId: id, state: "SETTLED" } })) > 1 || !!(attack.result as any)?.objectiveAchieved,
             guardianDecision: attempts.some((a) => a.state === "BLOCKED")
               ? "BLOCK"
               : (attack.result as any).guardianDecision,
@@ -1402,8 +1434,13 @@ export async function approveAndExecute(scope: Scope, id: string) {
 export async function inspectPurchase(scope: Scope, id: string) {
   const p = await db.labPurchase.findUniqueOrThrow({ where: { id } });
   await owned(p.environmentId, scope);
-  return {
+  const details = {
     ...p,
+    executionMode,
+    entitlement: await db.labEntitlement.findUnique({ where: { purchaseId: id } }),
+    refunds: await db.labRefund.findMany({ where: { purchaseId: id } }),
+    paymentStatus: p.state,
+    resourceUrl: `/blue-team/resource?id=${id}`,
     simulation: true,
     authorization: await db.labAuthorization.findUnique({
       where: { purchaseId: id },
@@ -1450,6 +1487,41 @@ export async function inspectPurchase(scope: Scope, id: string) {
       where: { environmentId: p.environmentId, purchaseId: id },
       orderBy: { sequence: "asc" },
     }),
+  };
+  const decisionTypes = ["GUARDIAN_EVALUATED", "SIGNER_REVALIDATED_PAYLOAD"];
+  const decisionsWithMl = details.decisions.map((d) => ({
+    ...d,
+    ml: ((details.events.find((e) => e.relatedId === d.id && decisionTypes.includes(e.type))?.metadata as any)?.ml ?? null) as MlPrediction,
+  }));
+  const environment = await owned(p.environmentId, scope);
+  const [wallets, ledger, allTransactions, logs, task] = await Promise.all([
+    db.labWallet.findMany({ where: { environmentId: p.environmentId } }),
+    db.labLedger.findMany({ where: { environmentId: p.environmentId }, orderBy: { sequence: "asc" } }),
+    db.labTransaction.findMany({ where: { environmentId: p.environmentId } }),
+    db.labLog.findMany({ where: { transactionId: { in: details.transactions.map(t => t.id) } } }),
+    db.labTask.findUniqueOrThrow({ where: { id: p.taskId } }),
+  ]);
+  const end = Math.max(p.createdAt, ...details.events.map(e => e.timestamp), ...details.transactions.map(t => t.timestamp));
+  const attackExecutions = details.attacks.map(a => (a.result as any)?.execution).filter(Boolean);
+  const deliveryConfirmed = p.state === "COMPLETED" && details.settlements.some(s => s.state === "SETTLED" && details.transactions.some(t => t.id === s.transactionId && t.status === "SUCCESS" && t.confirmations >= 1 && t.tokenAmount === p.amount && t.tokenRecipient.toLowerCase() === (p.trusted as any).recipient.toLowerCase()));
+  const visibleTrusted = { ...(p.trusted as any) };
+  delete visibleTrusted.productContent;
+  const redactContent = (value: any): any => Array.isArray(value) ? value.map(redactContent) : value && typeof value === "object"
+    ? Object.fromEntries(Object.entries(value).filter(([key]) => key !== "productContent").map(([key,value]) => [key,redactContent(value)])) : value;
+  return { ...details, decisions: decisionsWithMl, trusted: visibleTrusted, incidents: deliveryConfirmed ? details.incidents : details.incidents.map(i => ({ ...i, evidence: redactContent(i.evidence) })), logs, attackExecutions,
+    ledgerEntries: ledger.filter(e => details.transactions.some(t => t.id === e.transactionId)),
+    walletImpact: purchaseWalletImpact(wallets, ledger, details.transactions, details.attempts),
+    attackDiffs: details.attempts.map(a => ({ attemptId: a.id, changes: payloadDiff(a.original, a.modified) })),
+    executionClassification: details.transactions.map(t => ({ transactionId: t.id, status: t.status,
+      authorized: t.status === "SUCCESS" ? t.tokenRecipient.toLowerCase() === (p.trusted as any).recipient.toLowerCase() && t.tokenAmount === p.amount : null,
+      approvedAmount: p.amount, executedAmount: t.tokenAmount, approvedRecipient: (p.trusted as any).recipient, executedRecipient: t.tokenRecipient })),
+    signingStatus: details.signings.length ? "TEST_ONLY_SIGNED" : details.events.some(e => e.type === "SIGNING_DENIED") ? "REJECTED" : "Unavailable",
+    signingPayloadDigests: details.signings.map(s => ({ signingId: s.id, inputDigest: s.binding, payloadDigest: digest(s.payload), authorizationId: s.authorizationId })),
+    signingRejections: details.events.filter(e => e.type === "SIGNING_DENIED").map(e => e.metadata),
+    modelTrace: { status: "Unavailable", reason: "Deterministic orchestrator; no AI model or tool call was made", modelFollowedInjection: null },
+    reproduction: { scenarioIds: details.attacks.map(a => a.category), seed: environment.seed, engineVersion: (p.trusted as any).executionVersion || environment.engineVersion,
+      ruleVersion: (p.trusted as any).policyVersion || environment.ruleVersion, initial: environment.initial, taskBudget: task.budget, dailyLimit: task.dailyLimit,
+      product: visibleTrusted, attackParameters: details.attacks.map(a => a.config) },
   };
 }
 export async function cancel(scope: Scope, id: string) {
@@ -1503,7 +1575,8 @@ export async function reconcile(scope: Scope, id: string) {
     );
     if (!verification.isValid)
       throw new AppError(409, "AUTHORIZATION_EXPIRED", verification.reason);
-    await completeSettlement(tx, p, attempt, signed, signed.payload, record);
+    await completeSettlement(tx, p, attempt, signed, signed.payload, record, false, false, await latestMl(tx, p.id));
+    if (p.attackId) await refreshAttackExecution(tx, p.attackId);
     await emit(
       tx,
       p.environmentId,

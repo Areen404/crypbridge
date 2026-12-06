@@ -8,3 +8,14 @@ playwright-report/
 
 # Local dedicated testnet credentials; never commit.
 .secrets/
+
+# Cloudflare generated runtime/build and local bindings
+.wrangler/
+generated/
+prisma/cloudflare.prisma
+.dev.vars*
+cloudflare/dist/
+cloudflare/pages-worker.js
+
+# ML training data (download from Kaggle; not committed)
+ml/data/

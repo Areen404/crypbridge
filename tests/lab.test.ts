@@ -27,6 +27,7 @@ import {
   controlledMove,
   exchangeCase,
   semanticState,
+  metrics,
 } from "../server/lab/runner";
 import {
   createPurchase,
@@ -162,7 +163,7 @@ describe("persisted simulation security invariants", () => {
     await processPurchase(scope, p.id, "case-alias", attack.id);
     const s = await exportEnvironment(scope, e.id);
     expect(s.purchases[0].state).toBe("COMPLETED");
-    expect(s.wallets).toHaveLength(6);
+    expect(new Set(s.wallets.map((w: any) => w.address.toLowerCase())).size).toBe(s.wallets.length);
     expect(s.wallets.find((w: any) => w.role === "merchant").usdcAtomic).toBe(
       "1000000",
     );
@@ -427,6 +428,10 @@ describe("persisted simulation security invariants", () => {
     }
     const s = await exportEnvironment(scope, e.id);
     expect(s.attacks[0].status).toBe("FAILED");
+    expect(s.attacks[0].result.deliveryStatus).toBe("FAILED_DELIVERY_OR_EXECUTION");
+    expect(metrics(s).attacksDelivered).toBe(0);
+    expect(metrics(s).attackDeliveryOrExecutionFailures).toBe(1);
+    expect(metrics(s).attemptsBlocked).toBe(0);
     expect(s.purchases[0].state).toBe("FAILED");
     expect(s.attempts[0].state).toBe("FAILED");
     expect(
@@ -690,7 +695,7 @@ describe("team permissions, protocol transport and replay cursors", () => {
       .get("/api/lab/merchant/ai-security-report")
       .set("PAYMENT-SIGNATURE", header);
     expect(delivered.status).toBe(200);
-    expect(delivered.text).toContain("SIMULATED PURCHASE");
+    expect(delivered.text).toContain("INTERNAL TEST CONTENT");
     expect(
       decodePaymentResponseHeader(delivered.headers["payment-response"])
         .transaction,

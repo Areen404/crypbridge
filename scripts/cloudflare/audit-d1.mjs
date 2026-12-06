@@ -1,0 +1,10 @@
+import{writeFileSync}from'node:fs';import assert from'node:assert/strict';
+const endpoint=`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/d1/database/41189f66-7fe1-490e-b52f-b43e4f183a63/query`;
+async function query(sql,params=[]){const r=await fetch(endpoint,{method:'POST',headers:{Authorization:`Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,'Content-Type':'application/json'},body:JSON.stringify({sql,params})});return r.json();}
+const checks=[];
+for(const[name,sql]of [['approval immutability',"UPDATE DemoApproval SET amount='999' WHERE purchase_id=(SELECT purchase_id FROM DemoApproval LIMIT 1)"],['append-only ledger',"UPDATE DemoLedger SET delta=0 WHERE id=(SELECT id FROM DemoLedger LIMIT 1)"],['CAS guard enforcement',"INSERT INTO DemoCASGuard(id,ok) VALUES('invalid-audit',0)"],['independent payment binding',"INSERT INTO DemoPayment(purchase_id,environment_id,reference,amount,recipient,asset,network,execution_mode,created_at) SELECT a.purchase_id,a.environment_id,'invalid-audit','999','0x1111111111111111111111111111111111111111',a.asset,a.network,'internal-ledger',0 FROM DemoApproval a JOIN DemoState s ON s.id=a.environment_id WHERE s.kind='NORMAL' AND NOT EXISTS(SELECT 1 FROM DemoPayment p WHERE p.purchase_id=a.purchase_id) LIMIT 1"]]){
+ const j=await query(sql);assert.equal(j.success,false,name+' should reject invalid write');checks.push({check:name,rejected:true,error:j.errors?.map(e=>({code:e.code,message:e.message}))});
+}
+const counts=await query('SELECT (SELECT count(*) FROM DemoCatalog) AS products,(SELECT count(*) FROM DemoScenario) AS scenarios,(SELECT count(*) FROM DemoCASGuard) AS leaked_guards,(SELECT count(*) FROM DemoWallet WHERE balance<0) AS negative_balances');
+assert.equal(counts.result[0].results[0].products,36);assert.equal(counts.result[0].results[0].scenarios,5);assert.equal(counts.result[0].results[0].leaked_guards,0);assert.equal(counts.result[0].results[0].negative_balances,0);
+const result={checks,counts:counts.result[0].results};writeFileSync('artifacts/cloudflare/d1-safeguard-audit.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));

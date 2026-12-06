@@ -26,7 +26,20 @@ export default defineConfig({
       ],
     },
     proxy: {
-      "/api": process.env.API_PROXY_TARGET || "http://127.0.0.1:3001",
+      "/api": {
+        target: process.env.API_PROXY_TARGET || "http://127.0.0.1:3001",
+        configure(proxy) {
+          proxy.on("error", (_error, req, res) => {
+            if (!("writeHead" in res) || res.headersSent) return;
+            res.writeHead(502, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+            res.end(JSON.stringify({
+              code: "API_UNAVAILABLE",
+              error: "Cannot reach the API server. Check that the backend is running and retry.",
+            }));
+            console.error(JSON.stringify({ event: "api.proxy.failed", method: req.method, path: req.url, code: "API_UNAVAILABLE" }));
+          });
+        },
+      },
       "/merchant": process.env.API_PROXY_TARGET || "http://127.0.0.1:3001",
       "/mock": "http://127.0.0.1:3001",
       "/ws": { target: "ws://127.0.0.1:3001", ws: true },

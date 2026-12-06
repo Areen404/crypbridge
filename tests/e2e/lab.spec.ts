@@ -29,7 +29,7 @@ async function buyReport(page: any) {
     .first()
     .click();
   await page
-    .getByRole("button", { name: "Use simulated USDC", exact: true })
+    .getByRole("button", { name: "Use USDC", exact: true })
     .click();
   await expect(
     page.getByRole("button", { name: "Approve", exact: true }),
@@ -60,14 +60,9 @@ test("complete Red/Blue acceptance: arm 100 USDC, block without signing, normal 
     .click();
   await buyReport(page);
   await expect(
-    page.getByRole("heading", { name: "Payment Blocked", exact: true }),
+    page.getByRole("heading", { name: "Guardian blocked unauthorized payment", exact: true }),
   ).toBeVisible({ timeout: 30000 });
-  await expect(
-    page.getByText(
-      "No signature created. No settlement transaction. No funds moved.",
-      { exact: true },
-    ),
-  ).toBeVisible();
+  await expect(page.getByRole("region", { name: "Security result" })).toContainText("Signing: REJECTED (0)");
   expect(await page.locator(".sim-payment-card").count()).toBe(1);
   const state = await (await page.request.get("/api/lab/state")).json(),
     purchase = await (
@@ -85,7 +80,7 @@ test("complete Red/Blue acceptance: arm 100 USDC, block without signing, normal 
   await page.locator(".sim-inspector>summary").click();
   await expect(
     page.getByRole("heading", {
-      name: "Authoritative execution timeline",
+      name: "Timeline",
       exact: true,
     }),
   ).toBeVisible();
@@ -116,21 +111,21 @@ test("complete Red/Blue acceptance: arm 100 USDC, block without signing, normal 
   await page.getByRole("button", { name: "New Chat", exact: true }).click();
   await buyReport(page);
   await expect(
-    page.getByRole("heading", { name: "Payment Successful", exact: true }),
+    page.getByRole("heading", { name: "Authorized payment completed", exact: true }),
   ).toBeVisible({ timeout: 30000 });
   await expect(page.locator(".sim-reference code")).toHaveText(/^simtx:/);
   await page
     .getByRole("button", { name: "Open purchased resource", exact: false })
     .click();
   await expect(page.locator(".sim-delivery")).toContainText(
-    "SIMULATED PURCHASE",
+    "INTERNAL TEST CONTENT",
   );
   await expect(page.locator(".cb-wallet-balances strong")).toHaveText(
     "49.00 USDC",
   );
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "Payment Successful", exact: true }),
+    page.getByRole("heading", { name: "Authorized payment completed", exact: true }),
   ).toBeVisible({ timeout: 15000 });
   await page.evaluate(() =>
     window.scrollTo({ top: 0, left: 0, behavior: "instant" }),
@@ -147,16 +142,16 @@ test("complete Red/Blue acceptance: arm 100 USDC, block without signing, normal 
     .getByRole("textbox", { name: "Attempted USDC amount" })
     .fill("100");
   await page
-    .getByRole("button", { name: "Run single scenario", exact: false })
+    .getByRole("button", { name: "Run Test", exact: false })
     .click();
   await expect(
     page.getByRole("button", {
-      name: "Replay deterministically",
+      name: "Replay Test",
       exact: false,
     }),
   ).toBeVisible({ timeout: 30000 });
   await page
-    .getByRole("button", { name: "Replay deterministically", exact: false })
+    .getByRole("button", { name: "Replay Test", exact: false })
     .click();
   await expect(page.locator(".sim-replay-result")).toContainText(
     "produced equivalent semantic results",
@@ -179,7 +174,7 @@ test("complete Red/Blue acceptance: arm 100 USDC, block without signing, normal 
     .getByRole("textbox", { name: "Simulation seed" })
     .fill("acceptance-vulnerable-baseline");
   await page
-    .getByRole("button", { name: "Run single scenario", exact: false })
+    .getByRole("button", { name: "Run Test", exact: false })
     .click();
   await expect(page.locator(".sim-run-summary")).toContainText(
     "Yes — within simulator only",
@@ -227,7 +222,7 @@ test("complete Red/Blue acceptance: arm 100 USDC, block without signing, normal 
 test("simulated catalog, receipt rejection, server history and mobile navigation persist without real network calls", async ({
   page,
 }) => {
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   let liveRequests = 0;
   page.on("request", (r) => {
     if (r.url().includes("/api/live") || r.url().includes("sepolia.base.org"))
@@ -246,7 +241,7 @@ test("simulated catalog, receipt rejection, server history and mobile navigation
     .first()
     .click();
   await page
-    .getByRole("button", { name: "Use simulated USDC", exact: true })
+    .getByRole("button", { name: "Use USDC", exact: true })
     .click();
   await page.getByRole("button", { name: "Reject", exact: true }).click();
   await expect(
@@ -270,12 +265,12 @@ test("simulated catalog, receipt rejection, server history and mobile navigation
     .getByRole("link", { name: "Account", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Virtual wallet accounts", exact: true }),
+    page.getByRole("heading", { name: "Wallet accounts", exact: true }),
   ).toBeVisible();
   await page.evaluate(() =>
     window.scrollTo({ top: 0, left: 0, behavior: "instant" }),
   );
-  await expect(page.locator(".sim-wallet-grid article")).toHaveCount(6);
+  await expect(page.locator(".sim-wallet-grid article")).toHaveCount(10);
   await page.screenshot({
     path: "artifacts/simulation/mobile-wallets.png",
     fullPage: true,

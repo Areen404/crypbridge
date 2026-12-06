@@ -1,0 +1,8 @@
+{
+  "wrongNetworkRejected": true,
+  "wrongTokenRejectedBeforeCharge": true,
+  "mockMerchantRequiresPayment": true,
+  "mockMerchantReturnsOwnedProduct": true,
+  "readOnlyCheckpoint": true,
+  "resetPreservesHistoricalPurchaseAndAccess": true
+}

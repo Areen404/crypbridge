@@ -1,0 +1,48 @@
+{
+  "model": "logreg-eth-fraud-v1",
+  "algorithm": "LogisticRegression",
+  "dataset": "kaggle:vagifa/ethereum-frauddetection-dataset",
+  "transform": "log1p then standardize",
+  "threshold": 0.5,
+  "features": [
+    "sent_tx",
+    "unique_sent_to",
+    "avg_val_sent",
+    "max_val_sent",
+    "avg_min_between_sent",
+    "ether_sent_contracts",
+    "erc20_tx",
+    "erc20_uniq_tokens"
+  ],
+  "mean": [
+    1.78564,
+    1.202436,
+    1.648335,
+    2.31584,
+    3.586098,
+    9e-06,
+    0.965453,
+    0.252422
+  ],
+  "scale": [
+    1.799632,
+    1.180328,
+    1.767936,
+    2.213897,
+    3.61565,
+    0.000565,
+    1.370324,
+    0.705381
+  ],
+  "coef": [
+    -2.522685,
+    1.236885,
+    -0.394241,
+    -0.179448,
+    0.080604,
+    -0.113578,
+    0.985074,
+    -0.558343
+  ],
+  "intercept": -0.629382
+}

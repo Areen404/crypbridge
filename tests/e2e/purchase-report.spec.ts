@@ -1,0 +1,25 @@
+import {test,expect} from '@playwright/test';
+test('Blue Team submits mock purchase evidence and opens scoped tracking',async({page})=>{
+ await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/lab/state')&&r.ok()),page.goto('/blue-team/ai-agent')]);
+ await expect(page.getByRole('navigation').getByRole('link',{name:'Purchases',exact:true})).toBeVisible();
+ const response=await page.request.post('/api/lab/purchases',{data:{productId:'digital-planner',clientKey:'report-'+Date.now(),prompt:'Buy planner'}});
+ expect(response.ok()).toBeTruthy();const p=await response.json();
+ expect((await page.request.post('/api/lab/purchases/'+p.id+'/approve',{data:{approve:true}})).ok()).toBeTruthy();
+ await page.goto('/blue-team/purchases');
+ const row=page.getByRole('row').filter({hasText:'Digital Planner'}).first();
+ await row.getByRole('button',{name:'Report purchase',exact:true}).click();
+ await page.getByRole('region',{name:'Report purchase',exact:true}).screenshot({path:'artifacts/report-form-fixed-desktop.png'});
+ await page.setViewportSize({width:390,height:844});
+ await page.getByRole('region',{name:'Report purchase',exact:true}).screenshot({path:'artifacts/report-form-fixed-mobile.png'});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.setViewportSize({width:1280,height:900});
+ await page.getByRole('button',{name:'Use sample mock evidence',exact:true}).click();
+ await page.getByRole('button',{name:'Submit mock report & track',exact:true}).click();
+ await expect(page.getByRole('status').filter({hasText:'Report submitted'})).toBeVisible();
+ await page.reload();await page.getByRole('row').filter({hasText:'Digital Planner'}).first().getByRole('button',{name:'Report purchase',exact:true}).click();
+ await expect(page.getByRole('status').filter({hasText:'Report submitted'})).toBeVisible();
+ await page.getByRole('button',{name:'Track reported purchase',exact:true}).click();
+ await expect(page.getByRole('combobox',{name:'Selected payment'})).toHaveValue(p.id);
+ await page.locator('.cb-panel').filter({has:page.getByRole('heading',{name:'Recorded internal fund flow',exact:true})}).screenshot({path:'artifacts/tracking-fixed-desktop.png'});
+ await expect(page.getByText('Reported purchase · Mock evidence · Review required',{exact:true})).toBeVisible();
+});

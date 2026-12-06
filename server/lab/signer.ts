@@ -1,3 +1,4 @@
+import { paymentContext } from "./authorization-context";
 // Simulation-only signer: derives PUBLICLY KNOWN, unfunded test keys from the fixture seed.
 // No production key, signer module, RPC client, or broadcast method is imported here.
 import { verifyTypedData } from "viem";
@@ -12,7 +13,7 @@ import {
   testAccount,
   walletId,
 } from "./core";
-import { evaluateRules, Context } from "./guardian";
+import { evaluateRules, baselineAllows, Context } from "./guardian";
 export const types = {
   TransferWithAuthorization: [
     { name: "from", type: "address" },
@@ -57,11 +58,18 @@ export async function sign(
     throw new Error(
       "Vulnerable signer is restricted to an isolated BASELINE fixture",
     );
+  // Re-read immutable approval, purchase status, reservations and budgets inside the lock.
+  // The caller supplies untrusted input only; caller-provided authority is never trusted.
+  const current = await tx.labPurchase.findFirstOrThrow({ where: { id: purchase.id, environmentId } });
+  const persistedAttempt = await tx.labAttempt.findFirstOrThrow({ where: { id: attempt.id, purchaseId: current.id, environmentId } });
+  context = await paymentContext(tx, current, context.input);
+  purchase = current;
+  attempt = persistedAttempt;
   const checked = evaluateRules({
     ...context,
     previousBinding: approvedBinding,
   });
-  if (!baseline && checked.decision !== "ALLOW")
+  if (checked.decision !== "ALLOW" && !(baseline && baselineAllows(checked)))
     return { signed: null, checked };
   const r = context.input.requirements.accepts[0],
     account = testAccount(env.seed, "buyer");

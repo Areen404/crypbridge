@@ -1,0 +1,58 @@
+{
+  "name": "crypbridge-api",
+  "main": "cloudflare/d1/worker.ts",
+  "compatibility_date": "2026-10-30",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "alias": {
+    "./database": "./server/cloudflare-database.ts",
+    "pdfkit": "./generated/pdfkit-worker.mjs"
+  },
+  "vars": {
+    "CLOUDFLARE_WORKER": "true",
+    "CRYPBRIDGE_MODE": "simulation",
+    "DEMO_MODE": "true",
+    "SESSION_SECURE": "true",
+    "APP_ORIGIN": "https://crypbridge.pages.dev",
+    "NODE_ENV": "production",
+    "DEMO_STORAGE": "d1"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COORDINATOR",
+        "class_name": "Coordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Coordinator"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "rules": [
+    {
+      "type": "Data",
+      "globs": [
+        "**/*.afm"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DEMO_DB",
+      "database_name": "crypbridge-demo",
+      "database_id": "41189f66-7fe1-490e-b52f-b43e4f183a63",
+      "migrations_dir": "cloudflare/d1/migrations"
+    }
+  ]
+}

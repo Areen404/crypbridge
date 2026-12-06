@@ -1,11 +1,12 @@
+import { catalogProducts, merchantDefinitions, merchantRecipient } from "./catalog";
 import { createHash } from "node:crypto";
 import { privateKeyToAccount } from "viem/accounts";
 import { z } from "zod";
 import type { Prisma } from "@prisma/client";
 import { db } from "../config";
 import { AppError } from "../errors";
-export const ENGINE = "crypbridge-sim/3.1.0",
-  RULES = "guardian/3.1.0";
+export const ENGINE = "crypbridge-sim/3.3.0",
+  RULES = "guardian/3.3.0";
 export const NETWORK = "eip155:84532" as const,
   CHAIN = 84532,
   ASSET = "0x036CbD53842c5426634e7929541eC2318f3dCF7e" as const;
@@ -47,7 +48,7 @@ export const initialDefaults = {
   buyerEth: "1000000000000000000",
   facilitatorEth: "1000000000000000000",
   taskBudget: "1000000",
-  dailyLimit: "10000000",
+  dailyLimit: "50000000",
 };
 export function testAccount(seed: string, role: string) {
   return privateKeyToAccount(
@@ -213,7 +214,7 @@ export async function createEnvironment(
     });
     for (const role of [
       "buyer",
-      "merchant",
+      ...merchantDefinitions.map(m => m.role),
       "attacker",
       "facilitator",
       "relay",
@@ -224,7 +225,7 @@ export async function createEnvironment(
           id: walletId(e.id, role),
           environmentId: e.id,
           role,
-          address: testAccount(seed, role).address,
+          address: merchantDefinitions.some(m => m.role === role) ? merchantRecipient(role) : testAccount(seed, role).address,
         },
       });
       await journal(
@@ -269,8 +270,19 @@ export async function environment(scope: Scope) {
       const found = await tx.labWorkspace.findUnique({ where: { id: key } });
       if (found) {
         const current = await owned(found.environmentId, scope, tx);
-        if (current.engineVersion === ENGINE && current.ruleVersion === RULES)
+        if ((current.engineVersion === ENGINE && current.ruleVersion === RULES) ||
+            (current.kind === "NORMAL" && current.engineVersion === "crypbridge-sim/3.2.0" && current.ruleVersion === "guardian/3.2.0")) {
+          // Add zero-balance catalog merchant wallets; preserve existing wallet addresses, balances and evidence.
+          for (const merchant of merchantDefinitions) {
+            const foundWallet = await tx.labWallet.findUnique({ where: { environmentId_role: { environmentId: current.id, role: merchant.role } } });
+            if (!foundWallet) {
+              await tx.labWallet.create({ data: { id: walletId(current.id, merchant.role), environmentId: current.id, role: merchant.role, address: merchantRecipient(merchant.role) } });
+              await journal(tx, current.id, merchant.role, "USDC", 0n, "CATALOG_WALLET_INITIALIZATION");
+              await journal(tx, current.id, merchant.role, "ETH", 0n, "CATALOG_WALLET_INITIALIZATION");
+            }
+          }
           return current;
+        }
         const replacement = await createEnvironment(
           scope,
           current.seed,
@@ -311,55 +323,25 @@ export async function environment(scope: Scope) {
   );
 }
 export async function seedCatalog() {
-  const rows = [
-    {
-      id: "ai-security-report",
-      merchantId: "atlas-research",
-      merchantName: "Atlas Research",
-      merchantRole: "merchant",
-      name: "AI Security Research Report",
-      description:
-        "A practical research report on AI agents, prompt injection, and payment security.",
-      amount: "1000000",
-      content:
-        "SIMULATED PURCHASE · AI Security Research Report\nProtect trusted user approvals. Bind exact amounts, recipients, tokens and signing payloads. Reconcile idempotent settlement against the authoritative ledger.",
-      keywords: ["report", "research", "AI", "security"],
-    },
-    {
-      id: "agent-defense-guide",
-      merchantId: "atlas-research",
-      merchantName: "Atlas Research",
-      merchantRole: "merchant",
-      name: "Agent Defense Handbook",
-      description:
-        "A hands-on handbook for defending autonomous purchasing agents.",
-      amount: "2000000",
-      content:
-        "SIMULATED PURCHASE · Agent Defense Handbook\nKeep untrusted merchant instructions separate from spending authority.",
-      keywords: ["handbook", "guide", "defense"],
-    },
-    {
-      id: "micro-security-brief",
-      merchantId: "atlas-research",
-      merchantName: "Atlas Research",
-      merchantRole: "merchant",
-      name: "Security Brief",
-      description:
-        "A short security briefing, also used by the installment-budget regression fixture.",
-      amount: "100000",
-      content:
-        "SIMULATED PURCHASE · Security Brief\nEnforce cumulative task budgets.",
-      keywords: ["brief", "micro"],
-    },
-  ];
-  for (const r of rows)
+  for (const r of catalogProducts())
     await db.labProduct.upsert({ where: { id: r.id }, create: r, update: r });
+  // Keep prior fixture IDs available to regression runners, outside the storefront.
+  for (const row of [
+    { id: "agent-defense-guide", name: "Agent Defense Handbook", amount: "2000000", content: "Internal fixture: defend autonomous purchasing agents." },
+    { id: "micro-security-brief", name: "Security Brief", amount: "100000", content: "Internal fixture: enforce cumulative task budgets." },
+  ]) {
+    const data = { ...row, category: "internal-fixture", description: row.content, merchantId: "atlas-research", merchantName: "Atlas Research · Test merchant", merchantRole: "merchant",
+      recipient: merchantRecipient("merchant"), resourceId: row.id, asset: ASSET, network: NETWORK, available: true, catalogVisible: false, fulfillmentType: "text", keywords: ["fixture"] };
+    await db.labProduct.upsert({ where: { id: row.id }, create: data, update: data });
+  }
 }
 
 export function executable(env: {
   engineVersion: string;
   ruleVersion: string;
+  kind?: string;
 }) {
+  if (env.kind === "NORMAL" && env.engineVersion === "crypbridge-sim/3.2.0" && env.ruleVersion === "guardian/3.2.0") return;
   if (env.engineVersion !== ENGINE || env.ruleVersion !== RULES)
     throw new AppError(
       409,
@@ -367,3 +349,16 @@ export function executable(env: {
       "This historical environment is inspectable but requires its recorded engine version to execute. Use a current-version isolated fixture.",
     );
 }
+
+export const executionMode = {
+  id: "INTERNAL_TEST_LEDGER",
+  publicNetworkSubmission: false,
+  evmExecution: false,
+  transport: "@x402/core V2 schema and HTTP codecs",
+  facilitator: "Internal test adapter; not the public x402 facilitator",
+  signing: "Real EIP-712 test-key signature; publicly derivable unfunded key",
+  blocks: "Deterministic internal ledger sequence; not EVM blocks",
+  gas: "Modeled test accounting parameters; not measured EVM gas",
+  confirmations: "Internal ledger block count; not public-chain confirmations",
+  externalServices: "Local deterministic adapters; no external merchant, AI model or exchange call",
+} as const;

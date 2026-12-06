@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "check": "approval immutability",
+      "rejected": true,
+      "error": [
+        {
+          "code": 7500,
+          "message": "Approval is immutable: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)"
+        }
+      ]
+    },
+    {
+      "check": "append-only ledger",
+      "rejected": true,
+      "error": [
+        {
+          "code": 7500,
+          "message": "Ledger is append-only: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)"
+        }
+      ]
+    },
+    {
+      "check": "CAS guard enforcement",
+      "rejected": true,
+      "error": [
+        {
+          "code": 7500,
+          "message": "CHECK constraint failed: ok=1: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)"
+        }
+      ]
+    },
+    {
+      "check": "independent payment binding",
+      "rejected": true,
+      "error": [
+        {
+          "code": 7500,
+          "message": "Payment differs from immutable approval: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)"
+        }
+      ]
+    }
+  ],
+  "counts": [
+    {
+      "products": 36,
+      "scenarios": 5,
+      "leaked_guards": 0,
+      "negative_balances": 0
+    }
+  ]
+}

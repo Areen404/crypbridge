@@ -14,10 +14,22 @@
     "test:ui:testnet": "playwright test tests/e2e/testnet.spec.ts",
     "sim:verify": "tsx scripts/verify-simulation.ts",
     "sim:verify:restart": "tsx scripts/verify-simulation-restart.ts",
-    "test:simulation": "vitest run tests/lab.test.ts"
+    "test:simulation": "vitest run tests/lab.test.ts tests/lab-prototype.test.ts tests/lab-catalog.test.ts",
+    "cf:generate": "node scripts/cloudflare/generate.mjs",
+    "cf:build:worker": "node scripts/cloudflare/run.mjs build-worker",
+    "deploy:worker": "node scripts/cloudflare/run.mjs worker",
+    "deploy:pages": "npm run build && node scripts/cloudflare/prepare-pages.mjs && node scripts/cloudflare/run.mjs pages",
+    "deploy:cloudflare": "npm run deploy:worker && npm run deploy:pages",
+    "cf:typecheck": "tsc -p cloudflare/tsconfig.json",
+    "cf:db:backup": "node scripts/cloudflare/database.mjs backup",
+    "cf:db:migrate": "node scripts/cloudflare/database.mjs migrate",
+    "cf:db:seed": "node scripts/cloudflare/database.mjs seed",
+    "cf:d1:migrate": "node scripts/cloudflare/run.mjs d1-migrate",
+    "cf:d1:seed": "tsx scripts/cloudflare/seed-d1.ts && node scripts/cloudflare/run.mjs d1-seed"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
+    "@prisma/adapter-pg": "^6.19.3",
     "@prisma/client": "^6.19.3",
     "@x402/core": "^2.29.0",
     "@x402/evm": "^2.29.0",
@@ -27,6 +39,7 @@
     "helmet": "^8.3.0",
     "lucide-react": "^1.66.0",
     "pdfkit": "^0.20.2",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.10.1",
@@ -35,10 +48,12 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261101.1",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/vite": "^4.3.3",
     "@types/express": "^5.0.6",
     "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/supertest": "^7.2.1",
@@ -52,6 +67,7 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "wrangler": "^4.156.0"
   }
 }

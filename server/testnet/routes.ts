@@ -93,7 +93,12 @@ liveRouter.get("/status", async (_req, res) => {
 liveRouter.get("/balance", async (_req, res) => {
   const a = buyerAddress();
   if (!a) throw new Error("Buyer wallet not configured");
-  res.json(await balances(a as `0x${string}`));
+  const balance = await balances(a as `0x${string}`);
+  const pending = await db.liveIntent.findMany({ where: { buyer:a, state:{ in:["RESERVED","SIGNED","SUBMITTED","RECONCILING"] } } });
+  const reserved = pending.reduce((n,p) => n + BigInt(p.amount),0n);
+  const total = BigInt(balance.usdcAtomic);
+  res.json({ ...balance, availableAtomic:(total > reserved ? total-reserved : 0n).toString(), reservedAtomic:reserved.toString(),
+    refreshedAt:new Date().toISOString(), executionMode:"public-testnet", network:"eip155:84532", reservationPolicy:"Conservative holds until receipt reconciliation" });
 });
 liveRouter.get("/merchant", (_req, res) => res.json(requirements()));
 liveRouter.post("/intents", role("blue"), async (req, res) => {

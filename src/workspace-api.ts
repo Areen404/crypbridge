@@ -1,3 +1,4 @@
+import { readJsonResponse } from "./json-response";
 let established = "";
 let establishing: Promise<void> | undefined;
 export async function workspaceSession(
@@ -13,11 +14,7 @@ export async function workspaceSession(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ workspace }),
     });
-    const d = await response.json();
-    if (!response.ok)
-      throw new Error(
-        `${d.code || "AUTHENTICATION_ERROR"}: ${d.error || "Cannot open workspace"}`,
-      );
+    await readJsonResponse(response, "/api/session");
     established = workspace;
   })();
   try {

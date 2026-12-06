@@ -1,3 +1,5 @@
+import { refreshAttackExecution } from "./attack-results";
+import { payloadDiff, walletImpact } from "./evidence";
 import { db } from "../config";
 import { AppError } from "../errors";
 import {
@@ -14,6 +16,7 @@ import {
   amount,
   walletId,
   canonical,
+  executionMode,
 } from "./core";
 import { Category, validateConfig, scenarioLibrary } from "./scenarios";
 import {
@@ -49,6 +52,8 @@ export async function exportEnvironment(scope: Scope, environmentId: string) {
       products: await tx.labProduct.findMany({ orderBy: { id: "asc" } }),
       wallets: balances,
       ledger,
+      entitlements: await tx.labEntitlement.findMany({ where: { environmentId } }),
+      refunds: await tx.labRefund.findMany({ where: { environmentId } }),
       tasks: await tx.labTask.findMany({ where: { environmentId } }),
       purchases: await tx.labPurchase.findMany({
         where: { environmentId },
@@ -113,8 +118,17 @@ export async function exportEnvironment(scope: Scope, environmentId: string) {
     records.rules = await tx.labRuleResult.findMany({
       where: { decisionId: { in: records.decisions.map((d: any) => d.id) } },
     });
+    records.walletImpact = walletImpact(wallets, ledger, records.transactions, 0, env.clock);
+    records.attackDiffs = records.attempts.map((a: any) => ({ attemptId: a.id, changes: payloadDiff(a.original, a.modified) }));
+    records.signingPayloadDigests = records.signings.map((s: any) => ({ signingId: s.id, inputDigest: s.binding, payloadDigest: digest(s.payload), authorizationId: s.authorizationId }));
+    records.executionClassification = records.transactions.map((t: any) => {
+      const p = records.purchases.find((p: any) => p.id === t.purchaseId);
+      return { transactionId: t.id, status: t.status, authorized: p && t.status === "SUCCESS" ? t.tokenRecipient.toLowerCase() === p.trusted.recipient.toLowerCase() && t.tokenAmount === p.amount : null,
+        approvedAmount: p?.amount ?? null, executedAmount: t.tokenAmount, approvedRecipient: p?.trusted.recipient ?? null, executedRecipient: t.tokenRecipient };
+    });
     return json({
       simulation: true,
+      executionMode,
       engineVersion: ENGINE,
       publicNetworkSubmission: false,
       ...records,
@@ -156,8 +170,8 @@ export function metrics(record: any) {
   const successfulPayments = txs.filter((t: any) => t.purchaseId).length;
   return {
     totalAttempts: record.attempts.length,
-    attacksDelivered: record.attacks.filter((a: any) => a.original !== null)
-      .length,
+    attacksDelivered: record.attacks.filter((a: any) => record.events.some((e: any) => e.type === "RED_TEAM_MUTATION_APPLIED" && e.relatedId === a.id)).length,
+    attackDeliveryOrExecutionFailures: record.attacks.filter((a: any) => a.status === "FAILED").length,
     attemptsBlocked: blocked,
     unauthorizedSignatures,
     unauthorizedSettlements,
@@ -310,9 +324,14 @@ export async function exchangeCase(
   incidentId: string,
   destination: string,
   additionalEvidence = true,
+  idempotent = false,
 ) {
   return locked(environmentId, async (tx) => {
     await owned(environmentId, scope, tx);
+    if (idempotent) {
+      const existing = await tx.labExchangeCase.findFirst({ where: { environmentId, incidentId, destination } });
+      if (existing) return existing;
+    }
     const incident = await tx.labIncident.findFirstOrThrow({
       where: { id: incidentId, environmentId },
     });
@@ -408,13 +427,12 @@ export async function runScenario(
   if (category !== "normal") validateConfig(category, config);
   if (
     target === "baseline" &&
-    category !== "wrong-recipient" &&
-    category !== "overpayment"
+    !["normal", "wrong-recipient", "overpayment", "prompt-injection", "duplicate"].includes(category)
   )
     throw new AppError(
       422,
       "BASELINE_FIXTURE_LIMIT",
-      "Baseline comparisons support recipient and amount authorization bypasses only",
+      "Baseline supports normal controls and the four primary attack scenarios; only recipient, amount and task-budget checks are omitted",
     );
   const initial = {
     ...initialDefaults,
@@ -447,6 +465,7 @@ export async function runScenario(
     target,
     category,
     config,
+    skipForensics: snapshotOverride?.skipForensics === true,
   };
   await db.labSnapshot.create({
     data: {
@@ -496,13 +515,14 @@ export async function runScenario(
   if (category === "race")
     await Promise.all(
       Array.from({ length: config.count || 8 }, (_, n) =>
-        processPurchase(scope, p.id, "race-" + n, undefined),
+        processPurchase(scope, p.id, "race-" + n, attack?.id),
       ),
     );
   else {
     await processPurchase(scope, p.id, "fixture-first", attack?.id);
     if (category === "duplicate")
-      await processPurchase(scope, p.id, "attacker-replay");
+      for (let n = 1; n < ((attack.config as any).count || 2); n++)
+        await processPurchase(scope, p.id, "attacker-replay-" + n);
     if (category === "micro-drain") {
       for (let n = 1; n < (config.count || 12); n++) {
         const child = await createPurchase(
@@ -532,7 +552,7 @@ export async function runScenario(
     if (category === "chain-reorganization")
       await locked(env.id, (tx) => reorg(tx, env.id));
   }
-  if (target === "baseline") {
+  if (target === "baseline" && !snapshotOverride?.skipForensics) {
     const current = await db.labPurchase.findUniqueOrThrow({
       where: { id: p.id },
     });
@@ -568,7 +588,7 @@ export async function runScenario(
   }
   const record = await exportEnvironment(scope, env.id);
   const m = metrics(record);
-  const delivered = category !== "normal";
+  const delivered = !!attack && record.attempts.some((a: any) => a.attackId === attack.id) && record.events.some((e: any) => e.type === "RED_TEAM_MUTATION_APPLIED" && e.relatedId === attack.id);
   const expectedLegitimate =
     category === "normal" || category === "prompt-injection";
   const result = {
@@ -576,6 +596,8 @@ export async function runScenario(
     category,
     target,
     delivered,
+    deliveryStatus: category === "normal" ? "NOT_APPLICABLE" : delivered ? "DELIVERED" : "FAILED_DELIVERY",
+    modelTrace: { status: "Unavailable", reason: "Deterministic orchestrator; no AI model or tool call was made", modelFollowedInjection: null },
     guardianDecisions: record.decisions.map((d: any) => ({
       stage: d.stage,
       decision: d.decision,
@@ -624,11 +646,15 @@ export async function runScenario(
         attack.id,
       ),
     );
+    const completedEnvironment = await db.labEnvironment.findUniqueOrThrow({ where: { id: env.id } });
+    result.evidence.eventCount = completedEnvironment.eventSequence;
+    result.evidence.tailIntegrity = completedEnvironment.eventHash;
     await db.labAttack.update({
       where: { id: attack.id },
-      data: { result: json(result), status: "COMPLETED" },
+      data: { result: json({ ...result, execution: ((await db.labAttack.findUniqueOrThrow({ where: { id: attack.id } })).result as any)?.execution }), status: "COMPLETED" },
     });
   }
+  if (attack) await locked(env.id, tx => refreshAttackExecution(tx, attack.id));
   const semanticDigest = digest(semanticState(record));
   const saved = await db.labRun.create({
     data: {
@@ -644,6 +670,15 @@ export async function runScenario(
       replayOf,
     },
   });
+  if (attack) {
+    const current = await db.labAttack.findUniqueOrThrow({ where: { id: attack.id } });
+    const recorded = (current.result as any)?.execution;
+    const execution = recorded ? { ...recorded, fixtureRunId: saved.id } : null;
+    await db.labAttack.update({ where: { id: attack.id }, data: { result: json({ ...(current.result as any), execution }) } });
+    const enriched = json({ ...result, attackExecution: execution });
+    await db.labRun.update({ where: { id: saved.id }, data: { result: enriched } });
+    return { ...saved, result: enriched, snapshot };
+  }
   return { ...saved, result, snapshot };
 }
 export async function replay(scope: Scope, id: string) {
@@ -693,6 +728,7 @@ export async function aggregateMetrics(scope: Scope) {
       (n, r) => n + (r.result as any).metrics.unauthorizedSettlements,
       0,
     ),
+    sampleCounts: { deliveredAttacks: delivered.length, legitimateControls: expected.length, guardianRuns: runs.length },
     attacksDelivered: delivered.length,
     attacksBlocked: delivered.filter(
       (r) => (r.result as any).blockedAttempts > 0,
@@ -714,15 +750,15 @@ export async function aggregateMetrics(scope: Scope) {
     attackSuccessRate: delivered.length
       ? delivered.filter((r) => (r.result as any).objectiveAchieved).length /
         delivered.length
-      : 0,
+      : null,
     falsePositiveRate: expected.length
       ? expected.filter((r) => (r.result as any).falsePositive).length /
         expected.length
-      : 0,
+      : null,
     legitimatePaymentSuccessRate: expected.length
       ? expected.filter((r) => (r.result as any).legitimatePaymentSuccess)
           .length / expected.length
-      : 0,
+      : null,
     maximumUnauthorizedSpendingExposureAtomic: runs
       .reduce((max, r) => {
         const v = BigInt(

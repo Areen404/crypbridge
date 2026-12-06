@@ -1,3 +1,4 @@
+import { readJsonResponse } from "./json-response";
 import { workspaceSession, currentWorkspace } from "./workspace-api";
 export async function api<T = any>(
   path: string,
@@ -22,22 +23,5 @@ export async function api<T = any>(
       "Cannot reach the API. Check your connection and try again.",
     );
   }
-  const text = await r.text();
-  let data: any;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    throw new Error(`API returned an unexpected response (HTTP ${r.status}).`);
-  }
-  if (!r.ok) {
-    const details = Array.isArray(data.details)
-      ? data.details
-          .map((d: any) => `${d.path?.join(".") || "Request"}: ${d.message}`)
-          .join("; ")
-      : "";
-    throw new Error(
-      `${data.code ? data.code + ": " : ""}${data.error || `Request failed (HTTP ${r.status})`}${details ? `: ${details}` : ""}`,
-    );
-  }
-  return data;
+  return readJsonResponse<T>(r, "/api" + path);
 }

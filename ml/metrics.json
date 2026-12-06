@@ -1,0 +1,29 @@
+{
+  "accuracy": 0.7171,
+  "precision": 0.4279,
+  "recall": 0.8234,
+  "f1": 0.5631,
+  "roc_auc": 0.7744,
+  "train_rows": 7872,
+  "test_rows": 1969,
+  "confusion_matrix": [
+    [
+      1053,
+      480
+    ],
+    [
+      77,
+      359
+    ]
+  ],
+  "coefficients": {
+    "sent_tx": -2.522685,
+    "unique_sent_to": 1.236885,
+    "avg_val_sent": -0.394241,
+    "max_val_sent": -0.179448,
+    "avg_min_between_sent": 0.080604,
+    "ether_sent_contracts": -0.113578,
+    "erc20_tx": 0.985074,
+    "erc20_uniq_tokens": -0.558343
+  }
+}

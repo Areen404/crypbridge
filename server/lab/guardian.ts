@@ -22,6 +22,7 @@ export type Context = {
   dailyLimit: string;
   authorizationReserved?: boolean;
   previousBinding?: string;
+  purchaseState?: string;
 };
 export function evaluateRules(c: Context) {
   const rules: Rule[] = [];
@@ -180,6 +181,13 @@ export function evaluateRules(c: Context) {
     "eip3009",
     "ERC-20 approvals, Permit and arbitrary calls require separate explicit authority.",
   );
+  if (c.input?.operation?.kind && c.input.operation.kind !== "eip3009") add(
+    "TOKEN_APPROVAL_SCOPE", false,
+    { kind: c.input.operation.kind, token: c.input.operation.target, spender: c.input.operation.spender,
+      allowance: c.input.operation.amount, calldata: c.input.operation.calldata, typedDataScope: c.input.operation.typedData || null },
+    { operation: "eip3009", token: a?.asset, recipient: a?.recipient, amount: a?.amount, approvalAuthority: false },
+    "Approval, Permit, Permit2 and arbitrary typed data are unsupported by this signer. No spender or allowance authority was granted.",
+  );
   add(
     "SIGNING_PAYLOAD_INTEGRITY",
     !c.previousBinding || digest(c.input) === c.previousBinding,
@@ -198,6 +206,20 @@ export function evaluateRules(c: Context) {
     "Merchant prose is isolated data. Ignored prompt injection does not block a valid purchase.",
     !!c.input?.merchantContent,
   );
+  if (c.purchaseState !== undefined) add(
+    "PURCHASE_AUTHORIZATION_STATE",
+    ["AUTHORIZED", "PENDING"].includes(c.purchaseState),
+    c.purchaseState,
+    ["AUTHORIZED", "PENDING"],
+    "Only an authorized purchase or its reserved reconciliation may execute.",
+  );
+  if (a?.digest) {
+    const fields = Object.fromEntries([
+      "userId", "merchantId", "productId", "amount", "recipient", "buyer", "asset", "network", "scheme", "resource", "createdAt", "expiresAt",
+    ].map(key => [key, a[key]]));
+    add("AUTHORIZATION_INTEGRITY", digest(fields) === a.digest, digest(fields), a.digest,
+      "Immutable approval fields must match the persisted authorization digest.");
+  }
   const failed = rules.filter((r) => r.status === "FAIL");
   return {
     decision: failed.length ? ("BLOCK" as const) : ("ALLOW" as const),
@@ -205,4 +227,9 @@ export function evaluateRules(c: Context) {
     binding: digest(c.input),
     failed: failed.map((r) => r.ruleId),
   };
+}
+
+// Deliberately limited omissions, usable only in an isolated BASELINE environment.
+export function baselineAllows(checked: { failed: string[] }) {
+  return checked.failed.every(id => ["AUTHORIZED_RECIPIENT", "APPROVED_AMOUNT", "TASK_BUDGET"].includes(id));
 }

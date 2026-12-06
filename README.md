@@ -1,3 +1,5 @@
+> **Hosted temporary demo:** [crypbridge.pages.dev](https://crypbridge.pages.dev) now uses a separate Cloudflare D1 Free backend in `cloudflare/d1`. No external PostgreSQL or real crypto is required for that deployment. The original local Node/PostgreSQL engine below remains intact. See [current deployment, safeguards, verification and limitations](CLOUDFLARE_DEPLOYMENT.md).
+
 > **Active milestone: advanced financial simulation.** See [implementation, acceptance evidence, invariants and limitations](docs/ADVANCED_SIMULATION_ENGINE.md). Default `CRYPBRIDGE_MODE=simulation` disables real signing/submission and the public-chain worker. Earlier real-testnet/UI reports below are historical and are retained for reference.
 
 > Active MVP: real Base Sepolia USDC/x402 implementation. See [verified implementation, acceptance results and blockers](docs/REAL_TESTNET_IMPLEMENTATION.md). Earlier simulation descriptions below are historical. No successful CrypBridge on-chain purchase is claimed; the provisioned buyer is unfunded.
@@ -94,3 +96,44 @@ Detailed design, API/state transitions, trust boundaries, and limitations: [arch
 The current chat uses catalog discovery, explicit product selection, supported payment-method selection, trusted approval receipts, and automatically evaluated payments. Conversations and receipts are stored in PostgreSQL and synchronized with backend events. The active workflow replaces the earlier manual attack-window chat; legacy simulation endpoints are retained for existing assessment tooling.
 
 See [the current implementation notes](docs/AUTOMATIC_CHECKOUT.md) for lifecycle, isolation, incident-response behavior, and limitations.
+
+## 🤖 ML Fraud Prediction (Logistic Regression)
+
+CrypBridge's BLUE side has an **advisory ML model** that runs next to the Guardian rule engine. It gives each payment attempt a fraud probability. The rule engine (`evaluateRules`) still makes the final ALLOW/BLOCK decision. The model never overrides it.
+
+### Dataset
+- **Kaggle – Ethereum Fraud Detection Dataset** by vagifa: https://www.kaggle.com/datasets/vagifa/ethereum-frauddetection-dataset
+- 9,841 Ethereum accounts: 7,662 normal and 2,179 fraud (22.1%). Target column: `FLAG`.
+- The CSV is not committed. Download it into `ml/data/transaction_dataset.csv`.
+
+### Method
+- Algorithm: `LogisticRegression` (scikit-learn), `class_weight="balanced"`, because the classes are imbalanced
+- Preprocessing: median fill → `log1p` (the values are heavy-tailed) → `StandardScaler`
+- Split: 80/20, stratified, `random_state=42`
+- Training: `pip install -r ml/requirements.txt && python ml/train.py ml/data/transaction_dataset.csv`
+- Output: `ml/model.json` (scaler + weights), which `server/lab/ml.ts` loads and evaluates in Node as `sigmoid(w·x + b)`. No Python is needed at runtime.
+
+### Feature mapping (dataset → CrypBridge)
+| Dataset column | CrypBridge equivalent | Attacks it relates to |
+|---|---|---|
+| Sent tnx | payment attempts in the task | duplicate, race, micro-drain |
+| Unique Sent To Addresses | distinct `payTo` values vs the approved recipient | wrong-recipient, toctou |
+| avg val sent / max val sent | attempted amount vs approved amount (USDC) | overpayment |
+| Avg min between sent tnx | gap between attempts | race, duplicate |
+| total ether sent contracts | value in a non-EIP-3009 contract call | token-approval |
+| Total ERC20 tnxs | token transfer attempts | duplicate, race |
+| ERC20 uniq sent token name | asset differs from approved USDC | fake-token |
+
+### Results (test set, 1,969 rows)
+| Accuracy | Precision (fraud) | Recall (fraud) | F1 (fraud) | ROC-AUC |
+|---|---|---|---|---|
+| 0.717 | 0.428 | 0.823 | 0.563 | 0.774 |
+
+Confusion matrix: TN 1053 · FP 480 · FN 77 · TP 359 (see `ml/confusion_matrix.png`).
+
+![Logistic Regression confusion matrix (test set)](ml/confusion_matrix.png)
+
+### Limitations
+- The dataset describes **Ethereum account history**, not x402 payment requests. The mapping above is an approximation, so the model's output is shown as an advisory signal only.
+- The model favours recall: it catches 82% of fraud but raises many false alarms. This is acceptable for an advisory signal, and it's the reason the deterministic rule engine stays in charge.
+- Sanity check in the app: a normal 1 USDC purchase scores about 0.52, a wrong-recipient payment about 0.63, and a 10× overpayment about 0.39. The recipient signal transfers well; the amount signal does not, because in the Ethereum data high-volume accounts are mostly legitimate. This shows why the prediction is displayed **beside** the Guardian verdict rather than replacing it.
